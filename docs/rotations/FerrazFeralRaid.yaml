@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-31 | Patch: 12.1 | Version: 9.0.0"
+    text: "Last update: 2026-11-01 | Patch: 12.1 | Version: 9.0.0"
 
   hp_legend:
     section: "Info"
@@ -231,6 +231,11 @@ variables:
   # both to 0: the trinkets and potion lost their Berserk sync and the Convoke hold math divided by 0.
   bs_inc_cd_remains: cooldown.berserk.remains<?cooldown.106951.remains<?cooldown.incarnation_avatar_of_ashamane.remains<?cooldown.102543.remains
   bs_inc_cd_duration: cooldown.berserk.duration<?cooldown.incarnation_avatar_of_ashamane.duration
+
+  # Mark of the Wild in combat (after a battle res, a late joiner): only for a living ally in range,
+  # since a dead or far member would recast it every 10s, a global each time. Never in the burst
+  # window or while stealthed, where the cast would break the stealth Rake.
+  motw_combat: "!var.bs_inc&buff.prowl.down&buff.shadowmeld.down&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
   dotc_rake_threshold: 99-94*(talent.wild_slashes&talent.merciless_claws)-91*(talent.wild_slashes&!talent.merciless_claws)
   bs_inc_cd: var.bs_inc_cd_remains+10
   convoke_cd: cooldown.convoke_the_spirits.remains+10
@@ -337,7 +342,8 @@ lists:
     - 106785,name="Swipe (Filler)",if=combo_points>1|enemies.combat.8y>2|!talent.panthers_guile
 
   heal_support:
-    - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (OOC)",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (Combat)",range_check=none,if=player.combat&var.motw_combat&lastcast.mark_of_the_wild>=10
     - regrowth,name="OOC Regrowth",range_check=none,if=health.pct<=config.regrowth_ooc_hp_pct&!player.combat
 
   form:

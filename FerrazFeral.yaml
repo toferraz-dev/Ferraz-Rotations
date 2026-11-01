@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-31 | Patch: 12.1 | Version: 12.0.0"
+    text: "Last update: 2026-11-01 | Patch: 12.1 | Version: 12.0.0"
 
   hp_legend:
     section: "Info"
@@ -336,6 +336,11 @@ variables:
   shadowmeld_rake: config.use_shadowmeld&var.bs_inc&target.in_melee&player.standing&(!var.rake_tf|dot.rake.refreshable)
   stealthed: buff.prowl.up|buff.shadowmeld.up
 
+  # Mark of the Wild in combat (after a battle res, a late joiner): only for a living ally in range,
+  # since a dead or far member would recast it every 10s, a global each time. Never in the burst
+  # window or while stealthed, where the cast would break the stealth Rake.
+  motw_combat: "!var.bs_inc&!var.stealthed&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
+
   convoke_ready: "!config.require_convoke_ready|!talent.convoke_the_spirits|cooldown.convoke_the_spirits.ready"
 
   burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5)
@@ -440,7 +445,8 @@ lists:
     - 106785,name="Swipe (Filler)",if=combo_points>1|enemies.combat.8y>2|!talent.panthers_guile
 
   heal_support:
-    - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (OOC)",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (Combat)",range_check=none,if=player.combat&var.motw_combat&lastcast.mark_of_the_wild>=10
     - regrowth,name="OOC Regrowth",range_check=none,if=health.pct<=config.regrowth_ooc_hp_pct&!player.combat
 
   form:

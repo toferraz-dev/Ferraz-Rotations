@@ -2,7 +2,7 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
-## 2026-10-31
+## 2026-11-01
 
 ### Feral · Mythic+ · v12.0.0
 - New recommended talents: the Mythic+ build of the world's top Feral, Tigerccat (Convoke the Spirits and Berserk, with Merciless Claws). Copy the new string from the rotation panel.
@@ -14,12 +14,14 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 - During Incarnation, Ferocious Bite no longer waits for more energy than it can spend, so finishers go out sooner (+0.2% to +0.5%).
 - Tiger's Fury is no longer held back for Frantic Frenzy on packs. In dungeon sims that hold cost about 0.6%.
 - Panic Bear no longer flips between Bear and Cat on a build without Heart of the Wild.
+- Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk or Incarnation, and never while stealthed.
 - Settings: trinkets and potion have their own *Trinkets & Potion* section, and the Convoke-only options say so.
 
 ### Feral · Raid · v9.0.0
 - Fixed: the rotation read the Berserk cooldown as always ready, so trinkets and the combat potion went out on cooldown instead of in the Berserk window. They wait for the window again.
 - The hold that lines Berserk up with Convoke now reads the real cooldown (before, it could not work). Not yet checked in game.
 - Auto-attack is no longer restarted while you are in Prowl or Shadowmeld, which broke the stealth before your Rake.
+- Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk, and never while stealthed.
 
 ## 2026-10-30
 

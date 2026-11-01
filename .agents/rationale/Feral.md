@@ -1125,3 +1125,12 @@ build without Heart of the Wild): an untalented HotW reads `cooldown.heart_of_th
 shift had nothing to cast. The Raid twin already carried `talent.heart_of_the_wild&` on all three lines;
 the M+ file now matches it. The remaining fuzz LOOPs are the old Root Cleanse ones, where the fuzzer
 keeps the root frozen after the shift that would break it in game.
+
+## Mark of the Wild in combat (2026-11-01)
+
+Asked for by the user. Second line `Mark of the Wild (Combat)` on `var.motw_combat`, both Feral files.
+The out-of-combat check (`group.count(cycle.buff.mark_of_the_wild.down.any)`) counts a dead or far
+member too, which is harmless before a pull but in combat would recast every 10 s (the lastcast
+throttle), a global each time. So the combat branch only counts `cycle.health.pct>0&cycle.range<=40`,
+drops the action-bar glow term, and skips the burst window and stealth (the cast would break the
+stealth Rake). The 9.0.0 "Mark of the Wild only out of combat" choice is reversed on request.
