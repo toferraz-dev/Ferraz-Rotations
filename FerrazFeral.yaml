@@ -1,5 +1,5 @@
 
-version: "12.0.0"
+version: "12.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-01 | Patch: 12.1 | Version: 12.0.0"
+    text: "Last update: 2026-11-05 | Patch: 12.1 | Version: 12.1.0"
 
   hp_legend:
     section: "Info"
@@ -443,6 +443,9 @@ lists:
     - rake,name="Rake (Tigers Fury)",if=buff.tigers_fury.up&!var.rake_tf&enemies.combat.8y=2
     - shred,name="Shred (Panther's Guile)",if=combo_points<=1&enemies.combat.8y=2&talent.panthers_guile
     - 106785,name="Swipe (Filler)",if=combo_points>1|enemies.combat.8y>2|!talent.panthers_guile
+    # Shred when Swipe cannot go out (blocked in Simia, or out of its reach) - rotation_103 added the
+    # same fallback 2026-11; without it the AoE builder suggested nothing.
+    - shred,name="Shred (AoE Fallback)"
 
   heal_support:
     - mark_of_the_wild,name="Mark of the Wild (OOC)",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10

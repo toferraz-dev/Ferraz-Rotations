@@ -1302,3 +1302,14 @@ Reported on Guardian: Mark of the Wild was not being cast. Every MotW line read 
 Now also group.count(cycle.buff.mark_of_the_wild.down.any)>0, the check the official Simia
 rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 ```
+
+---
+
+## 8.0.0 (2026-11-05) — Mark of the Wild in combat
+
+Asked for by the user, same as FerrazFeral 12.0.0: `Mark of the Wild (Combat)` on `var.motw_combat`.
+Combat branch counts only living allies in range (`cycle.health.pct>0&cycle.range<=40`) and drops the
+action-bar glow term, otherwise a dead or far member recasts it every 10 s. Unlike Feral it carries the
+HotW weave safety (hotw_hp_pct, no heavy_incoming, tank buster beyond hotw_buster_window, not in
+Incarnation/Berserk): if the cast takes you out of Bear Form, the next pass shifts back, and a tank
+should only pay that when nothing is about to hit.

@@ -194,7 +194,7 @@
           <li><b>8</b>rotations</li>
           <li><b>5</b>specs</li>
           <li><b>12.1</b>patch</li>
-          <li><b>11/01</b>last update</li>
+          <li><b>11/05</b>last update</li>
         </ul>
       </div>
     </div>
@@ -229,7 +229,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Guardian</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Guardian: Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">Tank · v7.0.0</span>
+            <span class="spec-meta">Tank · v8.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-mplus">
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Feral</span>
-            <span class="spec-meta">DPS · v12.0.0</span>
+            <span class="spec-meta">DPS · v12.1.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -261,7 +261,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Raid</span></span>
             <span class="spec-build">Wildstalker with Convoke the Spirits</span>
-            <span class="spec-meta">DPS · v9.0.0</span>
+            <span class="spec-meta">DPS · v9.1.0</span>
           </span>
         </a>
         <a class="spec-card void" href="#devourer-mplus">
@@ -558,21 +558,21 @@
 <ul><li>you have been in combat for the <em>HotW delay</em> and standing still for a moment;</li><li>your health is above the HotW minimum and no heavy hit is predicted;</li><li>no tank buster is due within the <em>tank buster window</em>;</li><li>the target will live long enough.</li></ul>
 <p>Incarnation waits for the weave only through the delay at the pull plus <em>Max Wait</em>. After that it goes, and the weave waits for Incarnation to end.</p>
 <h4>Utility</h4>
-<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Remove Corruption</strong> on you and the party, <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover. <strong>Heartstop Poison</strong> (Murder Row) is dispelled from 2 stacks, on you or on the party, instead of waiting for 4.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
+<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it, only when leaving Bear Form for a moment is safe.</li><li><strong>Remove Corruption</strong> on you and the party, <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover. <strong>Heartstop Poison</strong> (Murder Row) is dispelled from 2 stacks, on you or on the party, instead of waiting for 4.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>7.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-10-30</dd></div>
+              <div><dt>Version</dt><dd>8.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-05</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazGuardianElune.yaml" download>FerrazGuardianElune.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v8.0.0 · 2026-11-05</span><ul><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Only when it is safe to leave Bear Form for a moment: above the Heart of the Wild health threshold, no heavy hit or tank buster coming, and not during Incarnation or Berserk.</li></ul></li>
             <li><span class="rc-ver">v7.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             <li><span class="rc-ver">v6.0.0 · 2026-10-29</span><ul><li>New recommended talents: the Mythic+ build of the world's top Guardian. Copy the new string from the rotation panel.</li><li>Rage goes into Ironfur from 40 rage instead of only near the cap. Rage no longer sits at 100 (about 10% of it was being wasted), you keep more Ironfur stacks, and Mangle is no longer held back by a full rage bar.</li><li>Dream Conduit procs are now spent on Maul. That Maul awakens a guardian spirit: Thrash and Mangle reset and hit 30% harder. Before, most of those procs expired unused.</li><li>Wild Guardian goes out right after Incarnation instead of waiting for Lunar Beam, so its bonus covers the whole window.</li><li>Frenzied Regeneration fires below 85% effective health (was 75%): in 12.1 it costs only 10 rage.</li><li>In AoE below 3 targets, Moonfire replaces Swipe as the filler.</li></ul></li>
-            <li><span class="rc-ver">v5.1.0 · 2026-10-25</span><ul><li>Heartstop Poison (Murder Row) is now dispelled from 2 stacks instead of 4, on you and on the party. Dispelling yourself with it is covered by its own line.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -844,17 +844,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>12.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-01</dd></div>
+              <div><dt>Version</dt><dd>12.1.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-05</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v12.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             <li><span class="rc-ver">v12.0.0 · 2026-11-01</span><ul><li>New recommended talents: the Mythic+ build of the world's top Feral, Tigerccat (Convoke the Spirits and Berserk, with Merciless Claws). Copy the new string from the rotation panel.</li><li>Night Elves: Shadowmeld is now spent on a stealth Rake inside Berserk or Incarnation, as the top Ferals play it (+0.3% to +1% damage in SimulationCraft). New <em>Shadowmeld - Stealth Rake</em> option to turn it off.</li><li>Auto-attack is no longer restarted while you are stealthed. It broke the stealth before the Rake landed.</li><li>Fixed: the rotation read the Berserk / Incarnation cooldown as always ready. Trinkets and the combat potion went out on cooldown instead of in the burst window, and Tiger's Fury never lined up with the next burst. Trinkets now wait for the window again, as <em>Trinkets - Only In Burst</em> says (up to about 1% damage in SimulationCraft dungeon sims).</li><li>On the Incarnation build, Incarnation, trinkets and the potion no longer wait for you to stand still: being in melee range is enough. Strafing on a boss used to hold Incarnation about 5 seconds and a trinket over 8. The Convoke build is unchanged: its window still waits for you to stand still, so Berserk and the Convoke channel go out together.</li><li>With Incarnation, the one Prowl it allows in combat is now spent on a stealth Rake, once per window and without clipping a stealth opener Rake (up to +0.5% damage in SimulationCraft).</li><li>During Incarnation, Ferocious Bite no longer waits for more energy than it can spend, so finishers go out sooner (+0.2% to +0.5%).</li><li>Tiger's Fury is no longer held back for Frantic Frenzy on packs. In dungeon sims that hold cost about 0.6%.</li><li>Panic Bear no longer flips between Bear and Cat on a build without Heart of the Wild.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk or Incarnation, and never while stealthed.</li><li>Settings: trinkets and potion have their own <em>Trinkets &amp; Potion</em> section, and the Convoke-only options say so.</li></ul></li>
             <li><span class="rc-ver">v11.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
-            <li><span class="rc-ver">v10.0.0 · 2026-10-24</span><ul><li>Remove Corruption now follows Simia's standard dispel: it cleanses the poisons and curses on Simia's dispel list from anyone in the party, you included, with no setting to turn on.</li><li>The "Remove Corruption - Self" and "Remove Corruption - Party" options were removed.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -938,17 +938,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>9.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-01</dd></div>
+              <div><dt>Version</dt><dd>9.1.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-05</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeralRaid.yaml" download>FerrazFeralRaid.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v9.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             <li><span class="rc-ver">v9.0.0 · 2026-11-01</span><ul><li>Fixed: the rotation read the Berserk cooldown as always ready, so trinkets and the combat potion went out on cooldown instead of in the Berserk window. They wait for the window again.</li><li>The hold that lines Berserk up with Convoke now reads the real cooldown (before, it could not work). Not yet checked in game.</li><li>Auto-attack is no longer restarted while you are in Prowl or Shadowmeld, which broke the stealth before your Rake.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk, and never while stealthed.</li></ul></li>
             <li><span class="rc-ver">v8.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
-            <li><span class="rc-ver">v7.0.0 · 2026-10-24</span><ul><li>Remove Corruption now follows Simia's standard dispel: it cleanses the poisons and curses on Simia's dispel list from anyone in the party, you included, with no setting to turn on.</li><li>The "Remove Corruption - Self" and "Remove Corruption - Party" options were removed.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -1085,6 +1085,23 @@
           <p>Every player-facing change, newest first, with the version that shipped it.</p>
         </div>
         <div class="timeline">
+    <div class="day">
+      <div class="day-date"><span>2026-11-05</span></div>
+      <div class="day-entries">
+        <div class="entry bark">
+          <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v8.0.0</span></h4>
+          <ul><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Only when it is safe to leave Bear Form for a moment: above the Heart of the Wild health threshold, no heavy hit or tank buster coming, and not during Incarnation or Berserk.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v12.1.0</span></h4>
+          <ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Raid</span> <span class="entry-ver">v9.1.0</span></h4>
+          <ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul>
+        </div>
+      </div>
+    </div>
     <div class="day">
       <div class="day-date"><span>2026-11-01</span></div>
       <div class="day-entries">

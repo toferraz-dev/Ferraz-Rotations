@@ -25,7 +25,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.73a372b-win64', 'simc.exe')
+SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.b522cde-win64', 'simc.exe')
 _FB = os.environ.get('FERAL_BUILD', '')
 PROFILE = os.path.join(ROOT, 'sim', 'Ferraz_feral_raid%s.simc' % ('_' + _FB if _FB else ''))
 APL_DIR = os.path.join(ROOT, 'sim', 'apl_feral_raid')

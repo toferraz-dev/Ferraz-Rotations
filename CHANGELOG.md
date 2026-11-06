@@ -2,6 +2,17 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-11-05
+
+### Guardian · Mythic+ · v8.0.0
+- Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Only when it is safe to leave Bear Form for a moment: above the Heart of the Wild health threshold, no heavy hit or tank buster coming, and not during Incarnation or Berserk.
+
+### Feral · Mythic+ · v12.1.0
+- If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.
+
+### Feral · Raid · v9.1.0
+- If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.
+
 ## 2026-11-01
 
 ### Feral · Mythic+ · v12.0.0

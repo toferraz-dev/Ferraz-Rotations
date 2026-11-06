@@ -1,5 +1,5 @@
 
-version: "7.0.0"
+version: "8.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-30 | Patch: 12.1 | Version: 7.0.0"
+    text: "Last update: 2026-11-05 | Patch: 12.1 | Version: 8.0.0"
 
   hp_legend:
     section: "Info"
@@ -314,6 +314,11 @@ variables:
 
   melee_engaged: enemies.combat.8y>=1
 
+  # Mark of the Wild in combat (after a battle res, a late joiner): only for you or a living ally in
+  # range, since a dead or far member would recast it every 10s. The cast can take you out of Bear Form,
+  # so it uses the HotW weave's safety: health, no heavy hit or tank buster coming, not in Incarnation.
+  motw_combat: "!var.burst_active&!var.heavy_incoming&health.pct>=config.hotw_hp_pct&variable.tank_buster_remains>config.hotw_buster_window&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
+
   hotw_weave: config.auto_hotw&talent.heart_of_the_wild&cooldown_bypass.heart_of_the_wild.ready&target.valid&target.attackable&target.in_melee&player.combat&combat.time>=config.hotw_delay&player.standing.time>=config.hotw_min_standing_time&health.pct>=config.hotw_hp_pct&!var.heavy_incoming&variable.tank_buster_remains>config.hotw_buster_window&target.time_to_die>=config.hotw_min_ttd&!buff.incarnation_guardian_of_ursoc.up&!buff.berserk.up
 
   # Berserk/Incarnation wait for the HotW weave only while it can still happen: through the
@@ -461,7 +466,8 @@ lists:
     - call_action_list,name=set_tank_var
     - call_action_list,name=engine
 
-    - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (OOC)",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (Combat)",range_check=none,if=player.combat&var.motw_combat&lastcast.mark_of_the_wild>=10
     - bear_form,name="Bear Form",range_check=none,if=buff.bear_form.down&!buff.cat_form.up&(target.attackable|enemies.40y)
 
     - cat_form,name="Cat Form (HotW)",range_check=none,if=var.hotw_weave&buff.cat_form.down

@@ -785,7 +785,7 @@ casts:
   1303486: { name: "Caustic Stomp", tags: [aoe, important, trash] }
   1303535: { name: "Essence Disruption", tags: [kickable, stunnable, channel, trash] }
   1308100: { name: "Poisoned Cheap Shot", tags: [kickable, trash] }
-  1308116: { name: "Arrow Barrage", tags: [stunnable, important, meld, trash] }   # sheet links the visual spell; real cast id unresolved
+  1308113: { name: "Arrow Barrage", tags: [stunnable, important, meld, trash] }   # sheet links the visual spell; real cast id unresolved
   1308546: { name: "Venomous Slash", tags: [avoid, tank, mixed, trash] }
   1310396: { name: "Serpent's Stormcall", tags: [tank, magical, trash], damage: 116379 }   # -avoid: WCL zone 55 keys 20-22 sweep 2026-09-13 (CLAUDE.md 2.12)
   1310683: { name: "Venom Bolt", tags: [kickable, stunnable, trash, reflectable], damage: 116379 }   # +stunnable: stopped with a stun in high-key logs

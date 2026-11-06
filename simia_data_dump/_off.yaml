@@ -181,3 +181,89 @@
 
   # Aura entries are NativeAuraDataV2 (stride 0x128): -scan aura-field health [OK].
   AURA_LAYOUT:       1
+
+70668:  # 12.1.7.70668 PTR (WowT, key 6AE1A53C08522000). offset_finder + live -scan/-casttrace 2026-10-30: [OK] = verified there.
+  # Object layout unchanged from 70340. Descriptor block moved -0x28 (reach/flags/summoner).
+  REG_OBJECTS:       0x08
+  REG_COUNT:         0x10
+  ENTRY_STRIDE:      0x10
+  ENTRY_PTR:         0x08     # [OK] -list walks 307 live entries
+
+  OBJ_GUID_LO:       0x18     # [OK] -list GUIDs carry valid type bits
+  OBJ_GUID_HI:       0x20
+  OBJ_POS_Y:         0x60     # [OK] mirrors 0xA4
+  OBJ_POS_X:         0x64
+  OBJ_POS_Z:         0x68
+  OBJ_FACING:        0x70     # [OK] 4.9236 == atan2 of both pairs (offset_finder CONFLICT 0x70/0x78 resolved)
+  OBJ_L_COS:         0x80     # [OK]
+  OBJ_L_SIN:         0x84
+  OBJ_POS2_Y:        0xA4     # [OK]
+  OBJ_POS2_X:        0xA8
+  OBJ_POS2_Z:        0xAC
+  OBJ_W_COS:         0xB4     # [OK]
+  OBJ_W_SIN:         0xB8
+  OBJ_DESC:          0xD8     # [OK]
+  OBJ_HDR_LEN:       0xE8
+
+  DESC_AURA_PTR:     0x5F0    # [OK] cnt 24
+  DESC_AURA_CNT:     0x5F8
+  DESC_SUMMONED_BY:  0x1D60   # offset_finder WEAK (70340 0x1D88 -0x28) - verify with -ownerscan
+  DESC_FLAGS:        0x1E30   # offset_finder OK - not live-checked
+  DESC_FLAGS3:       0x1E38   # offset_finder OK - not live-checked
+  DESC_BOUND_RADIUS: 0x1E48   # [OK] 0.383
+  DESC_COMBAT_REACH: 0x1E4C   # [OK] 1.500
+  DESC_EXTRA_REACH:  0x2084   # offset_finder OK, but +0x38 vs 70340 while siblings moved -0x28 - not live-checked
+  DESC_CAST_SPELL:   0x3EC    # offset_finder OK, unchanged - not live-checked (no cast during -casttrace)
+  DESC_CAST_TARGET:  0x3F8    # offset_finder FINGERPRINT
+  DESC_CHAN_SPELL:   0x424    # offset_finder OK, unchanged - not live-checked
+
+  # Aura entries NativeAuraDataV2 (stride 0x128): -scan aura-field health [OK] (offset_finder AURA_STRIDE NO-MATCH).
+  AURA_LAYOUT:       1
+
+70688:  # 12.1.5.70688 live (Wow, key 6AE2A09807354000). Same layout as 70340 — NOT the 70668 PTR section, which
+  # this build would otherwise pick (highest <= 70688) and read reach/flags/summoner 0x28 short.
+  # offset_finder output is identical to 70340's line for line (same object-field miss, see README);
+  # IDA confirms reach 0x1E74 / FLAGS 0x1E58 / FLAGS3 0x1E60 in the range functions.
+  # Live RPM 2026-10-31 (player): GUID, pos 0x60 == pos2 0xA4, facing 0x70 == atan2 of both pairs,
+  # desc @0xD8 (0xE0 = 0), 149 auras at stride 0x128 (spellId 2383 @+0xE8), reach 0.485/1.500 @0x1E70
+  # — the 70668 pair @0x1E48 reads 0.0/0.0. Permanent pet (npc 26125): owner GUID @0x1D78 + 0x1D88,
+  # 0x1D98 empty — same charm/summon/create pattern as retail 0x1B78/88/98, so SUMMONED_BY [OK].
+  # CAST_SPELL [OK]: Hearthstone 8690 @0x3EC, start/end @0x418/0x41C 10000 ms apart, clears to 0 on cancel.
+  # CAST_TARGET / CHAN_SPELL by IDA: the cast-start writer (rva 0x1EE9FD9) stores spell 0x3EC, a 16-byte
+  # GUID 0x3F8, start/end 0x418/0x41C, and resets the channel block 0x424/0x430; the channel unpacker
+  # (rva 0x6DC4AA) fills 0x424, 0x428..0x434 in order. Block unchanged since 70340.
+  # Not live-checked: EXTRA_REACH (reads 0 on nearly every unit; unused by the client).
+  REG_OBJECTS:       0x08
+  REG_COUNT:         0x10
+  ENTRY_STRIDE:      0x10
+  ENTRY_PTR:         0x08
+
+  OBJ_GUID_LO:       0x18
+  OBJ_GUID_HI:       0x20
+  OBJ_POS_Y:         0x60
+  OBJ_POS_X:         0x64
+  OBJ_POS_Z:         0x68
+  OBJ_FACING:        0x70
+  OBJ_L_COS:         0x80
+  OBJ_L_SIN:         0x84
+  OBJ_POS2_Y:        0xA4
+  OBJ_POS2_X:        0xA8
+  OBJ_POS2_Z:        0xAC
+  OBJ_W_COS:         0xB4
+  OBJ_W_SIN:         0xB8
+  OBJ_DESC:          0xD8
+  OBJ_HDR_LEN:       0xE8
+
+  DESC_AURA_PTR:     0x5F0
+  DESC_AURA_CNT:     0x5F8
+  DESC_SUMMONED_BY:  0x1D88
+  DESC_FLAGS:        0x1E58
+  DESC_FLAGS3:       0x1E60
+  DESC_BOUND_RADIUS: 0x1E70
+  DESC_COMBAT_REACH: 0x1E74
+  DESC_EXTRA_REACH:  0x204C
+  DESC_CAST_SPELL:   0x3EC
+  DESC_CAST_TARGET:  0x3F8
+  DESC_CHAN_SPELL:   0x424
+
+  AURA_LAYOUT:       1

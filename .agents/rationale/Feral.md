@@ -1134,3 +1134,10 @@ member too, which is harmless before a pull but in combat would recast every 10 
 throttle), a global each time. So the combat branch only counts `cycle.health.pct>0&cycle.range<=40`,
 drops the action-bar glow term, and skips the burst window and stealth (the cast would break the
 stealth Rake). The 9.0.0 "Mark of the Wild only out of combat" choice is reversed on request.
+
+## 12.1.0 (2026-11-01) — Shred fallback after Swipe
+
+Data dump refresh: rotation_103.yaml gained `- shred` at the end of `aoe_builder` ("Shred filler when
+Swipe is blocked/disabled; upstream has no fallback past Swipe"). Mirrored in both Feral files as
+`Shred (AoE Fallback)`. Inert while Swipe is castable (the filler line above it is always true on these
+builds), so no SimC run.

@@ -232,6 +232,20 @@ package; there is no 7-Zip on this machine. After updating, repoint every
 harness path and **re-verify the most important recent finding on the new
 binary** before trusting it.
 
+### When the nightly lags: build from source
+
+The nightly server can stall. On 2026-11-01 its newest win64 build was still 73a372b
+(2026-10-23) while `midnight` was 32 commits ahead, including the 70575 and 70688 game data.
+This machine has the VS 18 BuildTools (MSVC 14.50 with CMake and Ninja), so build the CLI
+instead: `simuild_simc.bat` clones `midnight` shallow, builds `simc` with
+`-DBUILD_GUI=OFF -DSC_NO_NETWORKING=ON -DBUILD_TESTING=OFF`, and writes
+`sim/tools/simc-1210.01.<sha>-win64/` (binary, profiles, licenses; no Qt to strip).
+No-networking only loses armory import, which this repo never uses. Then repoint `SIMC` in
+`sim/*.py` (and `sim/talent_string.py`), delete the old `sim/tools/simc-*` folder, and
+re-verify. b522cde: Feral default APL and druid talent data identical to 73a372b; the
+Tassiana gear/build deltas held (+2.46% / +7.14% vs +2.35% / +7.17%) while absolute DPS rose
+4.6% from the hotfixes.
+
 ### `py`, not `python`, for the extraction
 
 Two Pythons are installed and they resolve differently from this shell. `py7zr`

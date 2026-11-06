@@ -307,6 +307,9 @@ lists:
     # swipe_cat,if=spell_targets>2|!talent.panthers_guile
     - 106785,if=active_enemies>2|!talent.panthers_guile
 
+    # local addition: Shred filler when Swipe is blocked/disabled (upstream has no fallback past Swipe)
+    - shred
+
   # =========================================================================
   # main list
   # =========================================================================

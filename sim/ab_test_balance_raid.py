@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.73a372b-win64', 'simc.exe')
+SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.b522cde-win64', 'simc.exe')
 PROFILE = os.path.join(ROOT, 'sim', 'Ferraz_balance_raid_sw.simc' if os.environ.get('BAL_BUILD') == 'sw' else 'Ferraz_balance_raid.simc')
 APL_DIR = os.path.join(ROOT, 'sim', 'apl_balance_raid')
 OUT_DIR = os.path.join(ROOT, 'sim', 'out_balance_raid' + ('_sw' if os.environ.get('BAL_BUILD') == 'sw' else ''))
