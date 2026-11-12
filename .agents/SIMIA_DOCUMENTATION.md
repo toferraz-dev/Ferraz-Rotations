@@ -899,6 +899,26 @@ Ações virtuais são comandos especiais que podem ser sugeridos na rotação su
 
 O mecanismo de rotação Simia possui suporte a **688** expressões para formular as condições de lançamento.
 
+> [!NOTE]
+> **Atualização do catálogo 2026-11-11** (`lastUpdated` 2026-10-24, 726 → 777 entradas de sintaxe).
+> Fonte: `https://auth.simia.pro/rotation/expression-catalog.json` (precisa `curl -A "Mozilla/5.0"`).
+> As tabelas abaixo ainda são da versão anterior; o que entrou:
+>
+> - `prev.SPELL` — última ação executada foi SPELL, **dentro ou fora do GCD** (mesmo slot que
+>   `prev_gcd.1`). 0 se o nome não resolver.
+> - `action.SPELL.last_used` — tempo de combate (s desde o início) do último cast de SPELL;
+>   `-9999` se não foi lançado nesta luta. Diferente de `lastcast.SPELL` (s desde o cast, vale
+>   entre lutas).
+> - `spell_haste` — multiplicador de cast do SimC, `1/(1+haste)` (30% haste ≈ 0.769). Só o nome
+>   nu; não existe `player.spell_haste`.
+> - `target.` / `focus.` / `mouseover.` + `creature_type` (id do CreatureType.db2) e booleanos
+>   `beast`, `dragonkin`, `demon`, `elemental`, `giant`, `undead`, `humanoid`, `critter`,
+>   `mechanical`, `not_specified`, `totem`, `non_combat_pet`, `wild_pet`, `gas_cloud`, `aberration`.
+> - `var.VARNAME` reescrito: uma entrada de `variables:` é expressão, reavaliada **a cada leitura**.
+>   Uma variável de linha (`variable,name=X`) é reproduzida a partir do valor confirmado **antes do
+>   último cast**, então `op=add` e sets condicionados a `prev.X` avançam uma vez por cast; o início
+>   do combate a reseta para `default=` ou o mapa `variable:`.
+
 
 ### 11.1 Buffs — `buff.SPELL.PROPERTY`
 Verifica buffs ativos no próprio jogador. Sem o sufixo `.any`, verifica apenas buffs aplicados pelo próprio jogador.

@@ -2,6 +2,14 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-11-11
+
+### Restoration · Mythic+ · v40.0.0
+- Mark of the Wild in combat now only counts living allies in range. With someone dead in the group it used to recast every 15 seconds, spending a healing global each time, until the battle res.
+
+### Restoration · Raid · v31.0.0
+- Mark of the Wild in combat now only counts living allies in range. With someone dead in the group it used to recast every 15 seconds, spending a healing global each time, until the battle res.
+
 ## 2026-11-05
 
 ### Guardian · Mythic+ · v8.0.0

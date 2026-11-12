@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-10-05",
+  "lastUpdated": "2026-10-24",
   "operators": {
     "boolean": [
       {
@@ -702,6 +702,12 @@
           "example": "cooldown.combustion.duration>60"
         },
         {
+          "name": "base_duration",
+          "returnType": "number",
+          "description": "Same value as duration. SimC's cooldown.X.base_duration is the unmodified cooldown; ours is already that (resolveDurationFallback), so the two names are one read.",
+          "example": "cooldown.convoke_the_spirits.base_duration"
+        },
+        {
           "name": "cast_count",
           "returnType": "number",
           "description": "Number of times the spell has been cast (from C_Spell.GetSpellCastCount).",
@@ -881,6 +887,12 @@
           "returnType": "number",
           "description": "Spell id the button currently casts (C_Spell.GetOverrideSpell); the spell's own id when not overridden, 0 when not in the spellbook.",
           "example": "action.432459.override_id=432472"
+        },
+        {
+          "name": "last_used",
+          "returnType": "number",
+          "description": "Combat time, in seconds since combat start, of this spell's last cast. -9999 if it has not been cast this fight, so last_used<0 means not yet. lastcast.SPELL is seconds since that cast (9999 if never) and cannot express the not-yet test.",
+          "example": "action.wild_mushroom.last_used<0"
         }
       ],
       "expressions": [
@@ -943,6 +955,12 @@
           "returnType": "number",
           "description": "Spell id pressing SPELL casts right now (C_Spell.GetOverrideSpell, refreshed <=250ms). SPELL's own id when not overridden, 0 when SPELL has no spellbook row. Reads SPELL's exact row (no morph fallback); pin SPELL numerically when the name collides. Backs the next_armament=holy_bulwark|sacred_weapon aliases in _common.yaml.",
           "example": "action.432459.override_id=432472"
+        },
+        {
+          "syntax": "action.SPELL.last_used",
+          "returnType": "number",
+          "description": "Combat time of SPELL's last cast, seconds since combat start. -9999 when not cast this fight (cast timestamp before combat start, or none). last_used<0 is the not-yet test. combat.time-action.SPELL.last_used<N matches lastcast.SPELL<N; the sentinels differ (9999 vs time-(-9999)) but both fail a <N check when the spell has not been cast.",
+          "example": "combat.time-action.fury_of_elune.last_used<10"
         },
         {
           "syntax": "action.SPELL.blocked",
@@ -1645,6 +1663,12 @@
               "example": "haste_pct>30"
             },
             {
+              "syntax": "spell_haste",
+              "returnType": "number",
+              "description": "SimC cast-time multiplier, 1/(1+haste). 30% haste is about 0.769. Bare name only — there is no player.spell_haste. haste_pct is the percent, not this.",
+              "example": "3*spell_haste"
+            },
+            {
               "syntax": "player.crit_pct",
               "aliases": [
                 "player.crit",
@@ -2168,6 +2192,102 @@
               "example": "target.classification>=3"
             },
             {
+              "syntax": "target.creature_type",
+              "returnType": "number",
+              "description": "CreatureType.db2 id. 0 none, 1 Beast, 2 Dragonkin, 3 Demon, 4 Elemental, 5 Giant, 6 Undead, 7 Humanoid, 8 Critter, 9 Mechanical, 10 Not specified, 11 Totem, 12 Non-combat Pet, 13 Gas Cloud, 14 Wild Pet, 15 Aberration. The same suffixes work on pet and tank1-tank3.",
+              "example": "target.creature_type=7"
+            },
+            {
+              "syntax": "target.beast",
+              "returnType": "bool",
+              "description": "Beast (CreatureType id 1).",
+              "example": "target.beast"
+            },
+            {
+              "syntax": "target.dragonkin",
+              "returnType": "bool",
+              "description": "Dragonkin (CreatureType id 2).",
+              "example": "target.dragonkin"
+            },
+            {
+              "syntax": "target.demon",
+              "returnType": "bool",
+              "description": "Demon (CreatureType id 3).",
+              "example": "target.demon"
+            },
+            {
+              "syntax": "target.elemental",
+              "returnType": "bool",
+              "description": "Elemental (CreatureType id 4).",
+              "example": "target.elemental"
+            },
+            {
+              "syntax": "target.giant",
+              "returnType": "bool",
+              "description": "Giant (CreatureType id 5).",
+              "example": "target.giant"
+            },
+            {
+              "syntax": "target.undead",
+              "returnType": "bool",
+              "description": "Undead (CreatureType id 6).",
+              "example": "target.undead"
+            },
+            {
+              "syntax": "target.humanoid",
+              "returnType": "bool",
+              "description": "Humanoid (CreatureType id 7).",
+              "example": "target.humanoid"
+            },
+            {
+              "syntax": "target.critter",
+              "returnType": "bool",
+              "description": "Critter (CreatureType id 8).",
+              "example": "target.critter"
+            },
+            {
+              "syntax": "target.mechanical",
+              "returnType": "bool",
+              "description": "Mechanical (CreatureType id 9).",
+              "example": "target.mechanical"
+            },
+            {
+              "syntax": "target.not_specified",
+              "returnType": "bool",
+              "description": "Not specified (CreatureType id 10).",
+              "example": "target.not_specified"
+            },
+            {
+              "syntax": "target.totem",
+              "returnType": "bool",
+              "description": "Totem (CreatureType id 11).",
+              "example": "target.totem"
+            },
+            {
+              "syntax": "target.non_combat_pet",
+              "returnType": "bool",
+              "description": "Non-combat Pet (CreatureType id 12).",
+              "example": "target.non_combat_pet"
+            },
+            {
+              "syntax": "target.gas_cloud",
+              "returnType": "bool",
+              "description": "Gas Cloud (CreatureType id 13).",
+              "example": "target.gas_cloud"
+            },
+            {
+              "syntax": "target.wild_pet",
+              "returnType": "bool",
+              "description": "Wild Pet (CreatureType id 14).",
+              "example": "target.wild_pet"
+            },
+            {
+              "syntax": "target.aberration",
+              "returnType": "bool",
+              "description": "Aberration (CreatureType id 15).",
+              "example": "target.aberration"
+            },
+            {
               "syntax": "target.threat",
               "returnType": "number",
               "description": "Threat level (0-3, -1 if none).",
@@ -2625,6 +2745,102 @@
               "description": "Unit classification (minus/trivial/normal/rare/elite/rareelite/worldboss)."
             },
             {
+              "syntax": "focus.creature_type",
+              "returnType": "number",
+              "description": "CreatureType.db2 id. 0 none, 1 Beast, 2 Dragonkin, 3 Demon, 4 Elemental, 5 Giant, 6 Undead, 7 Humanoid, 8 Critter, 9 Mechanical, 10 Not specified, 11 Totem, 12 Non-combat Pet, 13 Gas Cloud, 14 Wild Pet, 15 Aberration. The same suffixes work on pet and tank1-tank3.",
+              "example": "focus.creature_type=7"
+            },
+            {
+              "syntax": "focus.beast",
+              "returnType": "bool",
+              "description": "Beast (CreatureType id 1).",
+              "example": "focus.beast"
+            },
+            {
+              "syntax": "focus.dragonkin",
+              "returnType": "bool",
+              "description": "Dragonkin (CreatureType id 2).",
+              "example": "focus.dragonkin"
+            },
+            {
+              "syntax": "focus.demon",
+              "returnType": "bool",
+              "description": "Demon (CreatureType id 3).",
+              "example": "focus.demon"
+            },
+            {
+              "syntax": "focus.elemental",
+              "returnType": "bool",
+              "description": "Elemental (CreatureType id 4).",
+              "example": "focus.elemental"
+            },
+            {
+              "syntax": "focus.giant",
+              "returnType": "bool",
+              "description": "Giant (CreatureType id 5).",
+              "example": "focus.giant"
+            },
+            {
+              "syntax": "focus.undead",
+              "returnType": "bool",
+              "description": "Undead (CreatureType id 6).",
+              "example": "focus.undead"
+            },
+            {
+              "syntax": "focus.humanoid",
+              "returnType": "bool",
+              "description": "Humanoid (CreatureType id 7).",
+              "example": "focus.humanoid"
+            },
+            {
+              "syntax": "focus.critter",
+              "returnType": "bool",
+              "description": "Critter (CreatureType id 8).",
+              "example": "focus.critter"
+            },
+            {
+              "syntax": "focus.mechanical",
+              "returnType": "bool",
+              "description": "Mechanical (CreatureType id 9).",
+              "example": "focus.mechanical"
+            },
+            {
+              "syntax": "focus.not_specified",
+              "returnType": "bool",
+              "description": "Not specified (CreatureType id 10).",
+              "example": "focus.not_specified"
+            },
+            {
+              "syntax": "focus.totem",
+              "returnType": "bool",
+              "description": "Totem (CreatureType id 11).",
+              "example": "focus.totem"
+            },
+            {
+              "syntax": "focus.non_combat_pet",
+              "returnType": "bool",
+              "description": "Non-combat Pet (CreatureType id 12).",
+              "example": "focus.non_combat_pet"
+            },
+            {
+              "syntax": "focus.gas_cloud",
+              "returnType": "bool",
+              "description": "Gas Cloud (CreatureType id 13).",
+              "example": "focus.gas_cloud"
+            },
+            {
+              "syntax": "focus.wild_pet",
+              "returnType": "bool",
+              "description": "Wild Pet (CreatureType id 14).",
+              "example": "focus.wild_pet"
+            },
+            {
+              "syntax": "focus.aberration",
+              "returnType": "bool",
+              "description": "Aberration (CreatureType id 15).",
+              "example": "focus.aberration"
+            },
+            {
               "syntax": "focus.threat",
               "returnType": "number",
               "description": "Threat level (0-3, -1 if none)."
@@ -2997,6 +3213,102 @@
               "syntax": "mouseover.classification",
               "returnType": "number",
               "description": "Unit classification (minus/trivial/normal/rare/elite/rareelite/worldboss)."
+            },
+            {
+              "syntax": "mouseover.creature_type",
+              "returnType": "number",
+              "description": "CreatureType.db2 id. 0 none, 1 Beast, 2 Dragonkin, 3 Demon, 4 Elemental, 5 Giant, 6 Undead, 7 Humanoid, 8 Critter, 9 Mechanical, 10 Not specified, 11 Totem, 12 Non-combat Pet, 13 Gas Cloud, 14 Wild Pet, 15 Aberration. The same suffixes work on pet and tank1-tank3.",
+              "example": "mouseover.creature_type=7"
+            },
+            {
+              "syntax": "mouseover.beast",
+              "returnType": "bool",
+              "description": "Beast (CreatureType id 1).",
+              "example": "mouseover.beast"
+            },
+            {
+              "syntax": "mouseover.dragonkin",
+              "returnType": "bool",
+              "description": "Dragonkin (CreatureType id 2).",
+              "example": "mouseover.dragonkin"
+            },
+            {
+              "syntax": "mouseover.demon",
+              "returnType": "bool",
+              "description": "Demon (CreatureType id 3).",
+              "example": "mouseover.demon"
+            },
+            {
+              "syntax": "mouseover.elemental",
+              "returnType": "bool",
+              "description": "Elemental (CreatureType id 4).",
+              "example": "mouseover.elemental"
+            },
+            {
+              "syntax": "mouseover.giant",
+              "returnType": "bool",
+              "description": "Giant (CreatureType id 5).",
+              "example": "mouseover.giant"
+            },
+            {
+              "syntax": "mouseover.undead",
+              "returnType": "bool",
+              "description": "Undead (CreatureType id 6).",
+              "example": "mouseover.undead"
+            },
+            {
+              "syntax": "mouseover.humanoid",
+              "returnType": "bool",
+              "description": "Humanoid (CreatureType id 7).",
+              "example": "mouseover.humanoid"
+            },
+            {
+              "syntax": "mouseover.critter",
+              "returnType": "bool",
+              "description": "Critter (CreatureType id 8).",
+              "example": "mouseover.critter"
+            },
+            {
+              "syntax": "mouseover.mechanical",
+              "returnType": "bool",
+              "description": "Mechanical (CreatureType id 9).",
+              "example": "mouseover.mechanical"
+            },
+            {
+              "syntax": "mouseover.not_specified",
+              "returnType": "bool",
+              "description": "Not specified (CreatureType id 10).",
+              "example": "mouseover.not_specified"
+            },
+            {
+              "syntax": "mouseover.totem",
+              "returnType": "bool",
+              "description": "Totem (CreatureType id 11).",
+              "example": "mouseover.totem"
+            },
+            {
+              "syntax": "mouseover.non_combat_pet",
+              "returnType": "bool",
+              "description": "Non-combat Pet (CreatureType id 12).",
+              "example": "mouseover.non_combat_pet"
+            },
+            {
+              "syntax": "mouseover.gas_cloud",
+              "returnType": "bool",
+              "description": "Gas Cloud (CreatureType id 13).",
+              "example": "mouseover.gas_cloud"
+            },
+            {
+              "syntax": "mouseover.wild_pet",
+              "returnType": "bool",
+              "description": "Wild Pet (CreatureType id 14).",
+              "example": "mouseover.wild_pet"
+            },
+            {
+              "syntax": "mouseover.aberration",
+              "returnType": "bool",
+              "description": "Aberration (CreatureType id 15).",
+              "example": "mouseover.aberration"
             },
             {
               "syntax": "mouseover.threat",
@@ -4099,8 +4411,14 @@
       "id": "prev_gcd_lastcast",
       "name": "Prev GCD & Last Cast",
       "description": "Check what was cast recently.",
-      "syntax": "prev_gcd.N.SPELL / prev_off_gcd.SPELL / lastcast.SPELL",
+      "syntax": "prev.SPELL / prev_gcd.N.SPELL / prev_off_gcd.SPELL / lastcast.SPELL",
       "expressions": [
+        {
+          "syntax": "prev.SPELL",
+          "returnType": "bool",
+          "description": "Last executed action was this spell, on or off the GCD. Same slot as prev_gcd.1: newest entry in lastCasts, which records every cast. 0 when the name does not resolve.",
+          "example": "prev.eclipse"
+        },
         {
           "syntax": "prev_gcd.1.SPELL",
           "returnType": "bool",
@@ -5820,7 +6138,7 @@
             "variable.VARNAME"
           ],
           "returnType": "number",
-          "description": "User-defined variable (from the variables: section), evaluated each tick. Unknown names read 0 and log a warning.",
+          "description": "User-defined variable. A variables: entry is an expression, re-evaluated on each read. An action-line variable (variable,name=X) is replayed from the value committed before the newest cast, so op=add and prev.X-gated sets advance once per cast, and combat start resets it to default= or the variable: map. Unknown names read 0 and log a warning.",
           "example": "var.pooling"
         },
         {
@@ -5839,7 +6157,7 @@
           "example": "config.auto_combat.has(1)"
         }
       ],
-      "notes": "There is no cfg. prefix - cfg.X is an unknown expression and reads 0. Bare names of declared variables are rewritten to var.NAME automatically. settings.NAME.has(X) is not supported; use config.NAME.has(X)."
+      "notes": "There is no cfg. prefix - cfg.X is an unknown expression and reads 0. Bare names of declared variables are rewritten to var.NAME automatically. settings.NAME.has(X) is not supported; use config.NAME.has(X). variable: (singular) is numeric combat-start defaults for action-line variables, not expressions. A walk that locks the pick before the variable block keeps the previous cast's values, so that block belongs immediately after the main head."
     },
     {
       "id": "softinteract",

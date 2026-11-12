@@ -9,6 +9,7 @@ version: 1
 #
 # Format:  cast_id: { name: "SpellName", buff: buff_id }
 #       or cast_id: { name: "SpellName", debuff: debuff_id }
+#  optional use_spellnames: true  -> match every cast/aura named `name:` (rank ids, forever)
 #
 # Usage in rotation: !pred.buff.rite_of_sanctification.up
 

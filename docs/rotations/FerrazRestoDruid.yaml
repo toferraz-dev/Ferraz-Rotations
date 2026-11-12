@@ -1,4 +1,4 @@
-version: "39.0.0"
+version: "40.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -23,7 +23,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-30 | Patch: 12.1 | Version: 39.0.0"
+    text: "Last update: 2026-11-11 | Patch: 12.1 | Version: 40.0.0"
 
   hp_legend:
     section: "Info"
@@ -614,6 +614,8 @@ lists:
     - call_action_list,name=moving,if=player.moving&!config.force_dps
     - call_action_list,name=active_healing,if=!config.force_dps
 
-    - mark_of_the_wild,range_check=none,name="Mark of the Wild (low prio)",if=(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=15
+    # Only living allies in range: a dead or far member kept this recasting every 15 s, a healing global
+    # each time, until the battle res. The action-bar glow term is dropped for the same reason.
+    - mark_of_the_wild,range_check=none,name="Mark of the Wild (low prio)",if=(group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0|buff.mark_of_the_wild.down.any)&lastcast.mark_of_the_wild>=15
 
     - call_action_list,name=ranged_dps,if=config.ranged_dps&var.can_dps&target.exists&target.alive&!target.friendly&target.combat

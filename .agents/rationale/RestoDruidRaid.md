@@ -1093,3 +1093,9 @@ Reported on Guardian: Mark of the Wild was not being cast. Every MotW line read 
 Now also group.count(cycle.buff.mark_of_the_wild.down.any)>0, the check the official Simia
 rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 ```
+
+---
+
+## Mark of the Wild (low prio): living allies in range only (2026-11-11)
+
+The in-combat line counted `group.count(cycle.buff.mark_of_the_wild.down.any)`, which includes dead and far members, plus the action-bar glow. With someone dead it recast every 15 s (the lastcast throttle), a healing global each time. Now `cycle.health.pct>0&cycle.range<=40`, glow term dropped; same fix as Feral 12.0.0 / Guardian 8.0.0.

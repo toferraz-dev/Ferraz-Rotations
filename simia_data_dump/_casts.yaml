@@ -19,7 +19,7 @@ version: 1
 #   meld         - Droppable with Shadowmeld (channels) — also droppable with Feign Death
 #   freedom      - Needs freedom/root break
 #   physical, magical, mixed - Damage type
-#   nonphys      - Non-physical damage (shadow/arcane/etc.); treated as magical for DR — alias for non_phys used in _aura.yaml
+#   non_phys     - Non-physical damage (shadow/arcane/etc.); treated as magical for DR (SchoolFromTags knows only this spelling)
 #   zephyr       - AoE spell mitigated by Zephyr & Feint
 #   stopcasting  - Marks a spell that locks a school on hit; use incoming_cast.stopcasting.up to trigger stop_casting
 #   blockable    - Physical hit that can be blocked; use incoming_cast.blockable.up to fire Shield Block / active-block cooldowns
@@ -30,6 +30,8 @@ version: 1
 #   show_all     - Cast bar notification shown regardless of target (AoE spells the whole group must react to)
 #
 # Per-cast fields (not tags — plain keys on the entry, alongside `damage` / `dr_type`):
+#   ANY numeric key is readable as <unit>.casting.<key> while that cast runs (no client build;
+#   absent = falls through to 0). The keys below also drive engine behaviour.
 #   interrupt_after: N    - seconds; shared kick aliases won't kick until casting.elapsed>=N
 #   interrupt_remains: N  - seconds; shared kick aliases only kick once casting.remains<=N
 #     Both default to 0 = no gate and AND on top of config.interrupt_pct, so they only ever
@@ -241,7 +243,7 @@ casts:
   1262508: { name: "Void Infusion", tags: [meld, reflectable] }
 
   # Skyreach 
-  153954: { name: "Cast down", tags: [nonphys, show_on_me] }
+  153954: { name: "Cast down", tags: [non_phys, show_on_me] }
   1253840: { name: "Lens Flare", tags: [magic, show_on_me] }
   1254666: { name: "Ricocheting Chakram", tags: [aoe], damage: 40676, dr_type: magic }
   1254670: { name: "Rushing Winds", tags: [purge, tank, physical] }
@@ -481,7 +483,7 @@ casts:
   1307567: { name: "Mass Envenom", tags: [aoe, kickable, important, trash, reflectable] }
   1308865: { name: "Infest", tags: [aoe, avoid, important, trash] }
   1289416: { name: "Envenom", tags: [kickable, stunnable, trash, reflectable] }   # WCL: High Evolutionist; sheet gave 1307571 (the DoT)
-  1306381: { name: "Fetid Spit", tags: [stunnable, trash, reflectable] }   # WCL: Primal Serpent; stunned in logs
+  1306381: { name: "Fetid Spit", tags: [stunnable, trash] }   # WCL: Primal Serpent; stunned in logs
 
   # Altar of Fangs (Boss)
   1287811: { name: "Uncoil", tags: [aoe], damage: 145473 }
@@ -531,7 +533,7 @@ casts:
   # Blinding Vale (Boss)
   1234753: { name: "Bedrock Slam", tags: [tank, mixed], damage: 484912 }   # -aoe/-avoid: WCL zone 55 keys 20-22 sweep 2026-09-13 (CLAUDE.md 2.12)
   1234850: { name: "Lightsower Dash", tags: [frontal] }
-  1235564: { name: "Lightblossom Beam", tags: [channel, aoe, reflectable] }   # +reflectable: 2 warrior reflects ~0.1s into the channel (Kezkitt, S2 top keys 2026-10-24)
+  1235564: { name: "Lightblossom Beam", tags: [channel, aoe] }   # +reflectable: 2 warrior reflects ~0.1s into the channel (Kezkitt, S2 top keys 2026-10-24)
   1235616: { name: "Light Bolt", tags: [kickable, reflectable] }
   1235752: { name: "Lightbloom Overgrowth", tags: [channel, aoe] }   # was 1235751 - never appears in logs; id confirmed from WCL
   1235828: { name: "Light-Scorched Earth", tags: [avoid], damage: 96982 }   # was 1235814 - never appears in logs; id confirmed from WCL
@@ -640,7 +642,7 @@ casts:
 
   # Kings Rest (Boss)
   1303488: { name: "Savage Maul", tags: [tank, physical, blockable] }   # WCL: cast id; 1303490 is the impact
-  265773: { name: "Spit Gold", tags: [aoe, avoid, reflectable] }
+  265773: { name: "Spit Gold", tags: [aoe, avoid] }
   265781: { name: "Serpentine Gust", tags: [aoe], damage: 145473 }
   265910: { name: "Tail Thrash", tags: [tank, physical, blockable], damage: 630385 }
   266206: { name: "Whirling Axes", tags: [avoid] }
