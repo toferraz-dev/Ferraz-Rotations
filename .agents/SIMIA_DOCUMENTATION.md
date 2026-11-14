@@ -246,7 +246,7 @@ foi verificado em jogo por este repositório.
 
 | Modificador | Usos | O que parece fazer | Onde aparece |
 |---|---|---|---|
-| `use_off_gcd=1` | 52 | Variante de `off_gcd=true`. Vários autores usam a forma `use_off_gcd=1` em vez da catalogada. **Não é confirmado que as duas sejam a mesma coisa** — se `use_off_gcd` for ignorado pelo motor, a linha simplesmente consome um GCD normal. As rotações Guardian deste repo dependem disso para o Ironfur. | `community_Argent_Crusade_Holy_Paladin`, `community_Battle_Nurse_Paladin`, Guardian daqui |
+| `use_off_gcd=1` | 52 | Variante de `off_gcd=true`. Vários autores usam a forma `use_off_gcd=1` em vez da catalogada. **Confirmado: não são a mesma coisa.** O catálogo diz "SimC off-GCD hint. Parsed, ignored — use off_gcd=1": a linha consome um GCD normal. O Guardian deste repo usava isso no Ironfur e trocou para `off_gcd=true` na 9.0.0 (2026-11-14). | `community_Argent_Crusade_Holy_Paladin`, `community_Battle_Nurse_Paladin`, Guardian daqui |
 | `use_while_casting=1` | 19 | Permite lançar durante o cast de outro feitiço. Sempre pareado com `use_off_gcd=1` + `interrupt=true` no padrão Fire Blast. | `community_Jecht_Fire_Mage` |
 | `chain=1` | 4 | Encadeia canalizações — mantém o canal rodando em vez de recomeçar. | `community_Shadow_priest___TeK` (Mind Flay) |
 | `interrupt_if=` | 3 | Corta a própria canalização quando a expressão vira verdadeira. Aceita número (`interrupt_if=2`, ticks) e expressão (`interrupt_if=energy.time_to_max<2`). | `community_LPOutlaw_V1`, `community_Shadow_priest___TeK` |
@@ -900,6 +900,22 @@ Ações virtuais são comandos especiais que podem ser sugeridos na rotação su
 O mecanismo de rotação Simia possui suporte a **688** expressões para formular as condições de lançamento.
 
 > [!NOTE]
+> **Atualização do catálogo 2026-11-14** (`lastUpdated` 2026-11-08, 777 → 793 entradas):
+>
+> - **`cycle.is_player` removido → `cycle.self`** (as rotações deste repo já migraram). Novos
+>   `target.self` / `focus.self` / `mouseover.self`.
+> - `cycle.player`, `target.player`, `focus.player`, `mouseover.player` — é personagem de jogador
+>   (GUID `Player-`), não NPC. `class_id>0` **não** serve: NPC também reporta classe.
+> - `aura.SPELL.PROPERTY` — lista de auras sem filtro (inclui perks de acampamento e passivos que
+>   não são helpful nem harmful, que `buff.X` / `debuff.X` nunca enxergam). Sempre todas as fontes.
+> - `<unit>.npc.<Key>` — qualquer chave da entrada do `_npcdata.yaml` (0 se ausente); unidades
+>   target, focus, mouseover, pet, tank1-3. `<unit>.casting.<key>` — qualquer chave numérica da
+>   entrada do `_casts.yaml` do cast em andamento.
+> - `<unit>.purgeable.<tipo>` e `cycle.dispelable.<tipo>` genéricos (magic, enrage, curse, disease,
+>   poison, bleed).
+> - `minion.NPC_ID.distance` / `.range` / `.target_distance` / `.enemies.N` — posição do summon
+>   mais novo (totens contam como minion). 1e9 quando não existe.
+>
 > **Atualização do catálogo 2026-11-11** (`lastUpdated` 2026-10-24, 726 → 777 entradas de sintaxe).
 > Fonte: `https://auth.simia.pro/rotation/expression-catalog.json` (precisa `curl -A "Mozilla/5.0"`).
 > As tabelas abaixo ainda são da versão anterior; o que entrou:

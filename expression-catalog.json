@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-10-24",
+  "lastUpdated": "2026-11-08",
   "operators": {
     "boolean": [
       {
@@ -369,6 +369,60 @@
         }
       ],
       "notes": "Without .any, only checks buffs cast by the player. Use .any for external buffs like Bloodlust. player.buff.SPELL.PROPERTY is an exact alias. An unknown property returns 0. Effect points need the explicit unit form: player.buff.SPELL.points.N (see Player)."
+    },
+    {
+      "id": "auras",
+      "name": "Auras (unfiltered)",
+      "description": "Check the unfiltered aura list: every aura row on the unit, including camp perks and passives flagged neither helpful nor harmful, which buff.X and debuff.X never see. Always checks all sources.",
+      "syntax": "aura.SPELL.PROPERTY",
+      "parameters": {
+        "SPELL": "Spell name in snake_case (e.g., boosted_intellect) or a numeric spell id (e.g., 1229513)"
+      },
+      "properties": [
+        {
+          "name": "up",
+          "returnType": "bool",
+          "description": "Aura is currently active.",
+          "example": "aura.boosted_intellect.up"
+        },
+        {
+          "name": "down",
+          "returnType": "bool",
+          "description": "Aura is not active.",
+          "example": "aura.boosted_intellect.down"
+        },
+        {
+          "name": "stack",
+          "returnType": "number",
+          "description": "Stack count, at least 1 while up. 0 when down.",
+          "example": "aura.1229513.stack>=1"
+        },
+        {
+          "name": "react",
+          "returnType": "number",
+          "description": "Same as stack on this list: at least 1 while up, 0 when down.",
+          "example": "aura.1229513.react>=1"
+        },
+        {
+          "name": "remains",
+          "returnType": "number",
+          "description": "Seconds remaining. 999 for a permanent aura, 0 when down.",
+          "example": "aura.boosted_intellect.remains>60"
+        },
+        {
+          "name": "duration",
+          "returnType": "number",
+          "description": "Applied duration in seconds. 0 when down or permanent (unlike buff.X.duration, this is not the DBC base).",
+          "example": "aura.boosted_intellect.duration"
+        },
+        {
+          "name": "elapsed",
+          "returnType": "number",
+          "description": "Seconds since applied. 0 when down or permanent.",
+          "example": "aura.boosted_intellect.elapsed>3"
+        }
+      ],
+      "notes": "Reads the player. player.aura.SPELL.PROPERTY is an exact alias; target.aura.SPELL.PROPERTY and the other unit forms read that unit. .any is accepted and ignored. Use the numeric id when several spells share a name. Any other property returns 0. buff.X and debuff.X are unchanged. Snapshots print this list under -- AURAS UNFILTERED --."
     },
     {
       "id": "debuffs",
@@ -2198,6 +2252,18 @@
               "example": "target.creature_type=7"
             },
             {
+              "syntax": "target.player",
+              "returnType": "bool",
+              "description": "Unit is a player character (GUID type Player-). class_id>0 is not a player test: NPCs report a class too.",
+              "example": "target.player"
+            },
+            {
+              "syntax": "target.self",
+              "returnType": "bool",
+              "description": "Unit is you.",
+              "example": "target.self"
+            },
+            {
               "syntax": "target.beast",
               "returnType": "bool",
               "description": "Beast (CreatureType id 1).",
@@ -2437,6 +2503,12 @@
               "example": "target.casting.interrupt_remains=0|target.casting.remains<=target.casting.interrupt_remains"
             },
             {
+              "syntax": "<unit>.casting.<key>",
+              "returnType": "number",
+              "description": "Any numeric key on the live cast's _casts.yaml entry (case-insensitive). New keys need only YAML. Answers only when the entry has the key; otherwise falls through to the other casting.* handlers and ends at 0. Units: target, focus, mouseover, pet, tank1-3.",
+              "example": "target.casting.damage>0"
+            },
+            {
               "syntax": "target.casting.important",
               "returnType": "bool",
               "description": "Cast/channel is flagged important by the game (C_Spell.IsSpellImportant).",
@@ -2502,6 +2574,12 @@
               "example": "target.purgeable.enrage"
             },
             {
+              "syntax": "<unit>.purgeable.<type>",
+              "returnType": "bool",
+              "description": "Unit (target/focus/mouseover) has a buff of that dispel type: magic, enrage, curse, disease, poison, bleed.",
+              "example": "mouseover.purgeable.magic"
+            },
+            {
               "syntax": "target.dispelable.SPELL",
               "returnType": "bool",
               "description": "Target has buff dispelable by SPELL.",
@@ -2523,6 +2601,12 @@
               "returnType": "bool",
               "description": "NPC should bypass combat requirements (from _npcdata.yaml).",
               "example": "target.bypass_combat"
+            },
+            {
+              "syntax": "<unit>.npc.<Key>",
+              "returnType": "number",
+              "description": "Any key on the unit's _npcdata.yaml entry (case-insensitive, bool = 0/1, 0 when absent). New tags need only YAML. Units: target, focus, mouseover, pet, tank1-3.",
+              "example": "rend,if=!target.npc.NoBleed"
             },
             {
               "syntax": "target.should_stun",
@@ -2749,6 +2833,18 @@
               "returnType": "number",
               "description": "CreatureType.db2 id. 0 none, 1 Beast, 2 Dragonkin, 3 Demon, 4 Elemental, 5 Giant, 6 Undead, 7 Humanoid, 8 Critter, 9 Mechanical, 10 Not specified, 11 Totem, 12 Non-combat Pet, 13 Gas Cloud, 14 Wild Pet, 15 Aberration. The same suffixes work on pet and tank1-tank3.",
               "example": "focus.creature_type=7"
+            },
+            {
+              "syntax": "focus.player",
+              "returnType": "bool",
+              "description": "Unit is a player character (GUID type Player-). class_id>0 is not a player test: NPCs report a class too.",
+              "example": "focus.player"
+            },
+            {
+              "syntax": "focus.self",
+              "returnType": "bool",
+              "description": "Unit is you.",
+              "example": "focus.self"
             },
             {
               "syntax": "focus.beast",
@@ -3219,6 +3315,18 @@
               "returnType": "number",
               "description": "CreatureType.db2 id. 0 none, 1 Beast, 2 Dragonkin, 3 Demon, 4 Elemental, 5 Giant, 6 Undead, 7 Humanoid, 8 Critter, 9 Mechanical, 10 Not specified, 11 Totem, 12 Non-combat Pet, 13 Gas Cloud, 14 Wild Pet, 15 Aberration. The same suffixes work on pet and tank1-tank3.",
               "example": "mouseover.creature_type=7"
+            },
+            {
+              "syntax": "mouseover.player",
+              "returnType": "bool",
+              "description": "Unit is a player character (GUID type Player-). class_id>0 is not a player test: NPCs report a class too.",
+              "example": "mouseover.player"
+            },
+            {
+              "syntax": "mouseover.self",
+              "returnType": "bool",
+              "description": "Unit is you.",
+              "example": "mouseover.self"
             },
             {
               "syntax": "mouseover.beast",
@@ -4631,10 +4739,16 @@
               "example": "cycle.dps"
             },
             {
-              "syntax": "cycle.is_player",
+              "syntax": "cycle.self",
               "returnType": "bool",
               "description": "The current cycle member is you.",
-              "example": "cycle.is_player"
+              "example": "cycle.self"
+            },
+            {
+              "syntax": "cycle.player",
+              "returnType": "bool",
+              "description": "The current cycle member is a player character (GUID type Player-), not an NPC.",
+              "example": "cycle.player"
             },
             {
               "syntax": "cycle.spec_id",
@@ -4735,6 +4849,12 @@
               "returnType": "bool",
               "description": "Has curse debuff.",
               "example": "cycle.dispelable.curse"
+            },
+            {
+              "syntax": "cycle.dispelable.<type>",
+              "returnType": "bool",
+              "description": "Has a debuff of that dispel type: magic, curse, disease, poison, enrage, bleed.",
+              "example": "cycle.dispelable.bleed"
             },
             {
               "syntax": "cycle.dispelable.list.SPELL",
@@ -5411,6 +5531,30 @@
           "returnType": "number",
           "description": "Seconds since the OLDEST one appeared — the first of a group to expire. Backs the .remains_min aliases.",
           "example": "minion.237409.max_elapsed>25"
+        },
+        {
+          "syntax": "minion.NPC_ID.distance",
+          "returnType": "number",
+          "description": "Center-to-center yards from you to the NEWEST copy (object manager position). 1e9 when none is out. Totems are minions too: Stoneskin Totem rank 1 is npc 5873.",
+          "example": "minion.5873.distance>20"
+        },
+        {
+          "syntax": "minion.NPC_ID.range",
+          "returnType": "number",
+          "description": "Edge yards from you to the newest copy: center distance minus both combat reaches, floored at 0 (same rule as target.range). 1e9 when none is out.",
+          "example": "minion.5873.range>15"
+        },
+        {
+          "syntax": "minion.NPC_ID.target_distance",
+          "returnType": "number",
+          "description": "Center-to-center yards from your target to the newest copy. 1e9 when none is out or you have no target.",
+          "example": "minion.5873.target_distance<8"
+        },
+        {
+          "syntax": "minion.NPC_ID.enemies.N",
+          "returnType": "number",
+          "description": "Enemy nameplates within N yards (1-100) of the newest copy's center, plus each enemy's combat reach. Ignores the AoE toggle. 0 when none is out.",
+          "example": "minion.5873.enemies.8>=3"
         }
       ],
       "notes": "Known npc ids: 27829 Ebon Gargoyle (25s) | 237409 Army of the Dead ghoul (30s) | 163366 Magus of the Dead (15s) | 264321 Lord of the Dead (15s) | 221632-221635 the four Riders (10s) | 26125 the permanent DK pet (a Pet- GUID, type 10; guardians are type 8 Creature).<br>Durations are authored from SimC, not from the summon spell's own duration field — 4 of 8 disagree. Generated for reference by SimC_APL_Reverser/gen_minions.py into _minions.yaml, which is NOT loaded: the live values are hand-copied into the expressions: block of _common.yaml.<br>_common.yaml provides friendlier aliases: minion.gargoyle.remains, minion.army_ghoul.remains(.remains_min), minion.magus.remains(.remains_min), minion.lord_of_the_dead.remains, plus pet.<name>.active forms.<br>Only npc ids actually referenced by a rotation are collected at parse time and published to the entity walk, so a spec with no minion expressions scans nothing."

@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-11-14
 
+### Guardian · Mythic+ · v9.0.0
+- Fixed: Ironfur now goes out off the global cooldown, as intended. The off-GCD marker it used is ignored by Simia, so every Ironfur waited for the global and took the slot of a Mangle, Thrash or Moonfire.
+
 ### Guardian · Mythic+ · v8.1.0
 - Internal: uses the current Simia name for "this party member is you". No change in behavior.
 

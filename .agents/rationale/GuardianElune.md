@@ -1321,3 +1321,12 @@ should only pay that when nothing is about to hit.
 User: `cycle.is_player` is deprecated, use `cycle.self`. The catalog (lastUpdated 2026-10-24) still lists only
 `cycle.is_player`; renamed on the user's word. If `cycle.self` does not resolve, every self line (self Lifebloom,
 self Swiftmend, self dispels) reads false: check a /simia snapshot.
+
+---
+
+## 9.0.0 (2026-11-14) — Ironfur really off the GCD
+
+The 7 Ironfur lines used `use_off_gcd=1`. The expression catalog lists it as "SimC off-GCD hint. Parsed,
+ignored - use off_gcd=1 for real off-GCD handling" (already so in the 2026-10-24 catalog), so Ironfur was
+an on-GCD action: it waited for the global and displaced a Mangle/Thrash/Moonfire. Now `off_gcd=true`.
+SIMIA_DOCUMENTATION section 3 had listed `use_off_gcd=1` as "not confirmed to be the same"; it is not.
