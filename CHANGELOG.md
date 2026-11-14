@@ -2,6 +2,17 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-11-14
+
+### Guardian · Mythic+ · v8.1.0
+- Internal: uses the current Simia name for "this party member is you". No change in behavior.
+
+### Restoration · Mythic+ · v40.1.0
+- Internal: uses the current Simia name for "this party member is you". No change in behavior.
+
+### Restoration · Raid · v31.1.0
+- Internal: uses the current Simia name for "this party member is you". No change in behavior.
+
 ## 2026-11-11
 
 ### Restoration · Mythic+ · v40.0.0

@@ -1,4 +1,4 @@
-version: "40.0.0"
+version: "40.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -23,7 +23,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-11 | Patch: 12.1 | Version: 40.0.0"
+    text: "Last update: 2026-11-14 | Patch: 12.1 | Version: 40.1.0"
 
   hp_legend:
     section: "Info"
@@ -456,8 +456,8 @@ lists:
 
   defensives:
     - barkskin,name="Barkskin",off_gcd=true,ignore_queue=true,if=(health.effective.pct-incoming.pct)<=config.barkskin_incoming_pct
-    # !cycle.is_player: you are not a tank (logs showed the healer taking Ironbark with Tanks Only).
-    - ironbark,name="Ironbark (Tank)",off_gcd=true,ignore_queue=true,cycle=tanks,cycle_order=health.pct,if=config.ironbark_target=1&!cycle.is_player&cycle.health.pct<config.ironbark_threshold&cycle.buff.ironbark.down
+    # !cycle.self: you are not a tank (logs showed the healer taking Ironbark with Tanks Only).
+    - ironbark,name="Ironbark (Tank)",off_gcd=true,ignore_queue=true,cycle=tanks,cycle_order=health.pct,if=config.ironbark_target=1&!cycle.self&cycle.health.pct<config.ironbark_threshold&cycle.buff.ironbark.down
     - ironbark,name="Ironbark (Members)",off_gcd=true,ignore_queue=true,cycle=members,cycle_order=health.pct,if=config.ironbark_target=2&cycle.health.pct<config.ironbark_threshold&cycle.buff.ironbark.down
     - bear_form,name="Panic Bear",if=health.pct<config.frenzied_regen_threshold&!buff.bear_form.up&cooldown.frenzied_regeneration.ready&!buff.incarnation_tree_of_life.up
     - frenzied_regeneration,name="Frenzied Regen",if=buff.bear_form.up&health.pct<config.frenzied_regen_threshold
@@ -511,8 +511,8 @@ lists:
     - innervate,name="Innervate",off_gcd=true,if=talent.innervate&mana.pct<config.innervate_threshold
 
   abundance_maintenance:
-    - rejuvenation,cycle=members,name="Self Rejuvenation Maintenance",range_check=none,if=cycle.is_player&cycle.buff.rejuvenation.remains<2
-    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.is_player&cycle.buff.rejuvenation_germination.remains<2
+    - rejuvenation,cycle=members,name="Self Rejuvenation Maintenance",range_check=none,if=cycle.self&cycle.buff.rejuvenation.remains<2
+    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.self&cycle.buff.rejuvenation_germination.remains<2
     - rejuvenation,name="Abundance Filler (Rejuv Maintenance)",cycle=members,cycle_order=buff.rejuvenation.remains,if=!var.abundance_safe&cycle.buff.rejuvenation.remains<3
     - rejuvenation,name="Abundance Filler (Germination Maintenance)",cycle=members,cycle_order=buff.rejuvenation.remains,if=!var.abundance_safe&cycle.buff.rejuvenation.up&cycle.buff.rejuvenation_germination.remains<3
 
@@ -599,7 +599,7 @@ lists:
     - call_action_list,name=emergency,if=player.combat&health.pct<=config.emergency_hp
 
     - call_action_list,name=defensives
-    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom, Top Priority)",range_check=none,after=300,if=cycle.is_player&!config.force_dps&config.lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<2|(cycle.buff.lifebloom.remains<4.5&group.lowest.health.pct>=config.regrowth_emergency_threshold))
+    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom, Top Priority)",range_check=none,after=300,if=cycle.self&!config.force_dps&config.lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<2|(cycle.buff.lifebloom.remains<4.5&group.lowest.health.pct>=config.regrowth_emergency_threshold))
     - lifebloom,name="Lifebloom (Tank, Everbloom, Top Priority)",cycle=tanks,cycle_order=health.pct,if=!config.force_dps&config.lifebloom_target=2&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<2|(cycle.buff.lifebloom.refreshable&group.lowest.health.pct>=config.regrowth_emergency_threshold))
 
     - call_action_list,name=utility

@@ -1860,3 +1860,11 @@ rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 ## Mark of the Wild (low prio): living allies in range only (2026-11-11)
 
 The in-combat line counted `group.count(cycle.buff.mark_of_the_wild.down.any)`, which includes dead and far members, plus the action-bar glow. With someone dead it recast every 15 s (the lastcast throttle), a healing global each time. Now `cycle.health.pct>0&cycle.range<=40`, glow term dropped; same fix as Feral 12.0.0 / Guardian 8.0.0.
+
+---
+
+## cycle.is_player -> cycle.self (2026-11-14)
+
+User: `cycle.is_player` is deprecated, use `cycle.self`. The catalog (lastUpdated 2026-10-24) still lists only
+`cycle.is_player`; renamed on the user's word. If `cycle.self` does not resolve, every self line (self Lifebloom,
+self Swiftmend, self dispels) reads false: check a /simia snapshot.

@@ -1,5 +1,5 @@
 
-version: "31.0.0"
+version: "31.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -24,7 +24,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-11 | Patch: 12.1 | Version: 31.0.0"
+    text: "Last update: 2026-11-14 | Patch: 12.1 | Version: 31.1.0"
 
   hp_legend:
     section: "Info"
@@ -489,7 +489,7 @@ lists:
 
   out_of_combat:
     - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=config.raid_use_mark_of_the_wild&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=15
-    - lifebloom,cycle=members,name="OOC Self Lifebloom (Everbloom)",range_check=none,if=cycle.is_player&config.raid_lifebloom_target=1&talent.everbloom&!player.combat&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
+    - lifebloom,cycle=members,name="OOC Self Lifebloom (Everbloom)",range_check=none,if=cycle.self&config.raid_lifebloom_target=1&talent.everbloom&!player.combat&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
     - lifebloom,name="OOC Lifebloom (Tank, Everbloom)",cycle=tanks,cycle_order=health.pct,if=config.raid_lifebloom_target=2&talent.everbloom&!player.combat&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.refreshable)&cycle.range<=40
     - rejuvenation,name="OOC Rejuvenation",cycle=members,cycle_order=health.pct,if=(cycle.health.effective.pct<config.raid_rejuvenation_threshold&cycle.buff.rejuvenation.remains<1.5&!player.combat)&cycle.range<=40
     - regrowth,name="OOC Regrowth",cycle=members,cycle_order=health.pct,if=(cycle.health.effective.pct<config.raid_regrowth_threshold&pred.cycle.buff.regrowth.remains<1.5&!player.combat)&cycle.range<=40
@@ -500,9 +500,9 @@ lists:
 
   defensives:
     - barkskin,name="Barkskin",range_check=none,off_gcd=true,ignore_queue=true,if=(health.pct-incoming.pct)<=config.raid_barkskin_threshold
-    # !cycle.is_player: you are not a tank. A log showed 4 of 4 Ironbarks on the healer with
+    # !cycle.self: you are not a tank. A log showed 4 of 4 Ironbarks on the healer with
     # "Tanks Only" set, which only happens if the tank list ever resolves to the player.
-    - ironbark,name="Ironbark (Tank)",cycle=tanks,cycle_order=health.pct,if=(config.raid_ironbark_target=1&!cycle.is_player&cycle.health.pct<config.raid_ironbark_threshold&cycle.buff.ironbark.down)&cycle.range<=40
+    - ironbark,name="Ironbark (Tank)",cycle=tanks,cycle_order=health.pct,if=(config.raid_ironbark_target=1&!cycle.self&cycle.health.pct<config.raid_ironbark_threshold&cycle.buff.ironbark.down)&cycle.range<=40
     - ironbark,name="Ironbark (Members)",cycle=members,cycle_order=health.pct,if=(config.raid_ironbark_target=2&cycle.health.pct<config.raid_ironbark_threshold&cycle.buff.ironbark.down)&cycle.range<=40
     - bear_form,name="Panic Bear",if=health.pct<config.raid_frenzied_regen_threshold&!buff.bear_form.up&cooldown.frenzied_regeneration.ready&!var.tol_up
     - frenzied_regeneration,name="Frenzied Regen",if=buff.bear_form.up&health.pct<config.raid_frenzied_regen_threshold
@@ -539,8 +539,8 @@ lists:
     - wild_growth,name="Wild Growth (Tree of Life Proc)",range_check=none,if=var.tol_up
     - regrowth,name="Regrowth (Tree of Life, Instant)",cycle=members,cycle_order=health.pct,if=(var.tol_up&cycle.health.effective.pct<config.raid_regrowth_threshold)&cycle.range<=40
 
-    - rejuvenation,cycle=members,name="Self Rejuvenation Maintenance",range_check=none,if=cycle.is_player&player.combat&cycle.buff.rejuvenation.remains<1.5
-    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.is_player&talent.germination&player.combat&cycle.buff.rejuvenation.up&(cycle.buff.rejuvenation_germination.down|cycle.buff.rejuvenation_germination.remains<1.5)
+    - rejuvenation,cycle=members,name="Self Rejuvenation Maintenance",range_check=none,if=cycle.self&player.combat&cycle.buff.rejuvenation.remains<1.5
+    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.self&talent.germination&player.combat&cycle.buff.rejuvenation.up&(cycle.buff.rejuvenation_germination.down|cycle.buff.rejuvenation_germination.remains<1.5)
 
     - regrowth,name="SotF Regrowth",cycle=members,cycle_order=health.pct,if=(var.has_soul&cycle.health.effective.pct<config.raid_regrowth_threshold)&cycle.range<=40
 
@@ -550,7 +550,7 @@ lists:
     # Wild Growth near its cooldown: above Lifebloom upkeep and Abundance Regrowth, which in a raid
     # (Abundance up almost all fight) is a plain Regrowth that kept a ready Wild Growth waiting.
     - wild_growth,name="Wild Growth",range_check=none,if=group.count(cycle.health.effective.pct<config.raid_wild_growth_threshold&cycle.range<=40)>=config.raid_wild_growth_members
-    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom)",range_check=none,after=300,if=cycle.is_player&config.raid_lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
+    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom)",range_check=none,after=300,if=cycle.self&config.raid_lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
     - lifebloom,name="Lifebloom (Tank, Everbloom)",cycle=tanks,cycle_order=health.pct,if=config.raid_lifebloom_target=2&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.refreshable)&cycle.range<=40
 
     - regrowth,name="Abundance Regrowth",cycle=members,cycle_order=health.pct,if=(buff.abundance.up&cycle.health.effective.pct<config.raid_regrowth_threshold)&cycle.range<=40
@@ -567,14 +567,14 @@ lists:
     # raid covered. Instant, so it also fills GCDs while moving.
     - rejuvenation,name="Rejuvenation Blanket",cycle=members,cycle_order=health.pct,if=group.count(cycle.buff.rejuvenation.up)<config.raid_rejuv_blanket_max&mana.pct>=config.raid_rejuv_blanket_mana&cycle.buff.rejuvenation.down&cycle.range<=40
   utility:
-    - innervate,cycle=members,name="Innervate",off_gcd=true,delay=150,range_check=none,if=cycle.is_player&talent.innervate&mana.pct<config.raid_innervate_threshold
+    - innervate,cycle=members,name="Innervate",off_gcd=true,delay=150,range_check=none,if=cycle.self&talent.innervate&mana.pct<config.raid_innervate_threshold
   ranged_dps:
     - starsurge,name="Starsurge",if=cooldown.starsurge.ready
     - sunfire,name="Sunfire Refresh",if=talent.sunfire&debuff.sunfire.refreshable
     - moonfire,name="Moonfire Refresh",if=debuff.moonfire.refreshable
     - starfire,name="Starfire Filler"
   moving:
-    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom, Moving)",range_check=none,if=cycle.is_player&config.raid_lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
+    - lifebloom,cycle=members,name="Self Lifebloom (Everbloom, Moving)",range_check=none,if=cycle.self&config.raid_lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.remains<4.5)
     - lifebloom,name="Lifebloom (Tank, Everbloom, Moving)",cycle=tanks,cycle_order=health.pct,if=config.raid_lifebloom_target=2&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.refreshable)&cycle.range<=40
     - rejuvenation,name="Rejuvenation (Moving)",cycle=members,cycle_order=health.pct,if=(cycle.buff.rejuvenation.down&cycle.health.effective.pct<config.raid_rejuvenation_threshold&!var.abundance_safe)&cycle.range<=40
   mouseover_healing_emergency:

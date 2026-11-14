@@ -1,5 +1,5 @@
 
-version: "8.0.0"
+version: "8.1.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-05 | Patch: 12.1 | Version: 8.0.0"
+    text: "Last update: 2026-11-14 | Patch: 12.1 | Version: 8.1.0"
 
   hp_legend:
     section: "Info"
@@ -343,7 +343,7 @@ lists:
     # Heartstop Poison (Murder Row, 1216590) stacks and reduces max health. The shared dispel list holds it until 4 stacks;
     # here it goes at 2. Written as its own lines (any source, hence .any) so the shared list stays untouched for everyone else.
     # The self line covers the tank being the target: cycle=party may not include you.
-    - remove_corruption,delay=500,cycle=members,name="Remove Corruption (Heartstop Poison, Self)",if=cycle.is_player&cycle.debuff.1216590.stacks.any>=2
+    - remove_corruption,delay=500,cycle=members,name="Remove Corruption (Heartstop Poison, Self)",if=cycle.self&cycle.debuff.1216590.stacks.any>=2
     - remove_corruption,delay=500,cycle=party,name="Remove Corruption (Heartstop Poison)",if=cycle.debuff.1216590.stacks.any>=2
     - remove_corruption,delay=500,cycle=party,name="Remove Corruption",if=cycle.dispelable.list
     - remove_corruption,delay=500,cycle=party,cycle_order=player_first,name="Devouring Rift (Affix)",if=config.engine_affix_devour&cycle.debuff.440313.up.any

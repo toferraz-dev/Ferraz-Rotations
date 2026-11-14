@@ -1313,3 +1313,11 @@ action-bar glow term, otherwise a dead or far member recasts it every 10 s. Unli
 HotW weave safety (hotw_hp_pct, no heavy_incoming, tank buster beyond hotw_buster_window, not in
 Incarnation/Berserk): if the cast takes you out of Bear Form, the next pass shifts back, and a tank
 should only pay that when nothing is about to hit.
+
+---
+
+## cycle.is_player -> cycle.self (2026-11-14)
+
+User: `cycle.is_player` is deprecated, use `cycle.self`. The catalog (lastUpdated 2026-10-24) still lists only
+`cycle.is_player`; renamed on the user's word. If `cycle.self` does not resolve, every self line (self Lifebloom,
+self Swiftmend, self dispels) reads false: check a /simia snapshot.
