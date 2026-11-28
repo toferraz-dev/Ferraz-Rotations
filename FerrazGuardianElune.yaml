@@ -1,5 +1,5 @@
 
-version: "11.0.0"
+version: "12.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 11.0.0"
+    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 12.0.0"
 
   hp_legend:
     section: "Info"
@@ -343,6 +343,9 @@ lists:
     # Tank cleanses only itself (dispelable list: Heartstop Poison waits for 4 stacks; plus the Devouring Rift affix).
     # Simia has no @player bind for this spell, so these lines use the plain bind: with an enemy (or no) target
     # WoW auto self-casts a helpful spell on you. Skipped while a friendly unit is targeted, or it would land on them.
+    # player.dispelable.list skips Simia's conditional dispel entries (written with cycle.*, there is no cycle unit here),
+    # so Heartstop Poison (Murder Row) never counts. Same threshold as Simia's rule: 4 stacks.
+    - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Heartstop Poison, Self)",if=player.debuff.1216590.stacks.any>=4&(!target.exists|target.enemy)
     - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Self)",if=player.dispelable.list&(!target.exists|target.enemy)
     - remove_corruption,delay=500,range_check=none,name="Devouring Rift (Affix, Self)",if=config.engine_affix_devour&player.debuff.440313.up.any&(!target.exists|target.enemy)
     - soothe.mouseover,name="Soothe Enrage (Mouseover)",range_check=mouseover,if=config.soothe_mouseover&mouseover.exists&mouseover.enemy&mouseover.attackable&!mouseover.dead&mouseover.combat&mouseover.purgeable.enrage

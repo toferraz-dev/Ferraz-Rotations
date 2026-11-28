@@ -4,6 +4,21 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-11-28
 
+### Guardian · Mythic+ · v12.0.0
+- Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
+
+### Balance · Mythic+ · v19.0.0
+- Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
+
+### Balance · Raid · v16.0.0
+- Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
+
+### Feral · Mythic+ · v15.0.0
+- Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
+
+### Feral · Raid · v12.0.0
+- Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
+
 ### Guardian · Mythic+ · v11.0.0
 - Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.
 - Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.

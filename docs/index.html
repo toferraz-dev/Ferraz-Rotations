@@ -229,7 +229,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Guardian</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Guardian: Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">Tank · v11.0.0</span>
+            <span class="spec-meta">Tank · v12.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-mplus">
@@ -237,7 +237,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v18.0.0</span>
+            <span class="spec-meta">DPS · v19.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-raid">
@@ -245,7 +245,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Raid</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v15.0.0</span>
+            <span class="spec-meta">DPS · v16.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-mplus">
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Feral</span>
-            <span class="spec-meta">DPS · v14.0.0</span>
+            <span class="spec-meta">DPS · v15.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -261,7 +261,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Raid</span></span>
             <span class="spec-build">Wildstalker with Convoke the Spirits</span>
-            <span class="spec-meta">DPS · v11.0.0</span>
+            <span class="spec-meta">DPS · v12.0.0</span>
           </span>
         </a>
         <a class="spec-card void" href="#devourer-mplus">
@@ -562,7 +562,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>11.0.0</dd></div>
+              <div><dt>Version</dt><dd>12.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazGuardianElune.yaml" download>FerrazGuardianElune.yaml</a></dd></div>
@@ -570,9 +570,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v12.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             <li><span class="rc-ver">v11.0.0 · 2026-11-28</span><ul><li>Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.</li><li>Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.</li></ul></li>
             <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li><li>Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.</li></ul></li>
-            <li><span class="rc-ver">v9.0.0 · 2026-11-14</span><ul><li>Fixed: Ironfur now goes out off the global cooldown, as intended. The off-GCD marker it used is ignored by Simia, so every Ironfur waited for the global and took the slot of a Mangle, Thrash or Moonfire.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -659,7 +659,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>18.0.0</dd></div>
+              <div><dt>Version</dt><dd>19.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalance.yaml" download>FerrazBalance.yaml</a></dd></div>
@@ -667,9 +667,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v19.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             <li><span class="rc-ver">v18.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v17.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
-            <li><span class="rc-ver">v16.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -757,7 +757,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>15.0.0</dd></div>
+              <div><dt>Version</dt><dd>16.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalanceRaid.yaml" download>FerrazBalanceRaid.yaml</a></dd></div>
@@ -765,9 +765,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v16.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             <li><span class="rc-ver">v15.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v14.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
-            <li><span class="rc-ver">v13.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -844,7 +844,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>14.0.0</dd></div>
+              <div><dt>Version</dt><dd>15.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
@@ -852,9 +852,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v15.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             <li><span class="rc-ver">v14.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v13.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
-            <li><span class="rc-ver">v12.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -938,7 +938,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>11.0.0</dd></div>
+              <div><dt>Version</dt><dd>12.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeralRaid.yaml" download>FerrazFeralRaid.yaml</a></dd></div>
@@ -946,9 +946,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v12.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             <li><span class="rc-ver">v11.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
-            <li><span class="rc-ver">v9.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -1088,6 +1088,26 @@
     <div class="day">
       <div class="day-date"><span>2026-11-28</span></div>
       <div class="day-entries">
+        <div class="entry bark">
+          <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v12.0.0</span></h4>
+          <ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Mythic+</span> <span class="entry-ver">v19.0.0</span></h4>
+          <ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Raid</span> <span class="entry-ver">v16.0.0</span></h4>
+          <ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v15.0.0</span></h4>
+          <ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Raid</span> <span class="entry-ver">v12.0.0</span></h4>
+          <ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul>
+        </div>
         <div class="entry bark">
           <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v11.0.0</span></h4>
           <ul><li>Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.</li><li>Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.</li></ul>
