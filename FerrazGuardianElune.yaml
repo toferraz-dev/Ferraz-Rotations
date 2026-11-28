@@ -335,9 +335,9 @@ lists:
     - return,if=mounted
     - return,if=config.engine_pause_travel_form&buff.travel_form.up
 
-    - interact_target,delay=350,if=config.engine_loot_nearby&target.lootable&target.range<=5
-    - interact_target,delay=350,if=config.engine_loot_nearby&loot_nearby
-    - interact_mouseover,delay=350,if=config.engine_loot_nearby&mouseover.lootable&mouseover.range<=5
+    - interact_target,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&target.lootable&target.range<=5
+    - interact_target,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&loot_nearby
+    - interact_mouseover,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&mouseover.lootable&mouseover.range<=5
     - attack_target,off_gcd=true,delay=100,if=player.combat&target.exists&target.attackable&target.alive&target.in_melee&!player.auto_attacking
 
     # Heartstop Poison (Murder Row, 1216590) stacks and reduces max health. The shared dispel list holds it until 4 stacks;

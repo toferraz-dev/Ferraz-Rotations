@@ -1,0 +1,356 @@
+﻿# Shaman Enhancement - Spec ID 263 - Midnight 12.1 / Season 2
+# Author: TeK
+#
+# Reference log: Zorthar fight 45 (Stormbringer, 27 min M+ run). The log is a top-player
+# reference, not a target to copy: only the single_sb changes below were kept, and only
+# because SimC (Patchwerk, 1 target, the log's build) measured them.
+
+version: "4.0.0"
+author: TeK
+patch: "12.1"
+spec: 263
+entry: main
+Name: "TeKEnhanced"
+description: |
+  Enhancement Shaman by TeK. Stormbringer + Totemic single target / AoE lists, M+ aware cooldown holds.
+movement_allowed: "buff.spiritwalkers_grace.up|buff.maelstrom_weapon.stack>=5"
+
+config:
+  # ---- Info --------------------------------------------------------
+  about:
+    section: "Info"
+    type: note
+    label: "Rotation Info"
+    text: "Last update: 2026-11-21 | Patch: 12.1 | Version: 4.0.0"
+
+  # ---- Talents -----------------------------------------------------
+  recommended_talents:
+    section: "Talents"
+    type: copy_text
+    label: "Recommended Talent String (Stormbringer)"
+    text: "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAA2AsZGDbkFYGGawCAz2MmxYZZGbMzsNWmZmZeAzgZAAmhxMDjAzMYwYA"
+
+  tier_2pc_mode:
+    section: "Tier Set"
+    label: "Season 2 2pc"
+    type: dropdown
+    options:
+      - "Auto"
+      - "Force On"
+      - "Force Off"
+    default: 0
+    description: "Season 2 two-piece bonus. Auto reads the set bonus (or two matching tier pieces equipped). Force On / Force Off override the detection, for example while the bonus does not show up yet."
+
+  mplus_st_cd_ttd:
+    section: "Cooldowns"
+    label: "M+ ST Hold - Doom Winds/Sundering/Totem (TTD sec)"
+    type: slider
+    min: 0
+    max: 60
+    default: 12
+    description: "Mythic+ only, single target. Hold Doom Winds, Sundering and the burst totem until the target will live this many seconds. Bosses, packs of 2+ and anything outside Mythic+ ignore it."
+
+  mplus_st_major_ttd:
+    section: "Cooldowns"
+    label: "M+ ST Hold - Ascendance/Trinkets (TTD sec)"
+    type: slider
+    min: 0
+    max: 60
+    default: 20
+    description: "Mythic+ only, single target. Hold Ascendance and the trinkets until the target will live this many seconds. Bosses, packs of 2+ and anything outside Mythic+ ignore it."
+
+  astral_shift_dmg_pct:
+    section: "Defensives Prediction Damage"
+    label: "Astral Shift (Incoming Dmg%)"
+    type: slider
+    min: 0
+    max: 100
+    default: 50
+    description: "Cast Astral Shift when the predicted incoming damage, as a percentage of your health, reaches this value."
+
+  astral_shift_hp_pct:
+    section: "Defensive HP Percentage"
+    label: "Astral Shift HP%"
+    type: slider
+    min: 0
+    max: 100
+    default: 50
+    description: "Cast Astral Shift in combat when your health drops to this percentage."
+
+  earth_elemental_hp_pct:
+    section: "Defensive HP Percentage"
+    label: "Earth Elemental HP%"
+    type: slider
+    min: 0
+    max: 100
+    default: 30
+    description: "Cast Earth Elemental in combat when your health drops to this percentage."
+
+  healing_surge_OOC_hp_pct:
+    section: "Defensive HP Percentage"
+    label: "Healing Surge OOC HP%"
+    type: slider
+    min: 0
+    max: 100
+    default: 60
+    description: "Heal with Healing Surge out of combat when your effective health is at or below this percentage."
+
+  healing_surge_solo_hp_pct:
+    section: "Defensive HP Percentage"
+    label: "Healing Surge Emergency (Solo)"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "In combat and solo, cast Healing Surge when your effective health is at or below this percentage."
+
+  healing_surge_group_hp_pct:
+    section: "Defensive HP Percentage"
+    label: "Healing Surge Emergency (Group)"
+    type: slider
+    min: 0
+    max: 100
+    default: 20
+    description: "In combat and in a group, cast Healing Surge when your effective health is at or below this percentage. Lower than solo because the healer should cover you first."
+
+  healing_surge_min_mw:
+    section: "Defensive HP Percentage"
+    label: "Healing Surge Min Maelstrom"
+    type: slider
+    min: 0
+    max: 10
+    default: 5
+    description: "Emergency Healing Surge needs at least this many Maelstrom Weapon stacks, so it is an instant cast."
+
+  healing_surge_min_mana:
+    section: "Defensive HP Percentage"
+    label: "Healing Surge Min Mana%"
+    type: slider
+    min: 0
+    max: 100
+    default: 25
+    description: "Emergency Healing Surge needs at least this much mana."
+
+  earth_shield_self:
+    section: "Defensives"
+    label: "Auto Earth Shield (Self)"
+    type: checkbox
+    default: true
+    description: "Keep Earth Shield on yourself (needs the talent)."
+
+  spirit_walk_auto:
+    section: "Defensives"
+    label: "Auto Spirit Walk (Roots/Snares)"
+    type: checkbox
+    default: true
+    description: "Cast Spirit Walk to break roots and snares."
+
+  capacitor_totem_auto:
+    section: "Interrupts"
+    label: "Auto Capacitor Totem"
+    type: checkbox
+    default: true
+    description: "Drop Capacitor Totem against stunnable casts in range, or on a stunnable non-boss target in melee range."
+
+  hex_focus:
+    section: "Interrupts"
+    label: "Auto Hex (Focus only)"
+    type: checkbox
+    default: false
+    description: "Hex the focus target when its cast can be interrupted and Wind Shear is on cooldown. Never on bosses."
+
+  ghost_wolf_mode:
+    section: "General"
+    label: "Auto Ghost Wolf"
+    type: dropdown
+    options:
+      - "Off"
+      - "Out of Combat"
+      - "OOC + Far Target"
+    default: 1
+    description: "Off: never. Out of Combat: Ghost Wolf while moving out of combat. OOC + Far Target: also in combat when the target is more than 10 yards away."
+
+variables:
+  # Widest of melee cleave (8y) and the pack clustered on the target, so Chain Lightning targets count.
+  enemies_count: "(enemies.8y>=enemies_around_target)*enemies.8y+(enemies.8y<enemies_around_target)*enemies_around_target"
+  hero_totemic: "talent.surging_totem"
+  ti_chain_lightning: "!talent.thorims_invocation|lastcast.chain_lightning<=lastcast.lightning_bolt"
+  ti_lightning_bolt: "!talent.thorims_invocation|lastcast.lightning_bolt<=lastcast.chain_lightning"
+  # Live-play stand-ins for SimC's raid_event.adds.in>=30 / >=60 cooldown holds
+  burst_window_ok: "!player.inmythicplus|target.boss|enemies.8y>=2|enemies_around_target>=2|target.time_to_die>=config.mplus_st_cd_ttd"
+  burst_window_major: "!player.inmythicplus|target.boss|enemies.8y>=2|enemies_around_target>=2|target.time_to_die>=config.mplus_st_major_ttd"
+  # Ophidian Oracle's Prophecy head/shoulders/chest/hands/legs
+  t2pc: "(config.tier_2pc_mode=0&(set_bonus.midnight_season_2_2pc|(equipped.271481+equipped.271482+equipped.271483+equipped.271484+equipped.271486)>=2))|config.tier_2pc_mode=1"
+
+lists:
+  defensives:
+    - astral_shift,range_check=none,if=incoming.mitigated.pct>=config.astral_shift_dmg_pct
+    - astral_shift,range_check=none,if=player.combat&health.pct<=config.astral_shift_hp_pct
+    - spirit_walk,range_check=none,if=config.spirit_walk_auto&(player.rooted|debuff_list.freedom.up)
+    # No player.time_to_die exists in this loader. Closest verified analogue: a predicted
+    # hit that exceeds remaining effective health and lands within 5s. effective.pct counts
+    # the healer's in-flight heals, so we don't duplicate their work.
+    - healing_surge,range_check=none,if=incoming.mitigated.pct>=player.health.effective.pct&incoming.remains<5&buff.maelstrom_weapon.stack>=config.healing_surge_min_mw&mana.pct>=config.healing_surge_min_mana
+    - healing_surge,range_check=none,if=player.solo&player.health.effective.pct<=config.healing_surge_solo_hp_pct&buff.maelstrom_weapon.stack>=config.healing_surge_min_mw&mana.pct>=config.healing_surge_min_mana
+    - healing_surge,range_check=none,if=player.group&player.health.effective.pct<=config.healing_surge_group_hp_pct&buff.maelstrom_weapon.stack>=config.healing_surge_min_mw&mana.pct>=config.healing_surge_min_mana
+    - earth_elemental,range_check=none,if=player.combat&health.pct<=config.earth_elemental_hp_pct
+
+  utility:
+    - wind_shear,if=interrupt.target.check
+    - wind_shear.mouseover,if=interrupt.mouseover.check
+    - wind_shear.focus,if=interrupt.focus.check
+    # 2s arm time - only commit if the cast will still be running
+    - capacitor_totem.player,if=config.capacitor_totem_auto&interrupt.stun.aoe.check&incoming_cast.8y.stunnable.remains>=2
+    - capacitor_totem.player,if=config.capacitor_totem_auto&target.should_stun&!target.boss&target.range<=8
+    - quaking_palm,if=interrupt.cc.check&cooldown.wind_shear.down
+    - haymaker,if=interrupt.cc.check&cooldown.wind_shear.down
+    - war_stomp,if=interrupt.stun.aoe.check&cooldown.wind_shear.down
+    - bull_rush,if=interrupt.stun.aoe.check&cooldown.wind_shear.down
+    - tail_swipe,if=interrupt.stun.aoe.check&cooldown.wind_shear.down
+    - hex.focus,if=config.hex_focus&focus.enemy&!focus.boss&focus.incoming_cast.kickable.up&cooldown.wind_shear.down
+
+  cooldowns:
+    - blood_fury,if=buff.ascendance.up|buff.doom_winds.up|totem.surging_totem.up|fight_remains<=20|(!talent.ascendance&!talent.doom_winds&!talent.surging_totem)
+    - berserking,if=buff.ascendance.up|buff.doom_winds.up|totem.surging_totem.up|fight_remains<=20|(!talent.ascendance&!talent.doom_winds&!talent.surging_totem)
+    - fireblood,if=buff.ascendance.up|buff.doom_winds.up|totem.surging_totem.up|fight_remains<=20|(!talent.ascendance&!talent.doom_winds&!talent.surging_totem)
+    - ancestral_call,if=buff.ascendance.up|buff.doom_winds.up|totem.surging_totem.up|fight_remains<=20|(!talent.ascendance&!talent.doom_winds&!talent.surging_totem)
+
+  aoe:
+    - voltaic_blaze,if=talent.surging_totem&dot.flame_shock.down
+    - flame_shock,if=dot.flame_shock.down
+    - surging_totem.player
+    - ascendance,if=var.ti_chain_lightning
+    - call_action_list,name=cooldowns
+    - sundering,if=talent.surging_elements|buff.whirling_earth.up
+    - lava_lash,if=buff.whirling_fire.up
+    - doom_winds
+    - crash_lightning,if=talent.thorims_invocation&buff.whirling_air.up&(buff.doom_winds.up|buff.ascendance.up)
+    - windstrike,if=talent.thorims_invocation&buff.whirling_air.up
+    - stormstrike,if=talent.thorims_invocation&buff.doom_winds.up&buff.whirling_air.up
+    - lava_lash,if=talent.splitstream&buff.hot_hand.up
+    - tempest,if=buff.maelstrom_weapon.stack>=10&(!buff.ascendance.up|!buff.doom_winds.up)
+    - primordial_storm,if=buff.maelstrom_weapon.stack>=10
+    - crash_lightning,if=talent.thorims_invocation&(buff.doom_winds.up|buff.ascendance.up)&talent.splitstream&buff.hot_hand.up
+    - windstrike,if=talent.thorims_invocation&talent.splitstream&buff.hot_hand.up
+    - stormstrike,if=talent.thorims_invocation&buff.doom_winds.up&talent.splitstream&buff.hot_hand.up
+    - chain_lightning,if=buff.maelstrom_weapon.stack>=(9+1*talent.surging_totem)&talent.splitstream&buff.hot_hand.up
+    # SimC (5 targets +0.95%, 3 targets +0.69%): hold Voltaic Blaze at 9+ Maelstrom, same overcap fix as single target.
+    - voltaic_blaze,name="Voltaic Blaze (Fire Nova / 2pc)",if=(talent.fire_nova|var.t2pc)&buff.maelstrom_weapon.stack<9
+    - crash_lightning
+    - windstrike,if=talent.thorims_invocation
+    - stormstrike,if=talent.thorims_invocation&buff.doom_winds.up
+    - chain_lightning,if=buff.maelstrom_weapon.stack>=(9+1*talent.surging_totem)
+    - sundering,if=talent.feral_spirit
+    - voltaic_blaze
+    - lava_lash,if=totem.searing_totem.up
+    - windstrike
+    - stormstrike,if=cooldown.stormstrike.charges_fractional>=1.8|buff.converging_storms.stack>=6
+    - sundering,if=cooldown.surging_totem.remains>25
+    - stormstrike,if=!talent.surging_totem
+    - lava_lash
+    - stormstrike
+    - chain_lightning,if=buff.maelstrom_weapon.stack>=5
+    - flame_shock
+    - chain_lightning
+
+  single_sb:
+    - primordial_storm,if=buff.maelstrom_weapon.stack>=9|(buff.primordial_storm.remains<=4&buff.maelstrom_weapon.stack>=5)
+    - voltaic_blaze,if=dot.flame_shock.down&combat.time<5
+    - flame_shock,if=dot.flame_shock.down
+    - lava_lash,if=!debuff.lashing_flames.up&combat.time<5
+    - stormstrike,if=combat.time<1
+    - call_action_list,name=cooldowns,if=var.burst_window_major|fight_remains<=20
+    - sundering,if=(talent.surging_elements|talent.feral_spirit)&(var.burst_window_ok|fight_remains<=12)
+    - doom_winds,if=var.burst_window_ok|fight_remains<=10
+    # SimC (1 target, Patchwerk, log build): the stack<9 guard is worth +0.35%. Without it Voltaic
+    # Blaze was cast at 9-10 Maelstrom and overcapped the stacks.
+    - voltaic_blaze,name="Voltaic Blaze (2pc)",if=var.t2pc&buff.maelstrom_weapon.stack<9
+    - crash_lightning,if=!buff.crash_lightning.up|talent.storm_unleashed
+    - voltaic_blaze,if=talent.thorims_invocation&buff.doom_winds.up&buff.maelstrom_weapon.stack>=10-(1+2*talent.fire_nova)&buff.maelstrom_weapon.stack<10
+    - windstrike,if=talent.thorims_invocation&buff.maelstrom_weapon.stack>0
+    - ascendance,if=var.burst_window_major|fight_remains<=20
+    - stormstrike,if=talent.thorims_invocation&buff.doom_winds.up
+    - crash_lightning,if=talent.thorims_invocation&buff.doom_winds.up
+    - tempest,if=buff.maelstrom_weapon.stack>=10
+    - lightning_bolt,if=buff.maelstrom_weapon.stack>=10
+    # Spend at 8-9 Maelstrom when Voltaic Blaze / Crash Lightning is about to come off cooldown,
+    # so the next hit does not land on a full stack. +0.15% alone, +0.51% with the Voltaic Blaze guard.
+    - tempest,name="Tempest (pre-cap)",if=buff.maelstrom_weapon.stack>=8&(cooldown.voltaic_blaze.remains<=gcd.max|cooldown.crash_lightning.remains<=gcd.max)
+    - lightning_bolt,name="Lightning Bolt (pre-cap)",if=buff.maelstrom_weapon.stack>=8&(cooldown.voltaic_blaze.remains<=gcd.max|cooldown.crash_lightning.remains<=gcd.max)
+    - stormstrike,if=cooldown.stormstrike.charges_fractional>=1.8
+    - lava_lash,if=talent.lashing_flames
+    - windstrike
+    - stormstrike
+    - voltaic_blaze
+    - sundering
+    - lava_lash
+    - lightning_bolt,if=buff.maelstrom_weapon.stack>=8
+    - crash_lightning
+    - lightning_bolt,if=buff.maelstrom_weapon.stack>=5
+    - flame_shock
+
+  single_totemic:
+    # Three SimC lines this list was missing (Totemic profile, 1 target): +1.12% together.
+    - crash_lightning,name="Crash Lightning (Voltaic Blaze ready)",if=action.voltaic_blaze.ready&dot.flame_shock.down
+    - voltaic_blaze,if=dot.flame_shock.down
+    - flame_shock,if=dot.flame_shock.down
+    - surging_totem.player,if=var.burst_window_ok|fight_remains<=30
+    - call_action_list,name=cooldowns
+    - sundering,if=(talent.surging_elements|buff.whirling_earth.up|talent.feral_spirit)&(var.burst_window_ok|fight_remains<=12)
+    - lava_lash,if=buff.whirling_fire.up|buff.hot_hand.up
+    - primordial_storm,name="Primordial Storm (Bloodlust)",if=(buff.bloodlust.up.any|buff.heroism.up)&buff.maelstrom_weapon.stack>=9
+    - doom_winds,if=var.burst_window_ok|fight_remains<=10
+    - voltaic_blaze,if=var.t2pc
+    - crash_lightning,if=!buff.crash_lightning.up|talent.storm_unleashed
+    - primordial_storm,if=buff.maelstrom_weapon.stack>=10|(buff.primordial_storm.remains<3.5&buff.maelstrom_weapon.stack>=5)
+    - windstrike,if=talent.thorims_invocation&buff.ascendance.up
+    - ascendance,if=var.ti_lightning_bolt&(var.burst_window_major|fight_remains<=20)
+    - crash_lightning,if=talent.thorims_invocation&buff.doom_winds.up|buff.ascendance.up
+    - stormstrike,if=talent.thorims_invocation&buff.doom_winds.up
+    - lightning_bolt,name="Lightning Bolt (Elemental Tempo)",if=talent.elemental_tempo&buff.hot_hand.up&buff.maelstrom_weapon.stack>=9&cooldown.lava_lash.remains>gcd.max&cooldown.lava_lash.remains<=buff.maelstrom_weapon.stack*0.3
+    - crash_lightning,if=!buff.crash_lightning.up
+    - lava_lash
+    - sundering,if=cooldown.surging_totem.remains>25
+    - windstrike
+    - stormstrike
+    - voltaic_blaze
+    - crash_lightning
+    - lightning_bolt,if=buff.maelstrom_weapon.stack>=5
+    - flame_shock
+
+  main:
+    - call_action_list,name=spell_queue
+    - call_action_list,name=sanity_checks
+    - call_action_list,name=auto_target
+
+    - skyfury,range_check=none,if=(buff.skyfury.down.any|action.skyfury.overlayed)&lastcast.skyfury>=10
+    - lightning_shield,range_check=none,if=buff.lightning_shield.down
+    - windfury_weapon,range_check=none,if=mainhand.enchant.remains<600
+    - flametongue_weapon,range_check=none,if=offhand.enchant.remains<600
+    - thunderstrike_ward,range_check=none,if=buff.thunderstrike_ward.down
+    - earth_shield,range_check=none,if=config.earth_shield_self&talent.earth_shield&buff.earth_shield.down
+
+    - healing_surge,range_check=none,if=!player.combat&player.health.effective.pct<=config.healing_surge_OOC_hp_pct
+    - ghost_wolf,range_check=none,if=(config.ghost_wolf_mode=1|config.ghost_wolf_mode=2)&!player.combat&player.moving.time>1&buff.ghost_wolf.down
+
+    - call_action_list,name=defensives
+    - call_action_list,name=utility
+    - call_action_list,name=auto_heal
+
+    - return,if=auto_combat.target
+
+    - ghost_wolf,range_check=none,if=config.ghost_wolf_mode=2&target.range>10&player.moving.time>1&buff.ghost_wolf.down
+
+    - use_item,name=algethar_puzzle_box,if=(talent.ascendance&cooldown.ascendance.remains<2*gcd.max)|(talent.doom_winds&!talent.ascendance&cooldown.doom_winds.remains<2*gcd.max)|fight_remains<=20
+    - use_item,name=unyielding_netherprism,if=(talent.ascendance&cooldown.ascendance.remains<2*gcd.max)|(talent.doom_winds&!talent.ascendance&cooldown.doom_winds.remains<2*gcd.max)|fight_remains<=20
+    - use_item,name=font_of_venomous_rage,if=!buff.ascendance.up&combat.time>=20
+    - trinket_1,if=trinket_1.sync&var.burst_window_major
+    - trinket_2,if=trinket_2.sync&var.burst_window_major
+
+    - call_action_list,name=aoe,if=var.enemies_count>=2
+    - call_action_list,name=single_totemic,if=var.hero_totemic
+    - call_action_list,name=single_sb,if=!talent.surging_totem
+
+    - chain_lightning,if=target.range>=8&var.enemies_count>=2
+    - lightning_bolt,if=target.range>=8&var.enemies_count<2
+    - chain_lightning,if=target.range>=8

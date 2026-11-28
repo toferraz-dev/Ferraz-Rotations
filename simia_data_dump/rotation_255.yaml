@@ -70,8 +70,8 @@ lists:
   cds:
     # blood_fury,if=buff.takedown.up|cooldown.takedown.ready
     - blood_fury,if=buff.takedown.up|cooldown.takedown.ready
-    # use_item,name=voracious_heart_of_ulatek
-    - use_item,name=voracious_heart_of_ulatek
+    # use_item,name=voracious_heart_of_ulatek,if=buff.tip_of_the_spear.up
+    - use_item,name=voracious_heart_of_ulatek,if=buff.tip_of_the_spear.up
     # use_item,name=font_of_venomous_rage,if=!buff.takedown.up&!cooldown.takedown.ready|fight_remains<3
     - use_item,name=font_of_venomous_rage,if=!buff.takedown.up&!cooldown.takedown.ready|fight_remains<3
     # use_items,check_existing=0,slots=trinket1:trinket2,if=this_trinket.has_use_damage&!this_trinket.is.font_of_venomous_rage
@@ -143,7 +143,9 @@ lists:
     - kill_command,if=buff.tip_of_the_spear.stack=0&(cooldown.takedown.remains|!talent.twin_fangs)
     # boomstick,if=buff.tip_of_the_spear.up
     - boomstick,if=buff.tip_of_the_spear.up
-    # wildfire_bomb,target_if=max:debuff.sentinels_mark.remains,if=buff.tip_of_the_spear.up
+    # kill_command,if=buff.tip_of_the_spear.stack=1&cooldown.takedown.remains&focus<100
+    - kill_command,if=buff.tip_of_the_spear.stack=1&cooldown.takedown.remains&focus<100
+    # wildfire_bomb,if=buff.tip_of_the_spear.up
     - wildfire_bomb,if=buff.tip_of_the_spear.up
     # kill_command,if=cooldown.takedown.remains<gcd&buff.tip_of_the_spear.stack<2&!talent.twin_fangs
     - kill_command,if=cooldown.takedown.remains<gcd&buff.tip_of_the_spear.stack<2&!talent.twin_fangs
@@ -158,16 +160,16 @@ lists:
 
     # ST - Sent
   sentst:
-    # kill_command,if=buff.tip_of_the_spear.stack=0&(cooldown.takedown.remains|!talent.twin_fangs)
-    - kill_command,if=buff.tip_of_the_spear.stack=0&(cooldown.takedown.remains|!talent.twin_fangs)
-    # boomstick
-    - boomstick
+    # kill_command,if=buff.tip_of_the_spear.stack=0&(cooldown.takedown.remains|!talent.twin_fangs|time<10&cooldown.boomstick.ready&focus<110)
+    - kill_command,if=buff.tip_of_the_spear.stack=0&(cooldown.takedown.remains|!talent.twin_fangs|combat.time<10&cooldown.boomstick.ready&focus<110)
+    # boomstick,if=buff.tip_of_the_spear.up
+    - boomstick,if=buff.tip_of_the_spear.up
     # wildfire_bomb,if=(debuff.sentinels_mark.remains|full_recharge_time<4)
     - wildfire_bomb,if=(debuff.sentinels_mark.remains|cooldown.wildfire_bomb.full_recharge_time<4)
     # kill_command,if=cooldown.takedown.remains<gcd&buff.tip_of_the_spear.stack<2&!talent.twin_fangs
     - kill_command,if=cooldown.takedown.remains<gcd&buff.tip_of_the_spear.stack<2&!talent.twin_fangs
-    # takedown,if=buff.tip_of_the_spear.stack>0&!talent.twin_fangs|buff.tip_of_the_spear.stack=0&talent.twin_fangs
-    - takedown,if=buff.tip_of_the_spear.stack>0&!talent.twin_fangs|buff.tip_of_the_spear.stack=0&talent.twin_fangs
+    # takedown,if=(buff.tip_of_the_spear.stack>0&!talent.twin_fangs|buff.tip_of_the_spear.stack=0&talent.twin_fangs)&!(time<10&cooldown.boomstick.ready)
+    - takedown,if=(buff.tip_of_the_spear.stack>0&!talent.twin_fangs|buff.tip_of_the_spear.stack=0&talent.twin_fangs)&!(combat.time<10&cooldown.boomstick.ready)
     # moonlight_chakram
     - moonlight_chakram
     # raptor_strike

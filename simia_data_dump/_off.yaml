@@ -15,7 +15,7 @@
 #
 # RULES
 #   * EVERY key below is REQUIRED. A missing one is rejected like a malformed file.
-#     Optional (absent = 0): DESC_CHAN_SPELL, AURA_LAYOUT, GUID_KEYS, GUID_SRV_MAP.
+#     Optional (absent = 0): DESC_CHAN_SPELL, DESC_VISUAL_FACING, AURA_LAYOUT, GUID_KEYS, GUID_SRV_MAP.
 #     GUID_KEYS / GUID_SRV_MAP are module RVAs for the forever Lua GUID scrambling
 #     (Wow_Research/object_manager_reader/guid_scramble.md); retail leaves them out.
 #   * UNKNOWN keys are rejected too: a client older than a key refuses the whole file,
@@ -26,7 +26,7 @@
 # -----------------------------------------------------------------------------
 # RE-PINNING AFTER A PATCH
 # -----------------------------------------------------------------------------
-#   1. d:\Rubim\Projects\Wow_Research\object_manager_reader>
+#   1. D:\Rubim\Projects\wow-dev\Wow_Research\object_manager_reader>
 #          object_manager_reader.exe -scan <yourPlayerGUID>
 #   2. Anything [SUSPECT] moved. The scan prints candidates right below the failure:
 #          reach @0x1C54: 0.000  bound @0x1C50: 0.000        [SUSPECT]
@@ -265,5 +265,6 @@
   DESC_CAST_SPELL:   0x3EC
   DESC_CAST_TARGET:  0x3F8
   DESC_CHAN_SPELL:   0x424
+  DESC_VISUAL_FACING: 0x484  # IDA 70688: sub_7FF6DD545E60 (UnitVehicle_C, reads cvar unitFacingPlayerDeadZoneDeg) writes a1+1156 = turn-to-target yaw; same as forever. Not live-checked on retail (-turnscan circle)
 
   AURA_LAYOUT:       1

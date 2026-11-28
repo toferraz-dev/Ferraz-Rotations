@@ -3674,7 +3674,7 @@
                 "pet.nearbyenemies"
               ],
               "returnType": "number",
-              "description": "Enemies within 8y of pet.",
+              "description": "Enemies within 8y of pet, from world positions (Lua count only when the pet has no position).",
               "example": "pet.nearby_enemies>=2"
             },
             {
@@ -3938,6 +3938,24 @@
           "returnType": "number",
           "description": "Player absolute yaw in radians (OM). Not relative to a peer.",
           "example": "player.facing"
+        },
+        {
+          "syntax": "UNIT.range.PEER",
+          "returnType": "number",
+          "description": "Edge yards from UNIT (target/focus/mouseover/pet/player) to PEER (target/focus/mouseover/pet/player), OM world positions. 1e9 when either position is missing.",
+          "example": "focus.range.target<=8"
+        },
+        {
+          "syntax": "UNIT.distance.PEER",
+          "returnType": "number",
+          "description": "Center yards from UNIT to PEER, OM world positions. 1e9 when either position is missing.",
+          "example": "pet.distance.target<=5"
+        },
+        {
+          "syntax": "UNIT.in_melee.PEER",
+          "returnType": "bool",
+          "description": "UNIT in melee of PEER (client melee formula, UNIT attacking). Bare pet.in_melee is pet vs player; pet on target is pet.in_melee.target.",
+          "example": "pet.in_melee.target"
         },
         {
           "syntax": "player.facing.target",

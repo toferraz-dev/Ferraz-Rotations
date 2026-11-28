@@ -43,12 +43,14 @@ config:
     default: 1
 
 variables:
-  # variable,name=trueshot_ready,value=!talent.bullseye|(fight_remains>cooldown.trueshot.duration+10|buff.bullseye.stack=buff.bullseye.max_stack)&(cooldown.explosive_shot.remains>=15|cooldown.explosive_shot.ready)|fight_remains<25|time<10
+  # variable,name=trueshot_ready,value=!talent.bullseye|(fight_remains>cooldown.trueshot.duration+10|buff.bullseye.stack=buff.bullseye.max_stack|target.time_to_pct_20>60)&(cooldown.explosive_shot.remains>=15|cooldown.explosive_shot.ready)|fight_remains<25|time<10
   # buff.bullseye.max_stack NOT supported - hardcoded to 30; bare time -> combat.time
+  # target.time_to_pct_20 has no engine handler -> linear TTD extrapolation (SimC's method):
+  # time_to_die*(hp-20)/hp; negative below 20%, 9999-scaled while TTD has no data.
   # variable,name=trueshot_ready,op=setif,condition=fight_style.dungeonroute,value_else=variable.trueshot_ready,value=raid_event.pull.remains>20|raid_event.pull.in>45|talent.calling_the_shots
   # No-op for us: the setif condition is fight_style.dungeonroute (=0), so it always takes
   # value_else, which is trueshot_ready itself. The definition above therefore stands unchanged.
-  trueshot_ready: "!talent.bullseye|(fight_remains>cooldown.trueshot.duration+10|buff.bullseye.stack>=30)&(cooldown.explosive_shot.remains>=15|cooldown.explosive_shot.ready)|fight_remains<25|combat.time<10"
+  trueshot_ready: "!talent.bullseye|(fight_remains>cooldown.trueshot.duration+10|buff.bullseye.stack>=30|target.time_to_die*(target.health.pct-20)%target.health.pct>60)&(cooldown.explosive_shot.remains>=15|cooldown.explosive_shot.ready)|fight_remains<25|combat.time<10"
   # Precise Shots lands on Aimed Shot COMPLETION, but the next spell is picked up to 0.2s
   # before that -- a bare buff.precise_shots.down still reads true then and queues a second
   # Aimed Shot. pred.buff covers the queue window (_pred.yaml 19434 -> 260242).
@@ -102,6 +104,8 @@ lists:
     - aimed_shot,if=buff.trueshot.up&!var.precise_shots_predicted&cooldown.black_arrow.ready|cooldown.aimed_shot.full_recharge_time<gcd+action.aimed_shot.cast_time
     # actions.drst+=/trueshot,if=variable.trueshot_ready
     - trueshot,if=var.trueshot_ready
+    # actions.drst+=/aimed_shot,if=buff.volley.up&talent.aspect_of_the_hydra&buff.trick_shots.remains>cast_time
+    - aimed_shot,if=buff.volley.up&talent.aspect_of_the_hydra&buff.trick_shots.remains>action.aimed_shot.cast_time
     # actions.drst+=/rapid_fire
     - rapid_fire
     # actions.drst+=/wailing_arrow
@@ -204,6 +208,8 @@ lists:
     # - aimed_shot,if=debuff.sentinels_mark.react&enemies_around_target>1&buff.bulletstorm.up
     # actions.sentst+=/aimed_shot,if=buff.trueshot.up&buff.precise_shots.down&active_enemies=1
     - aimed_shot,if=buff.trueshot.up&!var.precise_shots_predicted&enemies_around_target=1
+    # actions.sentst+=/aimed_shot,target_if=max:debuff.sentinels_mark.up,if=buff.volley.up&talent.aspect_of_the_hydra&buff.trick_shots.remains>cast_time&active_enemies>2
+    - aimed_shot,if=buff.volley.up&talent.aspect_of_the_hydra&buff.trick_shots.remains>action.aimed_shot.cast_time&enemies_around_target>2
     # actions.sentst+=/rapid_fire,if=buff.precise_shots.down|buff.trueshot.up|active_enemies>1&talent.aspect_of_the_hydra|!talent.no_scope
     - rapid_fire,if=!var.precise_shots_predicted|buff.trueshot.up|enemies_around_target>1&talent.aspect_of_the_hydra|!talent.no_scope
     # actions.sentst+=/kill_shot,if=buff.precise_shots.up

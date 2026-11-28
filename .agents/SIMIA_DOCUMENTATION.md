@@ -900,6 +900,18 @@ Ações virtuais são comandos especiais que podem ser sugeridos na rotação su
 O mecanismo de rotação Simia possui suporte a **688** expressões para formular as condições de lançamento.
 
 > [!NOTE]
+> **Atualização do catálogo 2026-11-27** (`lastUpdated` continua 2026-11-08, +3 entradas, nada
+> removido ou alterado). Distância entre duas unidades quaisquer (target/focus/mouseover/pet/player),
+> por posição do object manager; `1e9` se faltar posição:
+>
+> - `UNIT.range.PEER` — jardas de borda a borda (ex: `focus.range.target<=8`).
+> - `UNIT.distance.PEER` — jardas de centro a centro (ex: `pet.distance.target<=5`).
+> - `UNIT.in_melee.PEER` — UNIT em melee de PEER, fórmula do cliente. `pet.in_melee` nu é pet vs
+>   player; pet no alvo é `pet.in_melee.target`.
+>
+> `_shared.yaml` (mesma data): `special_actions` (loot etc.) agora roda também em combate quando
+> `enemies.10y=0` — Force Combat deixava `player.combat` sempre true e travava o loot.
+>
 > **Atualização do catálogo 2026-11-14** (`lastUpdated` 2026-11-08, 777 → 793 entradas):
 >
 > - **`cycle.is_player` removido → `cycle.self`** (as rotações deste repo já migraram). Novos

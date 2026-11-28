@@ -24,12 +24,12 @@ spec: 103
 entry: main
 
 spell_overrides:
-  # local addition: CDs OFF with Berserk/Incarnation ready within 10s -> hold the minors so they line up with
-  # the major once CDs go back on (same idea as rotation_252's D&D hold). usable.X ignores the CDs
-  # toggle and reads 0 for an untalented spell, so each half fails safe.
-  tigers_fury: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains<10)"
-  feral_frenzy: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains<10)"
-  frantic_frenzy: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains<10)"
+  # local addition: CDs OFF with Berserk/Incarnation coming off cooldown within 10s -> hold the minors so they line up
+  # with the major once CDs go back on. Already ready (remains=0) is not held: with CDs off it never gets cast, so the
+  # hold would last forever. usable.X ignores the CDs toggle and reads 0 for an untalented spell, so each half fails safe.
+  tigers_fury: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains>0&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains>0&cooldown_bypass.incarnation.remains<10)"
+  feral_frenzy: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains>0&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains>0&cooldown_bypass.incarnation.remains<10)"
+  frantic_frenzy: "state.cds|!(usable.berserk&cooldown_bypass.berserk.remains>0&cooldown_bypass.berserk.remains<10|usable.incarnation&cooldown_bypass.incarnation.remains>0&cooldown_bypass.incarnation.remains<10)"
 
 config:
   survival_instincts_hp_pct:

@@ -19,8 +19,8 @@
 # - `prev.X` is the same slot as `prev_gcd.1.X` (last cast, on or off the GCD). Lines below keep `prev_gcd.1`.
 # - `time` → `combat.time`
 # - `fight_style.patchwerk|fight_style.castingpatchwerk` → `var.patchwerk` (player.inraid)
-# - `fight_style.dungeonroute` → `(player.indungeon|player.inmythicplus)`
-# - `fight_style.dungeonslice` → `player.indungeon`
+# - `fight_style.dungeonroute` → `0` (CLAUDE.md 2.3; the DungeonRoute branch measured neutral on a +24 route)
+# - `fight_style.dungeonslice` → `0` (DungeonSlice is a sim profile, not a real dungeon; aliased to player.indungeon it cost ~28% clear time in sim)
 # - Trinket *property* conditions stripped (has_use_buff, cooldown.remains, .is.X)
 # - `pet.xuen_the_white_tiger.active` → `buff.invoke_xuen_the_white_tiger.up`
 # - `target_if=` dropped, single-target form kept (target sync still applies)
@@ -146,7 +146,7 @@ lists:
     # (main_hand activation not currently emitted — handled by weapon enchants)
 
     # use_item,name=algethar_puzzle_box,if=fight_remains>5&(!buff.zenith.up&!talent.flurry_strikes&(target.time_to_die>35&fight_style.dungeonroute|target.time_to_die>25)&(cooldown.potion.remains>30|fight_remains<45|fight_remains>80)&(cooldown.invoke_xuen_the_white_tiger.remains<2|talent.flurry_strikes&cooldown.zenith.up)|fight_remains<25|talent.flurry_strikes&(target.time_to_die>35&fight_style.dungeonroute|target.time_to_die>25)&!buff.zenith.up|fight_style.dungeonslice&(time<5&chi>3|active_enemies>3&target.time_to_die>15))
-    - use_item,name=algethar_puzzle_box,if=fight_remains>5&(!buff.zenith.up&!talent.flurry_strikes&(target.time_to_die>35&(player.indungeon|player.inmythicplus)|target.time_to_die>25)&(cooldown.invoke_xuen_the_white_tiger.remains<2|talent.flurry_strikes&cooldown.zenith.up)|fight_remains<25|talent.flurry_strikes&(target.time_to_die>35&(player.indungeon|player.inmythicplus)|target.time_to_die>25)&!buff.zenith.up|player.indungeon&(combat.time<5&chi>3|active_enemies>3&target.time_to_die>15))
+    - use_item,name=algethar_puzzle_box,if=fight_remains>5&(!buff.zenith.up&!talent.flurry_strikes&target.time_to_die>25&(cooldown.invoke_xuen_the_white_tiger.remains<2|talent.flurry_strikes&cooldown.zenith.up)|fight_remains<25|talent.flurry_strikes&target.time_to_die>25&!buff.zenith.up)
 
     # Generic trinket fallbacks (replaces use_item,slot=trinketN with stripped trinket property conditions)
     # use_item,slot=trinket1,if=trinket.1.has_use_buff&!trinket.2.has_use_buff&(pet.xuen_the_white_tiger.active&talent.invoke_xuen_the_white_tiger|talent.flurry_strikes&buff.zenith.remains>14)
@@ -163,12 +163,12 @@ lists:
   # ===========================================================================
   big_coc:
     # invoke_xuen_the_white_tiger,target_if=max:target.time_to_die,if=(target.time_to_die>35&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&((cooldown.zenith.up|buff.zenith.remains>13)&!buff.heart_of_the_jade_serpent.up)&(!fight_style.dungeonslice|active_enemies>1|time<100)&(chi>2|chi>1&energy<40)
-    - invoke_xuen_the_white_tiger,if=(target.time_to_die>35&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus))&((cooldown.zenith.up|buff.zenith.remains>13)&!buff.443421.up)&(!player.indungeon|active_enemies>1|combat.time<100)&(chi>2|chi>1&energy<40)
+    - invoke_xuen_the_white_tiger,if=target.time_to_die>25&((cooldown.zenith.up|buff.zenith.remains>13)&!buff.443421.up)&(chi>2|chi>1&energy<40)
 
     # invoke_xuen_the_white_tiger,target_if=max:target.time_to_die,if=(target.time_to_die>35&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(trinket.1.is.algethar_puzzle_box&trinket.1.cooldown.remains>100|trinket.2.is.algethar_puzzle_box&trinket.2.cooldown.remains>100)&(!fight_style.dungeonslice|active_enemies>1|time<100)
 
     # invoke_xuen_the_white_tiger,target_if=max:target.time_to_die,if=fight_style.dungeonslice&target.time_to_die>15&active_enemies>4|fight_remains<=25
-    - invoke_xuen_the_white_tiger,if=player.indungeon&target.time_to_die>15&active_enemies>4|fight_remains<=25
+    - invoke_xuen_the_white_tiger,if=fight_remains<=25
 
     # zenith_stomp,target_if=max:target.time_to_die,if=combo_strike&prev.celestial_conduit&chi<5
     - zenith_stomp,if=buff.combo_strikes_zenith_stomp.down&prev_gcd.1.celestial_conduit&chi<5
@@ -197,34 +197,37 @@ lists:
     - zenith,if=(buff.bloodlust.remains>10|buff.heroism.remains>10)&(active_enemies>2|cooldown.rising_sun_kick.remains|buff.rushing_wind_kick.up)&(!buff.zenith.up|!cooldown.fists_of_fury.remains&!buff.443421.up&!buff.443616.up)
 
     # zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(buff.bloodlust.up&cooldown.celestial_conduit.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&!buff.zenith.up&talent.celestial_conduit)
-    - zenith,if=(target.time_to_die>30&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus))&((buff.bloodlust.up|buff.heroism.up)&cooldown.celestial_conduit.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&!buff.zenith.up&talent.celestial_conduit)
+    - zenith,if=target.time_to_die>25&((buff.bloodlust.up|buff.heroism.up)&cooldown.celestial_conduit.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&!buff.zenith.up&talent.celestial_conduit)
 
     # zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(talent.flurry_strikes&(buff.bloodlust.up|cooldown.potion.remains>295))&!buff.zenith.up&(buff.bloodlust.remains>30|talent.spiritual_focus)
-    - zenith,if=(target.time_to_die>30&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus))&talent.flurry_strikes&(buff.bloodlust.up|buff.heroism.up)&!buff.zenith.up&((buff.bloodlust.remains>30|buff.heroism.remains>30)|talent.spiritual_focus)
+    - zenith,if=target.time_to_die>25&talent.flurry_strikes&(buff.bloodlust.up|buff.heroism.up)&!buff.zenith.up&((buff.bloodlust.remains>30|buff.heroism.remains>30)|talent.spiritual_focus)
 
     # zenith,target_if=max:target.time_to_die,if=time>250&cooldown.potion.remains>295&(!trinket.1.has_use_buff&!trinket.2.has_use_buff|trinket.1.has_use_buff&trinket.1.cooldown.remains>30|trinket.2.has_use_buff&trinket.2.cooldown.remains>30)&(fight_remains>120|fight_remains<50&fight_remains>cooldown.zenith.full_recharge_time)
     - zenith,if=combat.time>250&(fight_remains>120|fight_remains<50&fight_remains>cooldown.zenith.full_recharge_time)
 
     # zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&talent.flurry_strikes&!trinket.1.has_use_buff&!trinket.2.has_use_buff&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<5&(cooldown.whirling_dragon_punch.remains<10|cooldown.strike_of_the_windlord.remains<10)&cooldown.zenith.full_recharge_time<40&!fight_style.dungeonslice&!buff.zenith.up
-    - zenith,if=(target.time_to_die>30&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus))&talent.flurry_strikes&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<5&(cooldown.whirling_dragon_punch.remains<10|cooldown.strike_of_the_windlord.remains<10)&cooldown.zenith.full_recharge_time<40&!player.indungeon&!buff.zenith.up
+    - zenith,if=target.time_to_die>25&talent.flurry_strikes&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<5&(cooldown.whirling_dragon_punch.remains<10|cooldown.strike_of_the_windlord.remains<10)&cooldown.zenith.full_recharge_time<40&!buff.zenith.up
 
     # zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(!buff.bloodlust.up&(trinket.1.is.algethar_puzzle_box&trinket.1.cooldown.remains>100|trinket.2.is.algethar_puzzle_box&trinket.2.cooldown.remains>100)&(cooldown.rising_sun_kick.remains|active_enemies>2|talent.drinking_horn_cover&chi<2))&!buff.zenith.up
     # (trinket .is. conditions unsupported — line dropped)
 
     # zenith,target_if=max:target.time_to_die,if=(variable.patchwerk|fight_style.dungeonroute&target.time_to_die>27+5*talent.drinking_horn_cover)&talent.flurry_strikes&(buff.tigereye_brew_1.stack>19-2*talent.echo_technique|buff.tigereye_brew_1.stack>11&talent.spiritual_focus-2*talent.echo_technique)&(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(cooldown.rising_sun_kick.remains|active_enemies>1)&(!trinket.1.has_use_buff&!trinket.2.has_use_buff|trinket.1.has_use_buff&(trinket.1.cooldown.remains>40|trinket.1.cooldown.remains>30&talent.spiritual_focus)|trinket.2.has_use_buff&(trinket.2.cooldown.remains>40|trinket.2.cooldown.remains>30&talent.spiritual_focus))&(talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<15-5*talent.revolving_whirl&talent.drinking_horn_cover|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<15-7*talent.revolving_whirl&talent.drinking_horn_cover|talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<10|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<10)&cooldown.fists_of_fury.remains<9+4*talent.spiritual_focus
-    - zenith,if=(var.patchwerk|(player.indungeon|player.inmythicplus)&target.time_to_die>27+5*talent.drinking_horn_cover)&talent.flurry_strikes&(buff.1261703.stack>19-2*talent.echo_technique|buff.1261703.stack>11&talent.spiritual_focus-2*talent.echo_technique)&(target.time_to_die>30&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus))&(cooldown.rising_sun_kick.remains|active_enemies>1)&(talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<15-5*talent.revolving_whirl&talent.drinking_horn_cover|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<15-7*talent.revolving_whirl&talent.drinking_horn_cover|talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<10|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<10)&cooldown.fists_of_fury.remains<9+4*talent.spiritual_focus
+    - zenith,if=var.patchwerk&talent.flurry_strikes&(buff.1261703.stack>19-2*talent.echo_technique|buff.1261703.stack>11&talent.spiritual_focus-2*talent.echo_technique)&target.time_to_die>25&(cooldown.rising_sun_kick.remains|active_enemies>1)&(talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<15-5*talent.revolving_whirl&talent.drinking_horn_cover|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<15-7*talent.revolving_whirl&talent.drinking_horn_cover|talent.strike_of_the_windlord&cooldown.strike_of_the_windlord.remains<10|talent.whirling_dragon_punch&cooldown.whirling_dragon_punch.remains<10)&cooldown.fists_of_fury.remains<9+4*talent.spiritual_focus
 
     # zenith,target_if=max:target.time_to_die,if=(cooldown.rising_sun_kick.remains|active_enemies>2)&fight_style.dungeonslice&time>130&time<150&active_enemies>1&talent.flurry_strikes&!buff.zenith.up
-    - zenith,if=(cooldown.rising_sun_kick.remains|active_enemies>2)&player.indungeon&combat.time>130&combat.time<150&active_enemies>1&talent.flurry_strikes&!buff.zenith.up
+    # Never fires: fight_style.* evaluates to 0 (CLAUDE.md 2.3).
+    # - zenith,if=(cooldown.rising_sun_kick.remains|active_enemies>2)&player.indungeon&combat.time>130&combat.time<150&active_enemies>1&talent.flurry_strikes&!buff.zenith.up
 
     # zenith,target_if=max:target.time_to_die,if=fight_style.dungeonslice&target.time_to_die>15&active_enemies>4&(talent.flurry_strikes|talent.celestial_conduit&talent.restore_balance&cooldown.invoke_xuen_the_white_tiger.remains<cooldown.zenith.full_recharge_time)&!variable.patchwerk&!buff.zenith.up
-    - zenith,if=player.indungeon&target.time_to_die>15&active_enemies>4&(talent.flurry_strikes|talent.celestial_conduit&talent.restore_balance&cooldown.invoke_xuen_the_white_tiger.remains<cooldown.zenith.full_recharge_time)&!var.patchwerk&!buff.zenith.up
+    # Never fires: fight_style.* evaluates to 0 (CLAUDE.md 2.3).
+    # - zenith,if=player.indungeon&target.time_to_die>15&active_enemies>4&(talent.flurry_strikes|talent.celestial_conduit&talent.restore_balance&cooldown.invoke_xuen_the_white_tiger.remains<cooldown.zenith.full_recharge_time)&!var.patchwerk&!buff.zenith.up
 
     # zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(talent.celestial_conduit&fight_remains<cooldown.invoke_xuen_the_white_tiger.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute|target.time_to_die>15&active_enemies>4)&!variable.patchwerk)
-    - zenith,if=!buff.zenith.up&talent.celestial_conduit&fight_remains<cooldown.invoke_xuen_the_white_tiger.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&(target.time_to_die>30&(player.indungeon|player.inmythicplus)|target.time_to_die>25&!(player.indungeon|player.inmythicplus)|target.time_to_die>15&active_enemies>4)&!var.patchwerk
+    - zenith,if=!buff.zenith.up&talent.celestial_conduit&fight_remains<cooldown.invoke_xuen_the_white_tiger.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&(target.time_to_die>25|target.time_to_die>15&active_enemies>4)&!var.patchwerk
 
     # zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(talent.flurry_strikes|talent.spiritual_focus)&fight_style.dungeonroute&cooldown.zenith.full_recharge_time<30&target.time_to_die>25-5*talent.spiritual_focus
-    - zenith,if=!buff.zenith.up&(talent.flurry_strikes|talent.spiritual_focus)&(player.indungeon|player.inmythicplus)&cooldown.zenith.full_recharge_time<30&target.time_to_die>25-5*talent.spiritual_focus
+    # Never fires: fight_style.* evaluates to 0 (CLAUDE.md 2.3).
+    # - zenith,if=!buff.zenith.up&(talent.flurry_strikes|talent.spiritual_focus)&(player.indungeon|player.inmythicplus)&cooldown.zenith.full_recharge_time<30&target.time_to_die>25-5*talent.spiritual_focus
 
     # zenith,target_if=max:target.time_to_die,if=variable.patchwerk&!buff.zenith.up&cooldown.fists_of_fury.remains<10&(cooldown.whirling_dragon.remains<10|cooldown.strike_of_the_windlord.remains<10)&(cooldown.rising_sun_kick.remains|chi<2&energy<50|active_enemies>1)&cooldown.zenith.full_recharge_time<30&(!trinket.1.has_use_buff&!trinket.2.has_use_buff|trinket.1.has_use_buff&trinket.1.cooldown.remains>30|trinket.2.has_use_buff&trinket.2.cooldown.remains>30)&(fight_remains>120|fight_remains<50&fight_remains>cooldown.zenith.full_recharge_time)
     - zenith,if=var.patchwerk&!buff.zenith.up&cooldown.fists_of_fury.remains<10&(cooldown.whirling_dragon_punch.remains<10|cooldown.strike_of_the_windlord.remains<10)&(cooldown.rising_sun_kick.remains|chi<2&energy<50|active_enemies>1)&cooldown.zenith.full_recharge_time<30&(fight_remains>120|fight_remains<50&fight_remains>cooldown.zenith.full_recharge_time)
@@ -240,7 +243,8 @@ lists:
     # zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(variable.patchwerk&!trinket.1.is.algethar_puzzle_box&!trinket.2.is.algethar_puzzle_box&trinket.2.has_use_buff&(trinket.2.cooldown.ready|cooldown.zenith.full_recharge_time<5))&(talent.flurry_strikes|buff.invoke_xuen_the_white_tiger.remains>10)
 
     # zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&fight_style.dungeonslice|talent.flurry_strikes&fight_style.dungeonslice&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&time<60&!buff.zenith.up
-    - zenith,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&player.indungeon|talent.flurry_strikes&player.indungeon&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&combat.time<60&!buff.zenith.up
+    # Never fires: fight_style.* evaluates to 0 (CLAUDE.md 2.3).
+    # - zenith,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&player.indungeon|talent.flurry_strikes&player.indungeon&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&combat.time<60&!buff.zenith.up
 
   # ===========================================================================
   # Default Single Target

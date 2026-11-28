@@ -47,7 +47,7 @@ rotations:
   url: https://raw.githubusercontent.com/Kontroved/WoW/main/Arms%20Warrior/Arrms_Kontro_S2.yaml
 - name: Balance Druid Ferraz M+
   author: Ferraz
-  version: 11.0.0
+  version: 16.0.0
   description: 'Balance Druid Ferraz M+
 
     '
@@ -55,7 +55,7 @@ rotations:
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazBalance.yaml
 - name: Balance Druid Ferraz Raid
   author: Ferraz
-  version: 6.0.0
+  version: 13.0.0
   description: 'Balance Druid Ferraz Raid
 
     '
@@ -63,7 +63,7 @@ rotations:
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazBalanceRaid.yaml
 - name: Feral Druid Ferraz M+
   author: Ferraz
-  version: 7.0.0
+  version: 12.1.0
   description: 'Feral Druid Ferraz M+
 
     '
@@ -71,7 +71,7 @@ rotations:
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazFeral.yaml
 - name: Feral Druid Ferraz Raid
   author: Ferraz
-  version: 4.0.0
+  version: 9.1.0
   description: 'Feral Druid Ferraz Raid
 
     '
@@ -79,23 +79,24 @@ rotations:
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazFeralRaid.yaml
 - name: Guardian Druid Ferraz M+
   author: Ferraz
-  version: 2.2.0
+  version: 9.0.0
   description: 'Guardian Druid 104 engine for 12.1, tuned for Mythic+.
 
     Elunes Chosen: Lunar Calling turns Thrash into Moonfire, while Lunation
 
-    plus Galactic Guardian add further Moonfire slots. Rage splits between
+    plus Galactic Guardian add further Moonfire slots. Rage goes into Ironfur
 
-    Ironfur, Raze, Maul on predicted incoming damage. Heart of the Wild weaves
+    from 40; Maul is spent on Dream Conduit procs, which awaken a guardian spirit.
 
-    through Cat Form. ST/AoE split at 2 enemies within 8 yards.
+    Heart of the Wild weaves through Cat Form. ST/AoE split at 2 enemies within 8
+    yards.
 
     '
   spec: 104
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazGuardianElune.yaml
 - name: Restoration Druid Ferraz M+
   author: Ferraz
-  version: 25.0.0
+  version: 40.1.0
   description: 'Restoration Druid Ferraz M+
 
     '
@@ -103,7 +104,7 @@ rotations:
   url: https://raw.githubusercontent.com/toferraz-dev/Ferraz-Rotations/main/FerrazRestoDruid.yaml
 - name: Restoration Druid Ferraz Raid
   author: Ferraz
-  version: 16.0.0
+  version: 31.1.0
   description: 'Restoration Druid Ferraz Raid
 
     '
@@ -133,6 +134,12 @@ rotations:
     '
   spec: 257
   url: https://raw.githubusercontent.com/Tocsin614/Midnight/main/Khan_Holy_Priest.yaml
+- name: Assassination by Kontro S2
+  author: Kontroved
+  version: '1.0'
+  description: Assassination Rogue by Kontroved
+  spec: 259
+  url: https://raw.githubusercontent.com/Kontroved/WoW/main/Assa_Rogue/assa_kontro.yaml
 - name: Outlaw by Kontro S2
   author: Kontroved
   version: '1.1'

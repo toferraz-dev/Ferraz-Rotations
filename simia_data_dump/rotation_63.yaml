@@ -43,16 +43,18 @@ config:
     default: 75
 variables:
   # variable,name=cast_remains_time,value=0.2
-  cast_remains_time: 0.2
+  # local addition: 0.4s Combustion lead. SimC's value is 0.2.
+  cast_remains_time: 0.4
   # local helper: SimC's scorch_execute.active pseudo-state
   scorch_execute: target.health.pct<30&talent.scorch
-  hs_predicted: buff.hot_streak.up|(buff.heating_up.up&lastcast.fire_blast<0.5)
+  # 48108 Hot Streak!, 48107 Heating Up. Talent Hot Streak is 195283.
+  hs_predicted: buff.48108.up|(buff.48107.up&lastcast.fire_blast<0.4)
   # variable,name=flamestriking,op=reset,default=1
   flamestriking: 1
   # variable,name=flamestriking_active,op=set,value=variable.flamestriking&(time>variable.combustion_delay|talent.firestarter&buff.pyroclasm.up&buff.hot_streak.react=0)
-  flamestriking_active: "var.flamestriking&(combat.time>var.combustion_delay|talent.firestarter&buff.pyroclasm.up&!buff.hot_streak.up)"
+  flamestriking_active: "var.flamestriking&(combat.time>var.combustion_delay|talent.firestarter&buff.269651.up&!buff.48108.up)"
   # variable,name=combustion_precast_time,value=(action.scorch.cast_time*!buff.pyroclasm.up*scorch_execute.active)+(action.fireball.cast_time*!buff.pyroclasm.up*!scorch_execute.active)+(action.pyroblast.cast_time*buff.pyroclasm.up)-variable.cast_remains_time
-  combustion_precast_time: "(action.scorch.cast_time*!buff.pyroclasm.up*var.scorch_execute)+(action.fireball.cast_time*!buff.pyroclasm.up*!var.scorch_execute)+(action.pyroblast.cast_time*buff.pyroclasm.up)-var.cast_remains_time"
+  combustion_precast_time: "(action.scorch.cast_time*!buff.269651.up*var.scorch_execute)+(action.fireball.cast_time*!buff.269651.up*!var.scorch_execute)+(action.pyroblast.cast_time*buff.269651.up)-var.cast_remains_time"
   # variable,name=ff_combustion_flamestrike,op=set,if=!talent.spellfire_spheres,value=3+(999*!talent.fuel_the_fire+999*!variable.flamestriking_active)
   ff_combustion_flamestrike: "!talent.spellfire_spheres*(3+(999*!talent.fuel_the_fire+999*!var.flamestriking_active))+talent.spellfire_spheres*999"
   # variable,name=ff_filler_flamestrike,op=set,if=!talent.spellfire_spheres,value=3+(999*!talent.fuel_the_fire+999*!variable.flamestriking_active)
@@ -84,29 +86,33 @@ lists:
     # potion,if=time>=(8*(talent.firestarter&talent.spellfire_spheres))|buff.combustion.remains>6|fight_remains<35
 
     # use_item,name=vile_vial_of_volatile_venom,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=vile_vial_of_volatile_venom,if=buff.combustion.remains>6|fight_remains<20
+    # local addition: also about one GCD before Combustion, between casts
+    - use_item,name=vile_vial_of_volatile_venom,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=stormbound_emblem_of_dazar,if=time>=variable.combustion_delay&cooldown.combustion.remains<2&buff.combustion.down&(buff.bloodlust.down|gcd.max>0.76&!equipped.hex_lords_dooming_idol&(!equipped.vile_vial_of_volatile_venom|trinket.1.is.vile_vial_of_volatile_venom&trinket.1.cooldown.remains>20|trinket.2.is.vile_vial_of_volatile_venom&trinket.2.cooldown.remains>20))|fight_remains<25
     # trinket.N.is / trinket.N.cooldown.remains are unsupported trinket properties — that inner
     # clause is dropped, leaving the bloodlust-down check
-    - use_item,name=stormbound_emblem_of_dazar,if=combat.time>=var.combustion_delay&cooldown.combustion.remains<2&buff.combustion.down&(buff.bloodlust.down|gcd.max>0.76&!equipped.hex_lords_dooming_idol)|fight_remains<25
+    - use_item,name=stormbound_emblem_of_dazar,if=combat.time>=var.combustion_delay&cooldown.combustion.remains<2&cooldown.combustion.remains>1&!player.casting&buff.combustion.down&(buff.bloodlust.down|gcd.max>0.76&!equipped.hex_lords_dooming_idol)|fight_remains<25
     # use_item,name=sethraliss_defiled_relic,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=sethraliss_defiled_relic,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=sethraliss_defiled_relic,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=hex_lords_dooming_idol,if=buff.combustion.remains>6|fight_remains<30
-    - use_item,name=hex_lords_dooming_idol,if=buff.combustion.remains>6|fight_remains<30
+    - use_item,name=hex_lords_dooming_idol,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<30
     # use_item,name=vaelgors_final_stare,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=vaelgors_final_stare,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=vaelgors_final_stare,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=emberwing_feather,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=emberwing_feather,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=emberwing_feather,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=venomous_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=venomous_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=venomous_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=galactic_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=galactic_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=galactic_gladiators_badge_of_ferocity,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=ever_collapsing_void_fissure,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=ever_collapsing_void_fissure,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=ever_collapsing_void_fissure,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
     # use_item,name=freightrunners_flask,if=buff.combustion.remains>6|fight_remains<20
-    - use_item,name=freightrunners_flask,if=buff.combustion.remains>6|fight_remains<20
+    - use_item,name=freightrunners_flask,if=buff.combustion.remains>6|cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting|fight_remains<20
 
     # use_items,if=variable.nonsteroid_trinket_equipped&(time>variable.combustion_delay&cooldown.combustion.remains>20|time<=variable.combustion_delay&(variable.combustion_delay>=18|!variable.steroid_trinket_equipped))&buff.combustion.down&buff.hyperthermia.down
+    # local addition: generic on-use, one GCD before Combustion, not during a cast
+    - trinket_1,if=trinket_1.has_onuse&cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting
+    - trinket_2,if=trinket_2.has_onuse&cooldown.combustion.remains<2&cooldown.combustion.remains>1&buff.combustion.down&!player.casting
     - trinket_1,if=trinket_1.sync
     - trinket_2,if=trinket_2.sync
 
@@ -126,26 +132,30 @@ lists:
   # ============================================================================
   fireblast:
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&cooldown.fire_blast.charges_fractional>=2.9&talent.firestarter
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown.fire_blast.charges_fractional>=2.9&talent.firestarter
+    # local addition: overcap whenever a charge is about to cap, not only with Firestarter
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown.fire_blast.charges_fractional>=cooldown.fire_blast.max_charges-0.1
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&!buff.hot_streak.react&(buff.combustion.up|buff.hyperthermia.up)&(hot_streak_spells_in_flight+buff.heating_up.react=1)&gcd.remains<gcd.max
     # hot_streak_spells_in_flight has no engine equivalent — approximated with var.hs_predicted
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.hot_streak.up&(buff.combustion.up|buff.hyperthermia.up)&buff.heating_up.up&!var.hs_predicted&gcd.remains<gcd.max
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&(buff.combustion.up|buff.383874.up|buff.1242220.up)&buff.48107.up&!var.hs_predicted&gcd.remains<gcd.max
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&!buff.hot_streak.react&action.pyroblast.executing&buff.pyroclasm.up&gcd.remains<gcd.max
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.hot_streak.up&player.casting.pyroblast&buff.pyroclasm.up&gcd.remains<gcd.max
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&player.casting.pyroblast&buff.269651.up&gcd.remains<gcd.max
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&!buff.hot_streak.react&(action.fireball.executing&action.fireball.execute_remains>0.1|buff.pyroclasm.react&action.pyroblast.executing&action.pyroblast.execute_remains>0.1|action.flamestrike.executing&action.flamestrike.execute_remains>0.1)&(!scorch_execute.active|!talent.scorch)&buff.heating_up.react&(hot_streak_spells_in_flight+buff.heating_up.react=1)&gcd.remains<gcd.max
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.hot_streak.up&(player.casting.fireball&player.casting.remains>0.1|buff.pyroclasm.up&player.casting.pyroblast&player.casting.remains>0.1|player.casting.flamestrike&player.casting.remains>0.1)&(!var.scorch_execute|!talent.scorch)&buff.heating_up.up&!var.hs_predicted&gcd.remains<gcd.max
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&(player.casting.fireball&player.casting.remains>0.1|buff.269651.up&player.casting.pyroblast&player.casting.remains>0.1|player.casting.flamestrike&player.casting.remains>0.1)&(!var.scorch_execute|!talent.scorch)&buff.48107.up&!var.hs_predicted&gcd.remains<gcd.max
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&!buff.hot_streak.react&scorch_execute.active&(hot_streak_spells_in_flight+buff.heating_up.react=0)&(action.scorch.executing&buff.heat_shimmer.down|action.pyroblast.executing&buff.pyroclasm.up&set_bonus.midnight_season_2_2pc)&gcd.remains<gcd.max
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.hot_streak.up&var.scorch_execute&buff.heating_up.down&!var.hs_predicted&(player.casting.scorch&buff.heat_shimmer.down|player.casting.pyroblast&buff.pyroclasm.up&set_bonus.midnight_season_2_2pc)&gcd.remains<gcd.max
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&var.scorch_execute&buff.48107.down&!var.hs_predicted&(player.casting.scorch&buff.458964.down|player.casting.pyroblast&buff.269651.up&set_bonus.midnight_season_2_2pc)&gcd.remains<gcd.max
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&!buff.hot_streak.react&time<variable.combustion_delay&(talent.firestarter|action.fireball.executing&action.fireball.execute_remains>0.1|buff.pyroclasm.react&action.pyroblast.executing&action.pyroblast.execute_remains>0.1)&(hot_streak_spells_in_flight+buff.heating_up.react=1)&gcd.remains<gcd.max&cooldown.combustion.ready
-    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.hot_streak.up&combat.time<var.combustion_delay&(talent.firestarter|player.casting.fireball&player.casting.remains>0.1|buff.pyroclasm.up&player.casting.pyroblast&player.casting.remains>0.1)&buff.heating_up.up&!var.hs_predicted&gcd.remains<gcd.max&cooldown.combustion.ready
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&combat.time<var.combustion_delay&(talent.firestarter|player.casting.fireball&player.casting.remains>0.1|buff.269651.up&player.casting.pyroblast&player.casting.remains>0.1)&buff.48107.up&!var.hs_predicted&!((lastcast.fireball<0.6|lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&!player.casting)&gcd.remains<gcd.max&cooldown.combustion.ready
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=cooldown_react&(time>=variable.combustion_delay&(cooldown.combustion.remains<=variable.combustion_precast_time))&buff.combustion.down&talent.spontaneous_combustion&(action.scorch.executing|action.fireball.executing|action.pyroblast.executing|action.flamestrike.executing)
     - fire_blast,use_off_gcd=1,use_while_casting=1,if=(combat.time>=var.combustion_delay&(cooldown.combustion.remains<=var.combustion_precast_time))&buff.combustion.down&talent.spontaneous_combustion&(player.casting.scorch|player.casting.fireball|player.casting.pyroblast|player.casting.flamestrike)
+
+    # local addition: convert Heating Up while idle. Hold 0.6s after a Fireball/Pyroblast/Flamestrike launch, and the last 0.25s of a hardcast.
+    - fire_blast,use_off_gcd=1,use_while_casting=1,if=!buff.48108.up&buff.48107.up&!var.hs_predicted&(!player.casting|player.casting.remains>0.25)&!((lastcast.fireball<0.6|lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&!player.casting)&gcd.remains<gcd.max
 
     # fire_blast,use_off_gcd=1,use_while_casting=1,if=fight_remains<1
     - fire_blast,use_off_gcd=1,use_while_casting=1,if=fight_remains<1
@@ -157,32 +167,40 @@ lists:
     # combustion,use_off_gcd=1,use_while_casting=1,if=buff.combustion.down&action.fireball.executing&(action.fireball.execute_remains<variable.cast_remains_time)|action.meteor.in_flight&(action.meteor.in_flight_remains<0.3)|action.pyroblast.executing&(action.pyroblast.execute_remains<variable.cast_remains_time)|prev_gcd.1.meteor
     # action.X.in_flight / in_flight_remains not supported — that branch folds into prev_gcd.1.meteor
     - combustion,use_off_gcd=1,use_while_casting=1,if=buff.combustion.down&player.casting.fireball&player.casting.remains<var.cast_remains_time|player.casting.pyroblast&player.casting.remains<var.cast_remains_time|prev_gcd.1.meteor
+    # local addition: idle Combustion only with a banked instant spender
+    - combustion,use_off_gcd=1,use_while_casting=1,if=buff.combustion.down&(buff.48108.up|buff.383874.up|buff.1242220.up)&!player.casting
 
     # flamestrike,if=buff.pyroclasm.up&!buff.hot_streak.react&buff.combustion.down&active_enemies>=variable.ff_combustion_flamestrike
-    - flamestrike,if=buff.pyroclasm.up&!buff.hot_streak.up&buff.combustion.down&enemies_around_target>=var.ff_combustion_flamestrike
+    - flamestrike,if=buff.269651.up&!buff.48108.up&buff.combustion.down&enemies_around_target>=var.ff_combustion_flamestrike&!player.moving
     # pyroblast,if=buff.pyroclasm.up&!buff.hot_streak.react&buff.combustion.down
-    - pyroblast,if=buff.pyroclasm.up&!buff.hot_streak.up&buff.combustion.down
+    - pyroblast,if=buff.269651.up&!buff.48108.up&buff.combustion.down&!player.moving
+    # local addition: hold the precast while Fire Blast's crit is still landing
+    - wait,if=buff.48107.up&lastcast.fire_blast<0.4&buff.48108.down
     # fireball,if=buff.combustion.down
-    - fireball,if=buff.combustion.down
+    - fireball,if=buff.combustion.down&!player.moving
 
     # meteor,if=talent.burnout&buff.combustion.remains<8|!talent.burnout&buff.combustion.remains>2
     - meteor,if=talent.burnout&buff.combustion.remains<8|!talent.burnout&buff.combustion.remains>2
 
     # flamestrike,if=buff.hot_streak.react&active_enemies>=variable.ff_combustion_flamestrike
-    - flamestrike,if=buff.hot_streak.up&enemies_around_target>=var.ff_combustion_flamestrike
+    - flamestrike,if=buff.48108.up&enemies_around_target>=var.ff_combustion_flamestrike
     # pyroblast,if=buff.hot_streak.react
-    - pyroblast,if=buff.hot_streak.up
+    - pyroblast,if=buff.48108.up
+    # local addition: Combustion/Hyperthermia spender just launched and Hot Streak is not up
+    - wait,if=(buff.combustion.up|buff.383874.up|buff.1242220.up)&(lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&buff.48108.down
 
     # flamestrike,if=buff.pyroclasm.up&cast_time<buff.combustion.remains&active_enemies>=(variable.ff_filler_flamestrike-1)
-    - flamestrike,if=buff.pyroclasm.up&action.flamestrike.cast_time<buff.combustion.remains&enemies_around_target>=(var.ff_filler_flamestrike-1)
+    - flamestrike,if=buff.269651.up&action.flamestrike.cast_time<buff.combustion.remains&enemies_around_target>=(var.ff_filler_flamestrike-1)&!player.moving
     # pyroblast,if=buff.pyroclasm.up&cast_time<buff.combustion.remains
-    - pyroblast,if=buff.pyroclasm.up&action.pyroblast.cast_time<buff.combustion.remains
+    - pyroblast,if=buff.269651.up&action.pyroblast.cast_time<buff.combustion.remains&!player.moving
     # scorch,if=buff.heat_shimmer.react|talent.scald&scorch_execute.active&buff.frostfire_empowerment.down
-    - scorch,if=buff.heat_shimmer.up|talent.scald&var.scorch_execute&buff.frostfire_empowerment.down
+    - scorch,if=buff.458964.up|talent.scald&var.scorch_execute&buff.frostfire_empowerment.down
     # fireball
-    - fireball
+    - fireball,if=!player.moving
+    # local addition: moving filler
+    - scorch,if=player.moving
     # call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.pyroclasm.stack<2|action.pyroblast.executing&action.pyroblast.execute_remains>0.2&buff.pyroclasm.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(active_enemies<variable.sf_combustion_flamestrike|buff.pyroclasm.down|!action.flamestrike.executing)
-    - call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.pyroclasm.stack<2|player.casting.pyroblast&player.casting.remains>0.2&buff.pyroclasm.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(enemies_around_target<var.sf_combustion_flamestrike|buff.pyroclasm.down|!player.casting.flamestrike)
+    - call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.269651.stack<2|player.casting.pyroblast&player.casting.remains>0.2&buff.269651.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(enemies_around_target<var.sf_combustion_flamestrike|buff.269651.down|!player.casting.flamestrike)
 
   # ============================================================================
   # FROSTFIRE FILLER
@@ -192,18 +210,22 @@ lists:
     - meteor,if=combat.time>=(var.combustion_delay-gcd.max)
 
     # flamestrike,if=(buff.hot_streak.react&(cooldown.combustion.remains>=5|time<variable.combustion_delay))&active_enemies>=variable.ff_filler_flamestrike
-    - flamestrike,if=(buff.hot_streak.up&(cooldown.combustion.remains>=5|combat.time<var.combustion_delay))&enemies_around_target>=var.ff_filler_flamestrike
+    - flamestrike,if=(buff.48108.up&(cooldown.combustion.remains>=5|combat.time<var.combustion_delay))&enemies_around_target>=var.ff_filler_flamestrike
     # pyroblast,if=buff.hot_streak.react&(cooldown.combustion.remains>=(5-5*buff.pyroclasm.up)|time<variable.combustion_delay)
-    - pyroblast,if=buff.hot_streak.up&(cooldown.combustion.remains>=(5-5*buff.pyroclasm.up)|combat.time<var.combustion_delay)
+    - pyroblast,if=buff.48108.up&(cooldown.combustion.remains>=(5-5*buff.269651.up)|combat.time<var.combustion_delay)
+    # local addition: hold the filler while Fire Blast's crit, or a Combustion/Hyperthermia spender, is still in flight
+    - wait,if=buff.48107.up&lastcast.fire_blast<0.4&buff.48108.down|((buff.combustion.up|buff.383874.up|buff.1242220.up)&(lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&buff.48108.down)
 
     # flamestrike,if=(buff.pyroclasm.up&cooldown.combustion.remains>12|buff.pyroclasm.stack=2)&active_enemies>=variable.ff_filler_flamestrike
-    - flamestrike,if=(buff.pyroclasm.up&cooldown.combustion.remains>12|buff.pyroclasm.stack=2)&enemies_around_target>=var.ff_filler_flamestrike
+    - flamestrike,if=(buff.269651.up&cooldown.combustion.remains>12|buff.269651.stack=2)&enemies_around_target>=var.ff_filler_flamestrike&!player.moving
     # pyroblast,if=buff.pyroclasm.up&cooldown.combustion.remains>12|buff.pyroclasm.stack=2
-    - pyroblast,if=buff.pyroclasm.up&cooldown.combustion.remains>12|buff.pyroclasm.stack=2
+    - pyroblast,if=(buff.269651.up&cooldown.combustion.remains>12|buff.269651.stack=2)&!player.moving
     # scorch,if=buff.heat_shimmer.react
-    - scorch,if=buff.heat_shimmer.up
+    - scorch,if=buff.458964.up
     # fireball
-    - fireball
+    - fireball,if=!player.moving
+    # local addition: moving filler
+    - scorch,if=player.moving
     # call_action_list,name=fireblast
     - call_action_list,name=fireblast
 
@@ -213,64 +235,80 @@ lists:
   sf_combustion:
     # combustion,use_off_gcd=1,use_while_casting=1,if=action.scorch.executing&(action.scorch.execute_remains<variable.cast_remains_time)|action.fireball.executing&(action.fireball.execute_remains<variable.cast_remains_time)|action.pyroblast.executing&(action.pyroblast.execute_remains<variable.cast_remains_time)&!cooldown.meteor.ready|action.flamestrike.executing&(action.flamestrike.execute_remains<variable.cast_remains_time)|action.meteor.in_flight&action.meteor.in_flight_remains<0.3&(action.pyroblast.executing|action.flamestrike.executing|buff.pyroclasm.down)
     # action.X.in_flight / in_flight_remains not supported — that branch uses prev_gcd.1.meteor
-    - combustion,use_off_gcd=1,use_while_casting=1,if=player.casting.scorch&player.casting.remains<var.cast_remains_time|player.casting.fireball&player.casting.remains<var.cast_remains_time|player.casting.pyroblast&player.casting.remains<var.cast_remains_time&!cooldown.meteor.ready|player.casting.flamestrike&player.casting.remains<var.cast_remains_time|prev_gcd.1.meteor&(player.casting.pyroblast|player.casting.flamestrike|buff.pyroclasm.down)
+    - combustion,use_off_gcd=1,use_while_casting=1,if=player.casting.scorch&player.casting.remains<var.cast_remains_time|player.casting.fireball&player.casting.remains<var.cast_remains_time|player.casting.pyroblast&player.casting.remains<var.cast_remains_time&!cooldown.meteor.ready|player.casting.flamestrike&player.casting.remains<var.cast_remains_time|prev_gcd.1.meteor&(player.casting.pyroblast|player.casting.flamestrike|buff.269651.down)
+    # local addition: idle Combustion only with a banked instant spender
+    - combustion,use_off_gcd=1,use_while_casting=1,if=buff.combustion.down&(buff.48108.up|buff.383874.up|buff.1242220.up)&!player.casting
 
     # flamestrike,if=buff.combustion.down&buff.hot_streak.react&active_enemies>=variable.sf_combustion_flamestrike
-    - flamestrike,if=buff.combustion.down&buff.hot_streak.up&enemies_around_target>=var.sf_combustion_flamestrike
+    - flamestrike,if=buff.combustion.down&buff.48108.up&enemies_around_target>=var.sf_combustion_flamestrike
     # pyroblast,if=buff.combustion.down&buff.hot_streak.react
-    - pyroblast,if=buff.combustion.down&buff.hot_streak.up
+    - pyroblast,if=buff.combustion.down&buff.48108.up
+    # local addition: Fury of the Sun King (383883) makes the next Pyroblast instant. Not a SimC line.
+    - pyroblast,if=buff.383883.up&buff.combustion.down
 
     # meteor,if=buff.combustion.down&talent.sunfury_execution
     - meteor,if=buff.combustion.down&talent.sunfury_execution
     # flamestrike,if=active_enemies>=variable.sf_combustion_flamestrike&(buff.combustion.down&!buff.hot_streak.react&buff.pyroclasm.up)
-    - flamestrike,if=enemies_around_target>=var.sf_combustion_flamestrike&(buff.combustion.down&!buff.hot_streak.up&buff.pyroclasm.up)
+    - flamestrike,if=enemies_around_target>=var.sf_combustion_flamestrike&(buff.combustion.down&!buff.48108.up&buff.269651.up)&!player.moving
     # pyroblast,if=buff.combustion.down&!buff.hot_streak.react&buff.pyroclasm.up
-    - pyroblast,if=buff.combustion.down&!buff.hot_streak.up&buff.pyroclasm.up
+    - pyroblast,if=buff.combustion.down&!buff.48108.up&buff.269651.up&!player.moving
+    # local addition: hold the precast while Fire Blast's crit is still landing
+    - wait,if=buff.48107.up&lastcast.fire_blast<0.4&buff.48108.down
     # scorch,if=buff.combustion.down&(scorch_execute.active|active_enemies>=4)
     - scorch,if=buff.combustion.down&(var.scorch_execute|enemies_around_target>=4)
     # fireball,if=buff.combustion.down&(!prev_gcd.1.meteor|buff.bloodlust.down)
-    - fireball,if=buff.combustion.down&(!prev_gcd.1.meteor|buff.bloodlust.down)
+    - fireball,if=buff.combustion.down&(!prev_gcd.1.meteor|buff.bloodlust.down)&!player.moving
 
     # meteor,if=buff.combustion.remains>2
     - meteor,if=buff.combustion.remains>2
 
     # flamestrike,if=(buff.hot_streak.react|prev_gcd.1.scorch&buff.heating_up.react&time-action.scorch.last_used<0.2)&active_enemies>=variable.sf_combustion_flamestrike
-    - flamestrike,if=(buff.hot_streak.up|prev_gcd.1.scorch&buff.heating_up.up&lastcast.scorch<0.2)&enemies_around_target>=var.sf_combustion_flamestrike
+    - flamestrike,if=(buff.48108.up|prev_gcd.1.scorch&buff.48107.up&lastcast.scorch<0.2)&enemies_around_target>=var.sf_combustion_flamestrike
     # pyroblast,if=buff.hot_streak.react|prev_gcd.1.scorch&buff.heating_up.react&time-action.scorch.last_used<0.2
-    - pyroblast,if=buff.hot_streak.up|prev_gcd.1.scorch&buff.heating_up.up&lastcast.scorch<0.2
+    - pyroblast,if=buff.48108.up|prev_gcd.1.scorch&buff.48107.up&lastcast.scorch<0.2
+    # local addition: Combustion/Hyperthermia spender just launched and Hot Streak is not up
+    - wait,if=(buff.combustion.up|buff.383874.up|buff.1242220.up)&(lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&buff.48108.down
 
     # flamestrike,if=buff.pyroclasm.react&cast_time<buff.combustion.remains&active_enemies>=variable.sf_combustion_flamestrike
-    - flamestrike,if=buff.pyroclasm.up&action.flamestrike.cast_time<buff.combustion.remains&enemies_around_target>=var.sf_combustion_flamestrike
+    - flamestrike,if=buff.269651.up&action.flamestrike.cast_time<buff.combustion.remains&enemies_around_target>=var.sf_combustion_flamestrike&!player.moving
     # pyroblast,if=buff.pyroclasm.react&cast_time<buff.combustion.remains
-    - pyroblast,if=buff.pyroclasm.up&action.pyroblast.cast_time<buff.combustion.remains
+    - pyroblast,if=buff.269651.up&action.pyroblast.cast_time<buff.combustion.remains&!player.moving
     # scorch
     - scorch
 
     # call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.pyroclasm.stack<2|action.pyroblast.executing&action.pyroblast.execute_remains>0.2&buff.pyroclasm.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(active_enemies<variable.sf_combustion_flamestrike|buff.pyroclasm.down|!action.flamestrike.executing)
-    - call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.pyroclasm.stack<2|player.casting.pyroblast&player.casting.remains>0.2&buff.pyroclasm.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(enemies_around_target<var.sf_combustion_flamestrike|buff.pyroclasm.down|!player.casting.flamestrike)
+    - call_action_list,name=fireblast,if=!talent.pyroclasm|(buff.269651.stack<2|player.casting.pyroblast&player.casting.remains>0.2&buff.269651.stack=2|cooldown.fire_blast.charges_fractional>=2.9|buff.combustion.remains<action.pyroblast.cast_time)&(enemies_around_target<var.sf_combustion_flamestrike|buff.269651.down|!player.casting.flamestrike)
 
   # ============================================================================
   # SUNFURY FILLER
   # ============================================================================
   sf_filler:
+    # local addition: Meteor 2-8s before Combustion, on the current target. Sunfury Execution grants Pyroclasm.
+    - meteor,if=buff.combustion.down&talent.sunfury_execution&cooldown.combustion.remains<8&cooldown.combustion.remains>2
     # meteor,if=talent.blast_zone&time>variable.combustion_delay
     - meteor,if=talent.blast_zone&combat.time>var.combustion_delay
 
     # flamestrike,if=(buff.hot_streak.react|prev_gcd.1.scorch&buff.heating_up.react&time-action.scorch.last_used<0.2|buff.hyperthermia.up)&active_enemies>=variable.sf_filler_flamestrike
-    - flamestrike,if=(buff.hot_streak.up|prev_gcd.1.scorch&buff.heating_up.up&lastcast.scorch<0.2|buff.hyperthermia.up)&enemies_around_target>=var.sf_filler_flamestrike
+    - flamestrike,if=(buff.48108.up|prev_gcd.1.scorch&buff.48107.up&lastcast.scorch<0.2|buff.383874.up|buff.1242220.up)&enemies_around_target>=var.sf_filler_flamestrike
     # pyroblast,if=buff.hot_streak.react|prev_gcd.1.scorch&buff.heating_up.react&time-action.scorch.last_used<0.2|buff.hyperthermia.up
-    - pyroblast,if=buff.hot_streak.up|prev_gcd.1.scorch&buff.heating_up.up&lastcast.scorch<0.2|buff.hyperthermia.up
+    - pyroblast,if=buff.48108.up|prev_gcd.1.scorch&buff.48107.up&lastcast.scorch<0.2|buff.383874.up|buff.1242220.up
+    # local addition: Fury of the Sun King (383883) makes the next Pyroblast instant. Not a SimC line.
+    - pyroblast,if=buff.383883.up&buff.combustion.down
+    # local addition: hold the filler while Fire Blast's crit, or a Combustion/Hyperthermia spender, is still in flight
+    - wait,if=buff.48107.up&lastcast.fire_blast<0.4&buff.48108.down|((buff.combustion.up|buff.383874.up|buff.1242220.up)&(lastcast.pyroblast<0.6|lastcast.flamestrike<0.6)&buff.48108.down)
 
     # flamestrike,if=buff.pyroclasm.up&active_enemies>=variable.sf_filler_flamestrike
-    - flamestrike,if=buff.pyroclasm.up&enemies_around_target>=var.sf_filler_flamestrike
+    - flamestrike,if=buff.269651.up&enemies_around_target>=var.sf_filler_flamestrike&!player.moving
     # pyroblast,if=buff.pyroclasm.up
-    - pyroblast,if=buff.pyroclasm.up
+    - pyroblast,if=buff.269651.up&!player.moving
 
     # scorch,if=talent.scald&scorch_execute.active|buff.heat_shimmer.react&(firestarter.active|prev_gcd.1.pyroblast|prev_gcd.1.flamestrike|active_enemies<variable.sf_filler_flamestrike)
     # firestarter.active -> talent.firestarter&target.health.pct>=90
-    - scorch,if=talent.scald&var.scorch_execute|buff.heat_shimmer.up&((talent.firestarter&target.health.pct>=90)|prev_gcd.1.pyroblast|prev_gcd.1.flamestrike|enemies_around_target<var.sf_filler_flamestrike)
+    - scorch,if=talent.scald&var.scorch_execute|buff.458964.up&((talent.firestarter&target.health.pct>=90)|prev_gcd.1.pyroblast|prev_gcd.1.flamestrike|enemies_around_target<var.sf_filler_flamestrike)
     # fireball
-    - fireball
+    - fireball,if=!player.moving
+    # local addition: moving filler
+    - scorch,if=player.moving
     # call_action_list,name=fireblast
     - call_action_list,name=fireblast
 
@@ -281,6 +319,13 @@ lists:
     - call_action_list,name=auto_target
 
     - arcane_intellect,range_check=none,if=group.count(cycle.buff.arcane_intellect.down.any)>0&lastcast.arcane_intellect>=10
+
+    # local addition: SimC precombat. Ahead of the combat return so it can still fire
+    # after the pull and before we are tagged in. target.combat is the extended
+    # check: this enemy is already engaged with us or the group. A fresh mob reads false.
+    # Flamestrike stays a targeted cast: talent 1254851 lands on the target, 2120 is the ground choice.
+    - mirror_image,range_check=none,if=!player.combat&target.enemy&!target.dead&target.combat
+    - pyroblast,if=!player.combat&!player.moving&target.enemy&!target.dead&target.combat
 
     # Combat Check
     - return,if=auto_combat.player

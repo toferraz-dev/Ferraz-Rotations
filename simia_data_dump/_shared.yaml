@@ -204,8 +204,7 @@ lists:
   # Sanity Checks - Pre-rotation guards (call first in main)\
   # ============================================================================
   special_actions:
-    - interact_target,delay=350,if=config.lootnearby&target.lootable&target.range<=5
-    - interact_target,delay=350,if=config.lootnearby&loot_nearby
+    - interact_target,delay=350,if=config.lootnearby&(target.lootable&target.range<=5|loot_nearby)
     - interact_mouseover,delay=350,if=config.lootnearby&mouseover.lootable&mouseover.range<=5
 
   special_actions_combat:
@@ -459,7 +458,9 @@ lists:
     - return,if=state.blocked_inputs
     - return,if=mounted
     - return,if=buff.travel_form.up
-    - call_action_list,name=special_actions,if=!player.combat
+    # Loot when out of combat, or when no living enemy is within 10y. Force Combat makes
+    # player.combat always true; enemies.Ny counts nameplates and ignores combat flags.
+    - call_action_list,name=special_actions,if=!player.combat|enemies.10y=0
     - call_action_list,name=special_actions_combat,if=player.combat
     - call_action_list,name=anti_cc,if=player.cc
     - call_action_list,name=auto_freedom

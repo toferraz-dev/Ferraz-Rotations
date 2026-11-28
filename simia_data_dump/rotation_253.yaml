@@ -67,8 +67,10 @@ lists:
   # TRINKETS
   # ==========================================================================
   trinkets:
+    # use_item,name=voracious_heart_of_ulatek,if=cooldown.bestial_wrath.remains<6
+    - use_item,name=voracious_heart_of_ulatek,if=cooldown.bestial_wrath.remains<6
     # use_items,check_existing=0,slots=trinket1:trinket2,if=this_trinket.has_use_buff&(cooldown.bestial_wrath.ready|cooldown.bestial_wrath.remains<this_trinket.proc.any_dps.duration-15)|fight_remains<21
-    # use_items,check_existing=0,slots=trinket1:trinket2,if=this_trinket.has_use_damage&!potion.liquid_luster|!equipped.font_of_venomous_rage|((buff.liquid_luster.up&buff.liquid_luster.remains<6)|(fight_remains<cooldown.potion.remains&!buff.liquid_luster.up))|fight_remains<10
+    # use_items,check_existing=0,slots=trinket1:trinket2,if=this_trinket.has_use_damage&(!potion.liquid_luster|!equipped.font_of_venomous_rage|((buff.liquid_luster.up&buff.liquid_luster.remains<6)|(fight_remains<cooldown.potion.remains&!buff.liquid_luster.up)))|fight_remains<10
     # local retention: upstream DELETED all ten named use_item lines below on the 2026-08-20
     # refresh and now emits only the two generic use_items lines above (trinket property math,
     # unsupported here). The named lines are kept deliberately -- upstream's generic lines carry
@@ -127,9 +129,11 @@ lists:
     - bestial_wrath
     # wild_thrash,if=active_enemies>1
     - wild_thrash,if=enemies_around_target>1
-    # kill_command,if=howl_summon.ready|(cooldown.bestial_wrath.remains>full_recharge_time+gcd&buff.natures_ally.react|!apex.3)&(buff.howl_of_the_pack_leader_cooldown.remains>4|cooldown.kill_command.charges_fractional>1.8)
+    # barbed_shot,if=howl_summon.ready&!buff.natures_ally.react&cooldown.barbed_shot.charges_fractional>1.5
+    - barbed_shot,if=howl_summon.ready&!buff.natures_ally.react&cooldown.barbed_shot.charges_fractional>1.5
+    # kill_command,if=howl_summon.ready|(cooldown.bestial_wrath.remains>full_recharge_time&buff.natures_ally.react|!apex.3)&(buff.howl_of_the_pack_leader_cooldown.remains>4|cooldown.kill_command.charges_fractional>1.8)
     # howl_of_the_pack_leader_cooldown = 471877 (SimC-internal label, sc_hunter.cpp:7947)
-    - kill_command,if=howl_summon.ready|(cooldown.bestial_wrath.remains>cooldown.kill_command.full_recharge_time+gcd&buff.natures_ally.react|talent.pack_leader.rank<4)&(buff.471877.remains>4|cooldown.kill_command.charges_fractional>1.8)
+    - kill_command,if=howl_summon.ready|(cooldown.bestial_wrath.remains>cooldown.kill_command.full_recharge_time&buff.natures_ally.react|talent.pack_leader.rank<4)&(buff.471877.remains>4|cooldown.kill_command.charges_fractional>1.8)
     # cobra_shot,if=buff.cobra_fang.at_max_stacks
     - cobra_shot,if=buff.cobra_fang.stack>=4
     # barbed_shot,if=(focus<75|full_recharge_time<gcd)&!talent.serpentine_strikes|talent.serpentine_strikes
