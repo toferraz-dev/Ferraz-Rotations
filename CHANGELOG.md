@@ -4,6 +4,21 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-11-28
 
+### Guardian · Mythic+ · v12.1.0
+- Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.
+
+### Balance · Mythic+ · v19.1.0
+- Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.
+
+### Balance · Raid · v16.1.0
+- Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.
+
+### Feral · Mythic+ · v15.1.0
+- Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.
+
+### Feral · Raid · v12.1.0
+- Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.
+
 ### Guardian · Mythic+ · v12.0.0
 - Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.
 
