@@ -2,6 +2,27 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-11-28
+
+### Guardian · Mythic+ · v10.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+- Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.
+
+### Balance · Mythic+ · v17.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+
+### Balance · Raid · v14.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+
+### Feral · Mythic+ · v13.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+
+### Feral · Raid · v10.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+
+### Restoration · Raid · v32.0.0
+- Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
+
 ## 2026-11-14
 
 ### Guardian · Mythic+ · v9.0.0

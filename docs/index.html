@@ -194,7 +194,7 @@
           <li><b>8</b>rotations</li>
           <li><b>5</b>specs</li>
           <li><b>12.1</b>patch</li>
-          <li><b>11/14</b>last update</li>
+          <li><b>11/28</b>last update</li>
         </ul>
       </div>
     </div>
@@ -221,7 +221,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Restoration</span><span class="badge">Raid</span></span>
             <span class="spec-build">Wildstalker with Reforestation</span>
-            <span class="spec-meta">Healer · v31.1.0</span>
+            <span class="spec-meta">Healer · v32.0.0</span>
           </span>
         </a>
         <a class="spec-card bark" href="#guardian">
@@ -229,7 +229,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Guardian</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Guardian: Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">Tank · v9.0.0</span>
+            <span class="spec-meta">Tank · v10.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-mplus">
@@ -237,7 +237,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v16.0.0</span>
+            <span class="spec-meta">DPS · v17.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-raid">
@@ -245,7 +245,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Raid</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v13.0.0</span>
+            <span class="spec-meta">DPS · v14.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-mplus">
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Feral</span>
-            <span class="spec-meta">DPS · v12.1.0</span>
+            <span class="spec-meta">DPS · v13.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -261,7 +261,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Raid</span></span>
             <span class="spec-build">Wildstalker with Convoke the Spirits</span>
-            <span class="spec-meta">DPS · v9.1.0</span>
+            <span class="spec-meta">DPS · v10.0.0</span>
           </span>
         </a>
         <a class="spec-card void" href="#devourer-mplus">
@@ -448,17 +448,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>31.1.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-14</dd></div>
+              <div><dt>Version</dt><dd>32.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazRestoDruidRaid.yaml" download>FerrazRestoDruidRaid.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v32.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v31.1.0 · 2026-11-14</span><ul><li>Internal: uses the current Simia name for "this party member is you". No change in behavior.</li></ul></li>
             <li><span class="rc-ver">v31.0.0 · 2026-11-11</span><ul><li>Mark of the Wild in combat now only counts living allies in range. With someone dead in the group it used to recast every 15 seconds, spending a healing global each time, until the battle res.</li></ul></li>
-            <li><span class="rc-ver">v30.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -530,7 +530,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Ranged)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">In combat, target the nearest enemy when you have none, it died, or it is out of 40 yd.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Rebirth the dead ally under your mouse in combat.</span></div>
             <div class="set-row"><span class="set-label">Revitalize on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Revitalize the dead ally under your mouse out of combat.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -558,21 +558,21 @@
 <ul><li>you have been in combat for the <em>HotW delay</em> and standing still for a moment;</li><li>your health is above the HotW minimum and no heavy hit is predicted;</li><li>no tank buster is due within the <em>tank buster window</em>;</li><li>the target will live long enough.</li></ul>
 <p>Incarnation waits for the weave only through the delay at the pull plus <em>Max Wait</em>. After that it goes, and the weave waits for Incarnation to end.</p>
 <h4>Utility</h4>
-<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it, only when leaving Bear Form for a moment is safe.</li><li><strong>Remove Corruption</strong> on you and the party, <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover. <strong>Heartstop Poison</strong> (Murder Row) is dispelled from 2 stacks, on you or on the party, instead of waiting for 4.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
+<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it, only when leaving Bear Form for a moment is safe.</li><li><strong>Remove Corruption</strong> on you and the party (Heartstop Poison waits for 4 stacks, same as the healer), <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>9.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-14</dd></div>
+              <div><dt>Version</dt><dd>10.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazGuardianElune.yaml" download>FerrazGuardianElune.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li><li>Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.</li></ul></li>
             <li><span class="rc-ver">v9.0.0 · 2026-11-14</span><ul><li>Fixed: Ironfur now goes out off the global cooldown, as intended. The off-GCD marker it used is ignored by Simia, so every Ironfur waited for the global and took the slot of a Mangle, Thrash or Moonfire.</li></ul></li>
             <li><span class="rc-ver">v8.1.0 · 2026-11-14</span><ul><li>Internal: uses the current Simia name for "this party member is you". No change in behavior.</li></ul></li>
-            <li><span class="rc-ver">v8.0.0 · 2026-11-05</span><ul><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Only when it is safe to leave Bear Form for a moment: above the Heart of the Wild health threshold, no heavy hit or tank buster coming, and not during Incarnation or Berserk.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -629,7 +629,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Melee)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">In combat, target the nearest enemy within 8 yd when you have none, it died, or it is 25+ yd away.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Battle rez a dead ally while hovering their unit frame. Pools rage first if you are in Bear Form.</span></div>
             <div class="set-row"><span class="set-label">Revive on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Revive the dead ally under your mouse out of combat.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -659,17 +659,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>16.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-10-30</dd></div>
+              <div><dt>Version</dt><dd>17.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalance.yaml" download>FerrazBalance.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v17.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v16.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             <li><span class="rc-ver">v15.0.0 · 2026-10-28</span><ul><li>Moonfire and Sunfire on your mouseover now work while moving and during the burst opener, not only while standing still in AoE. <em>Spread DoTs on Mouseover</em> behaves as described again.</li></ul></li>
-            <li><span class="rc-ver">v14.0.0 · 2026-10-24</span><ul><li>Remove Corruption now follows Simia's standard dispel: it cleanses the poisons and curses on Simia's dispel list from anyone in the party, you included, with no setting to turn on.</li><li>The "Remove Corruption - Self" and "Remove Corruption - Party" options were removed.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -723,7 +723,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Ranged)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">When to pick a new enemy automatically, within 40y.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form.</span></div>
             <div class="set-row"><span class="set-label">Revive on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Out-of-combat Revive on a dead ally under the mouse.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Interact with lootable corpses out of combat.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -757,17 +757,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>13.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-10-30</dd></div>
+              <div><dt>Version</dt><dd>14.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalanceRaid.yaml" download>FerrazBalanceRaid.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v14.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v13.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             <li><span class="rc-ver">v12.0.0 · 2026-10-28</span><ul><li>Moonfire and Sunfire on your mouseover now work while moving and during the burst opener, not only while standing still in AoE. <em>Spread DoTs on Mouseover</em> behaves as described again.</li></ul></li>
-            <li><span class="rc-ver">v11.0.0 · 2026-10-24</span><ul><li>New recommended talents: a build with Starweaver, Meteorites, Meteor Storm, Radiant Moonlight and Lunation (still Elune's Chosen). Copy the new string from the rotation panel.</li><li>Starweaver is now used: a free Starfall is cast as soon as it procs, and so is a free Starsurge. Before, those free casts expired unused. Worth about +4.5% damage on a single target and +5.5% on 3 targets in SimulationCraft on the new build.</li><li>Also works while moving and in the opener.</li><li>Starsurge in Eclipse now goes out from 40 Astral Power instead of 50 (+0.4% on a single target).</li><li>Measured against the previous build on the same SimulationCraft: the new build is about +16% with 2 targets and +12% with 3, and 2% behind on pure single target. The previous build's string is in the Balance Raid guide for single-target-only fights.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -814,7 +814,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Ranged)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">When to pick a new enemy automatically, within 40 yd.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form.</span></div>
             <div class="set-row"><span class="set-label">Revive on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Revive the dead ally under your mouse out of combat.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -844,17 +844,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>12.1.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-05</dd></div>
+              <div><dt>Version</dt><dd>13.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v13.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v12.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             <li><span class="rc-ver">v12.0.0 · 2026-11-01</span><ul><li>New recommended talents: the Mythic+ build of the world's top Feral, Tigerccat (Convoke the Spirits and Berserk, with Merciless Claws). Copy the new string from the rotation panel.</li><li>Night Elves: Shadowmeld is now spent on a stealth Rake inside Berserk or Incarnation, as the top Ferals play it (+0.3% to +1% damage in SimulationCraft). New <em>Shadowmeld - Stealth Rake</em> option to turn it off.</li><li>Auto-attack is no longer restarted while you are stealthed. It broke the stealth before the Rake landed.</li><li>Fixed: the rotation read the Berserk / Incarnation cooldown as always ready. Trinkets and the combat potion went out on cooldown instead of in the burst window, and Tiger's Fury never lined up with the next burst. Trinkets now wait for the window again, as <em>Trinkets - Only In Burst</em> says (up to about 1% damage in SimulationCraft dungeon sims).</li><li>On the Incarnation build, Incarnation, trinkets and the potion no longer wait for you to stand still: being in melee range is enough. Strafing on a boss used to hold Incarnation about 5 seconds and a trinket over 8. The Convoke build is unchanged: its window still waits for you to stand still, so Berserk and the Convoke channel go out together.</li><li>With Incarnation, the one Prowl it allows in combat is now spent on a stealth Rake, once per window and without clipping a stealth opener Rake (up to +0.5% damage in SimulationCraft).</li><li>During Incarnation, Ferocious Bite no longer waits for more energy than it can spend, so finishers go out sooner (+0.2% to +0.5%).</li><li>Tiger's Fury is no longer held back for Frantic Frenzy on packs. In dungeon sims that hold cost about 0.6%.</li><li>Panic Bear no longer flips between Bear and Cat on a build without Heart of the Wild.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk or Incarnation, and never while stealthed.</li><li>Settings: trinkets and potion have their own <em>Trinkets &amp; Potion</em> section, and the Convoke-only options say so.</li></ul></li>
-            <li><span class="rc-ver">v11.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -908,7 +908,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Melee)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">In combat, target the nearest enemy within 8 yd when you have none, it died, or it is 25+ yd away.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Battle rez a dead ally while hovering their unit frame. Pools rage first if you are in Bear Form.</span></div>
             <div class="set-row"><span class="set-label">Revive on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Revive the dead ally under your mouse out of combat.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -938,17 +938,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>9.1.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-05</dd></div>
+              <div><dt>Version</dt><dd>10.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeralRaid.yaml" download>FerrazFeralRaid.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v9.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
             <li><span class="rc-ver">v9.0.0 · 2026-11-01</span><ul><li>Fixed: the rotation read the Berserk cooldown as always ready, so trinkets and the combat potion went out on cooldown instead of in the Berserk window. They wait for the window again.</li><li>The hold that lines Berserk up with Convoke now reads the real cooldown (before, it could not work). Not yet checked in game.</li><li>Auto-attack is no longer restarted while you are in Prowl or Shadowmeld, which broke the stealth before your Rake.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk, and never while stealthed.</li></ul></li>
-            <li><span class="rc-ver">v8.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -990,7 +990,7 @@
             <div class="set-row"><span class="set-label">Auto Target (Melee)</span><span class="set-default">No target, Target is dead</span><span class="set-desc">In combat, target the nearest enemy within 8 yd when you have none, it died, or it is 25+ yd away.</span></div>
             <div class="set-row"><span class="set-label">Rebirth on Mouseover (in combat)</span><span class="set-default">On</span><span class="set-desc">Battle rez a dead ally while hovering their unit frame. Pools rage first if you are in Bear Form.</span></div>
             <div class="set-row"><span class="set-label">Revive on Mouseover (out of combat)</span><span class="set-default">On</span><span class="set-desc">Revive the dead ally under your mouse out of combat.</span></div>
-            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach.</span></div>
+            <div class="set-row"><span class="set-label">Loot Nearby Corpses</span><span class="set-default">On</span><span class="set-desc">Loot corpses in reach, out of combat or with no enemy within 10 yards.</span></div>
             <div class="set-row"><span class="set-label">Pause in Travel Form</span><span class="set-default">Off</span><span class="set-desc">Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form.</span></div>
           </div>
         </details>
@@ -1085,6 +1085,35 @@
           <p>Every player-facing change, newest first, with the version that shipped it.</p>
         </div>
         <div class="timeline">
+    <div class="day">
+      <div class="day-date"><span>2026-11-28</span></div>
+      <div class="day-entries">
+        <div class="entry bark">
+          <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v10.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li><li>Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Mythic+</span> <span class="entry-ver">v17.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Raid</span> <span class="entry-ver">v14.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v13.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Raid</span> <span class="entry-ver">v10.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul>
+        </div>
+        <div class="entry leaf">
+          <h4><span class="entry-title">Restoration · Raid</span> <span class="entry-ver">v32.0.0</span></h4>
+          <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul>
+        </div>
+      </div>
+    </div>
     <div class="day">
       <div class="day-date"><span>2026-11-14</span></div>
       <div class="day-entries">

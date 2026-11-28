@@ -1,5 +1,5 @@
 
-version: "13.0.0"
+version: "14.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-30 | Patch: 12.1 | Version: 13.0.0"
+    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 14.0.0"
 
   hp_legend:
     section: "Info"
@@ -219,7 +219,7 @@ config:
     section: "Engine"
     type: checkbox
     default: true
-    description: "Loot corpses in reach."
+    description: "Loot corpses in reach, out of combat or with no enemy within 10 yards."
 
   engine_pause_travel_form:
     label: "Pause in Travel Form"
@@ -271,9 +271,9 @@ lists:
     - return,if=mounted
     - return,if=config.engine_pause_travel_form&buff.travel_form.up
 
-    - interact_target,delay=350,if=config.engine_loot_nearby&target.lootable&target.range<=5
-    - interact_target,delay=350,if=config.engine_loot_nearby&loot_nearby
-    - interact_mouseover,delay=350,if=config.engine_loot_nearby&mouseover.lootable&mouseover.range<=5
+    - interact_target,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&target.lootable&target.range<=5
+    - interact_target,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&loot_nearby
+    - interact_mouseover,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&mouseover.lootable&mouseover.range<=5
 
     - remove_corruption,delay=500,cycle=party,cycle_order=player_first,name="Devouring Rift (Affix)",if=config.engine_affix_devour&cycle.debuff.440313.up.any
 

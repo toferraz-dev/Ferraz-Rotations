@@ -1,5 +1,5 @@
 
-version: "31.1.0"
+version: "32.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -24,7 +24,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-14 | Patch: 12.1 | Version: 31.1.0"
+    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 32.0.0"
 
   hp_legend:
     section: "Info"
@@ -404,7 +404,7 @@ config:
     section: "Engine"
     type: checkbox
     default: true
-    description: "Loot corpses in reach."
+    description: "Loot corpses in reach, out of combat or with no enemy within 10 yards."
 
   engine_pause_travel_form:
     label: "Pause in Travel Form"
