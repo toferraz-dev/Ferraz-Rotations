@@ -4,6 +4,22 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-11-28
 
+### Guardian · Mythic+ · v11.0.0
+- Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.
+- Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.
+
+### Balance · Mythic+ · v18.0.0
+- Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.
+
+### Balance · Raid · v15.0.0
+- Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.
+
+### Feral · Mythic+ · v14.0.0
+- Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.
+
+### Feral · Raid · v11.0.0
+- Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.
+
 ### Guardian · Mythic+ · v10.0.0
 - Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.
 - Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.

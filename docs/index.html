@@ -229,7 +229,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Guardian</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Guardian: Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">Tank · v10.0.0</span>
+            <span class="spec-meta">Tank · v11.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-mplus">
@@ -237,7 +237,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v17.0.0</span>
+            <span class="spec-meta">DPS · v18.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-raid">
@@ -245,7 +245,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Raid</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v14.0.0</span>
+            <span class="spec-meta">DPS · v15.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-mplus">
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Feral</span>
-            <span class="spec-meta">DPS · v13.0.0</span>
+            <span class="spec-meta">DPS · v14.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -261,7 +261,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Raid</span></span>
             <span class="spec-build">Wildstalker with Convoke the Spirits</span>
-            <span class="spec-meta">DPS · v10.0.0</span>
+            <span class="spec-meta">DPS · v11.0.0</span>
           </span>
         </a>
         <a class="spec-card void" href="#devourer-mplus">
@@ -558,11 +558,11 @@
 <ul><li>you have been in combat for the <em>HotW delay</em> and standing still for a moment;</li><li>your health is above the HotW minimum and no heavy hit is predicted;</li><li>no tank buster is due within the <em>tank buster window</em>;</li><li>the target will live long enough.</li></ul>
 <p>Incarnation waits for the weave only through the delay at the pull plus <em>Max Wait</em>. After that it goes, and the weave waits for Incarnation to end.</p>
 <h4>Utility</h4>
-<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it, only when leaving Bear Form for a moment is safe.</li><li><strong>Remove Corruption</strong> on you and the party (Heartstop Poison waits for 4 stacks, same as the healer), <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
+<ul><li><strong>Growl</strong> anything that is not attacking you (never in a raid, where it would steal a boss).</li><li><strong>Skull Bash</strong> on target, mouseover and focus, plus AoE stuns and incapacitates.</li><li><strong>Moonfire</strong> on mouseover enemies in combat. <em>Pull with Mouseover Moonfire</em> exists but ships off: with it on, hovering any enemy nameplate pulls it.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it, only when leaving Bear Form for a moment is safe.</li><li><strong>Remove Corruption</strong> on yourself only, the party is left to the healer (Heartstop Poison waits for 4 stacks), <strong>Soothe</strong>, <strong>Rebirth</strong> on mouseover.</li><li><strong>Roots</strong> are broken by shifting to Cat and back, but only when it is safe: 3 or more Ironfur stacks, above 90% health and Barkskin or Survival Instincts up.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>10.0.0</dd></div>
+              <div><dt>Version</dt><dd>11.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazGuardianElune.yaml" download>FerrazGuardianElune.yaml</a></dd></div>
@@ -570,9 +570,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v11.0.0 · 2026-11-28</span><ul><li>Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.</li><li>Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.</li></ul></li>
             <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li><li>Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.</li></ul></li>
             <li><span class="rc-ver">v9.0.0 · 2026-11-14</span><ul><li>Fixed: Ironfur now goes out off the global cooldown, as intended. The off-GCD marker it used is ignored by Simia, so every Ironfur waited for the global and took the slot of a Mangle, Thrash or Moonfire.</li></ul></li>
-            <li><span class="rc-ver">v8.1.0 · 2026-11-14</span><ul><li>Internal: uses the current Simia name for "this party member is you". No change in behavior.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -655,11 +655,11 @@
 <h4>Defense and support</h4>
 <ul><li><strong>Barkskin</strong> before a predicted hit and at low health, <strong>Panic Bear</strong> with Frenzied Regeneration.</li><li><strong>While casting</strong>, below <em>Emergency HP</em>, Barkskin, healthstone and potion still fire. A cast is only cut when Panic Bear is about to follow.</li><li>Defensives, interrupts and dispels keep working without a valid target, for example while a boss is untargetable.</li><li><strong>Heart of the Wild</strong> in Moonkin heals the whole party when someone drops low. <strong>Thorn Bloom</strong> (racial) when several allies are hurt.</li></ul>
 <h4>Utility</h4>
-<ul><li><strong>Solar Beam</strong> on target, mouseover and focus.</li><li><strong>Remove Corruption</strong>, <strong>Soothe</strong> on target and mouseover, <strong>Mark of the Wild</strong> out of combat.</li><li><strong>Rebirth</strong> and <strong>Revive</strong> on the dead ally under your mouse.</li><li><strong>Roots</strong> broken by shapeshifting once the current cast finishes.</li></ul>
+<ul><li><strong>Solar Beam</strong> on target, mouseover and focus.</li><li><strong>Remove Corruption</strong> on yourself, <strong>Soothe</strong> on target and mouseover, <strong>Mark of the Wild</strong> out of combat.</li><li><strong>Rebirth</strong> and <strong>Revive</strong> on the dead ally under your mouse.</li><li><strong>Roots</strong> broken by shapeshifting once the current cast finishes.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>17.0.0</dd></div>
+              <div><dt>Version</dt><dd>18.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalance.yaml" download>FerrazBalance.yaml</a></dd></div>
@@ -667,9 +667,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v18.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v17.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v16.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
-            <li><span class="rc-ver">v15.0.0 · 2026-10-28</span><ul><li>Moonfire and Sunfire on your mouseover now work while moving and during the burst opener, not only while standing still in AoE. <em>Spread DoTs on Mouseover</em> behaves as described again.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -753,11 +753,11 @@
 <h4>Defense</h4>
 <ul><li><strong>Barkskin</strong> before a predicted hit and at low health.</li><li><strong>Panic Bear</strong> with Frenzied Regeneration, plus Heart of the Wild for the max-health bear morph.</li><li><strong>While casting</strong>, below <em>Emergency HP</em>, Barkskin and consumables still fire; a cast is only cut when Panic Bear follows.</li><li>Everything defensive keeps working while the boss is untargetable.</li></ul>
 <h4>Utility</h4>
-<ul><li><strong>Solar Beam</strong> on target, mouseover and focus, <strong>Remove Corruption</strong>, <strong>Soothe</strong>, <strong>Thorn Bloom</strong> (racial), <strong>Mark of the Wild</strong> out of combat.</li><li><strong>Rebirth</strong> and <strong>Revive</strong> on mouseover, <strong>roots</strong> broken by shapeshifting once the cast finishes.</li></ul>
+<ul><li><strong>Solar Beam</strong> on target, mouseover and focus, <strong>Remove Corruption</strong> on yourself, <strong>Soothe</strong>, <strong>Thorn Bloom</strong> (racial), <strong>Mark of the Wild</strong> out of combat.</li><li><strong>Rebirth</strong> and <strong>Revive</strong> on mouseover, <strong>roots</strong> broken by shapeshifting once the cast finishes.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>14.0.0</dd></div>
+              <div><dt>Version</dt><dd>15.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalanceRaid.yaml" download>FerrazBalanceRaid.yaml</a></dd></div>
@@ -765,9 +765,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v15.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v14.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v13.0.0 · 2026-10-30</span><ul><li>Mark of the Wild is recast when anyone in the group is missing it, not only when you are. Before, if you already had the buff, a party member who died, joined late or was out of range stayed without it.</li></ul></li>
-            <li><span class="rc-ver">v12.0.0 · 2026-10-28</span><ul><li>Moonfire and Sunfire on your mouseover now work while moving and during the burst opener, not only while standing still in AoE. <em>Spread DoTs on Mouseover</em> behaves as described again.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -840,11 +840,11 @@
 <h4>Survival</h4>
 <ul><li><strong>Barkskin</strong> and <strong>Survival Instincts</strong> before a predicted hit and at low health.</li><li><strong>Panic Bear</strong>: at very low health it shifts to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then returns to Cat.</li><li><strong>Predatory Swiftness</strong> procs become an instant Regrowth on you below the solo or group threshold.</li><li><strong>Healthstone</strong>, <strong>health potion</strong>, and a hardcast <strong>Regrowth</strong> out of combat.</li></ul>
 <h4>Utility</h4>
-<ul><li><strong>Skull Bash</strong> on target, mouseover and focus, <strong>Incapacitating Roar</strong> for AoE stops.</li><li><strong>Remove Corruption</strong>, <strong>Soothe</strong>, <strong>Rebirth</strong> and <strong>Revive</strong> on mouseover.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it (not during the burst window).</li><li><strong>Roots</strong> broken by shapeshifting, never during Convoke.</li></ul>
+<ul><li><strong>Skull Bash</strong> on target, mouseover and focus, <strong>Incapacitating Roar</strong> for AoE stops.</li><li><strong>Remove Corruption</strong> on yourself, <strong>Soothe</strong>, <strong>Rebirth</strong> and <strong>Revive</strong> on mouseover.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it (not during the burst window).</li><li><strong>Roots</strong> broken by shapeshifting, never during Convoke.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>13.0.0</dd></div>
+              <div><dt>Version</dt><dd>14.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
@@ -852,9 +852,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v14.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v13.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v12.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
-            <li><span class="rc-ver">v12.0.0 · 2026-11-01</span><ul><li>New recommended talents: the Mythic+ build of the world's top Feral, Tigerccat (Convoke the Spirits and Berserk, with Merciless Claws). Copy the new string from the rotation panel.</li><li>Night Elves: Shadowmeld is now spent on a stealth Rake inside Berserk or Incarnation, as the top Ferals play it (+0.3% to +1% damage in SimulationCraft). New <em>Shadowmeld - Stealth Rake</em> option to turn it off.</li><li>Auto-attack is no longer restarted while you are stealthed. It broke the stealth before the Rake landed.</li><li>Fixed: the rotation read the Berserk / Incarnation cooldown as always ready. Trinkets and the combat potion went out on cooldown instead of in the burst window, and Tiger's Fury never lined up with the next burst. Trinkets now wait for the window again, as <em>Trinkets - Only In Burst</em> says (up to about 1% damage in SimulationCraft dungeon sims).</li><li>On the Incarnation build, Incarnation, trinkets and the potion no longer wait for you to stand still: being in melee range is enough. Strafing on a boss used to hold Incarnation about 5 seconds and a trinket over 8. The Convoke build is unchanged: its window still waits for you to stand still, so Berserk and the Convoke channel go out together.</li><li>With Incarnation, the one Prowl it allows in combat is now spent on a stealth Rake, once per window and without clipping a stealth opener Rake (up to +0.5% damage in SimulationCraft).</li><li>During Incarnation, Ferocious Bite no longer waits for more energy than it can spend, so finishers go out sooner (+0.2% to +0.5%).</li><li>Tiger's Fury is no longer held back for Frantic Frenzy on packs. In dungeon sims that hold cost about 0.6%.</li><li>Panic Bear no longer flips between Bear and Cat on a build without Heart of the Wild.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk or Incarnation, and never while stealthed.</li><li>Settings: trinkets and potion have their own <em>Trinkets &amp; Potion</em> section, and the Convoke-only options say so.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -934,11 +934,11 @@
 <h4>Survival</h4>
 <ul><li><strong>Barkskin</strong> and <strong>Survival Instincts</strong> before a predicted hit and at low health.</li><li><strong>Panic Bear</strong> with Frenzied Regeneration at very low health.</li><li><strong>Predatory Swiftness</strong> procs become an instant Regrowth on you, <strong>healthstone</strong>, <strong>health potion</strong>, Regrowth out of combat.</li></ul>
 <h4>Utility</h4>
-<ul><li><strong>Skull Bash</strong> on target, mouseover and focus.</li><li><strong>Remove Corruption</strong>, <strong>Soothe</strong>, <strong>Rebirth</strong> and <strong>Revive</strong> on mouseover.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it (not during the burst window).</li><li><strong>Roots</strong> broken by shapeshifting, never during Convoke.</li></ul>
+<ul><li><strong>Skull Bash</strong> on target, mouseover and focus.</li><li><strong>Remove Corruption</strong> on yourself, <strong>Soothe</strong>, <strong>Rebirth</strong> and <strong>Revive</strong> on mouseover.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it (not during the burst window).</li><li><strong>Roots</strong> broken by shapeshifting, never during Convoke.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>10.0.0</dd></div>
+              <div><dt>Version</dt><dd>11.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-11-28</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeralRaid.yaml" download>FerrazFeralRaid.yaml</a></dd></div>
@@ -946,9 +946,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v11.0.0 · 2026-11-28</span><ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul></li>
             <li><span class="rc-ver">v10.0.0 · 2026-11-28</span><ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li></ul></li>
             <li><span class="rc-ver">v9.1.0 · 2026-11-05</span><ul><li>If Swipe cannot be cast in AoE (blocked in Simia, or the target is out of its reach), the rotation now Shreds instead of suggesting nothing.</li></ul></li>
-            <li><span class="rc-ver">v9.0.0 · 2026-11-01</span><ul><li>Fixed: the rotation read the Berserk cooldown as always ready, so trinkets and the combat potion went out on cooldown instead of in the Berserk window. They wait for the window again.</li><li>The hold that lines Berserk up with Convoke now reads the real cooldown (before, it could not work). Not yet checked in game.</li><li>Auto-attack is no longer restarted while you are in Prowl or Shadowmeld, which broke the stealth before your Rake.</li><li>Mark of the Wild is now also recast in combat when you or a living ally in range is missing it (after a battle res, for example). Never during Berserk, and never while stealthed.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -1088,6 +1088,26 @@
     <div class="day">
       <div class="day-date"><span>2026-11-28</span></div>
       <div class="day-entries">
+        <div class="entry bark">
+          <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v11.0.0</span></h4>
+          <ul><li>Fixed: Remove Corruption on yourself was picked but never pressed, because Simia has no @player keybind for it, and it held up the rest of the rotation for several seconds. It now goes through the spell's normal keybind, which the game puts on you while an enemy is targeted.</li><li>Changed: Remove Corruption and the Devouring Rift affix cleanse are now cast only on yourself; the party is left to the healer. Skipped while you target a friendly player.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Mythic+</span> <span class="entry-ver">v18.0.0</span></h4>
+          <ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Raid</span> <span class="entry-ver">v15.0.0</span></h4>
+          <ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v14.0.0</span></h4>
+          <ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Raid</span> <span class="entry-ver">v11.0.0</span></h4>
+          <ul><li>Changed: Remove Corruption is now cast only on yourself, through the spell's normal keybind (the game puts it on you while an enemy is targeted). The party is left to the healer. The same goes for the Devouring Rift affix cleanse. It is skipped while you target a friendly player, so it never lands on them.</li></ul>
+        </div>
         <div class="entry bark">
           <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v10.0.0</span></h4>
           <ul><li>Fixed: corpse looting now waits until you are out of combat or no enemy is within 10 yards. Before, it could fire mid-pull and hold up dispels, Soothe and the rest of the utility below it.</li><li>Changed: Remove Corruption now follows the same rule as the healer. Heartstop Poison (Murder Row) waits for 4 stacks instead of being cleansed at 2, and the regular dispel and the Devouring Rift cleanse now include you along with the party.</li></ul>

@@ -1,5 +1,5 @@
 
-version: "13.0.0"
+version: "14.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 13.0.0"
+    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 14.0.0"
 
   hp_legend:
     section: "Info"
@@ -369,8 +369,8 @@ lists:
     # Never while stealthed (SimC's auto_attack has the same guard): a swing breaks Prowl/Shadowmeld before the stealth Rake.
     - attack_target,off_gcd=true,delay=100,if=player.combat&target.exists&target.attackable&target.alive&target.in_melee&!player.auto_attacking&buff.prowl.down&buff.shadowmeld.down
 
-    - remove_corruption,delay=500,cycle=party,name="Remove Corruption",if=cycle.dispelable.list
-    - remove_corruption,delay=500,cycle=party,cycle_order=player_first,name="Devouring Rift (Affix)",if=config.engine_affix_devour&cycle.debuff.440313.up.any
+    - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Self)",if=player.dispelable.list&(!target.exists|target.enemy)
+    - remove_corruption,delay=500,range_check=none,name="Devouring Rift (Affix, Self)",if=config.engine_affix_devour&player.debuff.440313.up.any&(!target.exists|target.enemy)
     - soothe.mouseover,name="Soothe Enrage (Mouseover)",range_check=mouseover,if=config.soothe_mouseover&mouseover.exists&mouseover.enemy&mouseover.attackable&!mouseover.dead&mouseover.combat&mouseover.purgeable.enrage
     - soothe,name="Soothe (Enrage)",if=config.auto_purge_enrage&target.purgeable.enrage
 

@@ -1,5 +1,5 @@
 
-version: "10.0.0"
+version: "11.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 10.0.0"
+    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 11.0.0"
 
   hp_legend:
     section: "Info"
@@ -340,10 +340,11 @@ lists:
     - interact_mouseover,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&mouseover.lootable&mouseover.range<=5
     - attack_target,off_gcd=true,delay=100,if=player.combat&target.exists&target.attackable&target.alive&target.in_melee&!player.auto_attacking
 
-    # Same pattern as the healer: one dispel line on the shared dispelable list (Heartstop Poison waits for 4 stacks),
-    # cycle=members so the tank is included.
-    - remove_corruption,delay=500,cycle=members,name="Remove Corruption",if=cycle.dispelable.list
-    - remove_corruption,delay=500,cycle=members,cycle_order=player_first,name="Devouring Rift (Affix)",if=config.engine_affix_devour&cycle.debuff.440313.up.any
+    # Tank cleanses only itself (dispelable list: Heartstop Poison waits for 4 stacks; plus the Devouring Rift affix).
+    # Simia has no @player bind for this spell, so these lines use the plain bind: with an enemy (or no) target
+    # WoW auto self-casts a helpful spell on you. Skipped while a friendly unit is targeted, or it would land on them.
+    - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Self)",if=player.dispelable.list&(!target.exists|target.enemy)
+    - remove_corruption,delay=500,range_check=none,name="Devouring Rift (Affix, Self)",if=config.engine_affix_devour&player.debuff.440313.up.any&(!target.exists|target.enemy)
     - soothe.mouseover,name="Soothe Enrage (Mouseover)",range_check=mouseover,if=config.soothe_mouseover&mouseover.exists&mouseover.enemy&mouseover.attackable&!mouseover.dead&mouseover.combat&mouseover.purgeable.enrage
     - soothe,name="Soothe (Enrage)",if=config.auto_purge_enrage&target.purgeable.enrage
 
