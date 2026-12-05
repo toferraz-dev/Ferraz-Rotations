@@ -1,4 +1,9 @@
 # RestoDruid — rationale
+
+> **v41.0.0 (2026-12-04):** own log (Murder Row) vs a +22 Altar of Fangs reference: 56% of our damage
+> globals were Sunfire/Moonfire (ref 18%) and self Rejuvenation-family casts were far higher. Packs now
+> favour Starfire, self Germination is gated on `!var.abundance_safe`. Different dungeons; not
+> SimC-validated; to be confirmed with the next log.
 Every technical comment that used to live in `FerrazRestoDruid.yaml`, moved out so the
 rotation file can stay readable. Nothing here was rewritten: the text is
 verbatim, in file order. The YAML keeps a short comment at each of these

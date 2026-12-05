@@ -2,6 +2,14 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-04
+
+### Restoration · Mythic+ · v41.0.0
+- Changed: the recommended talent build now follows a top player's +22 key (Innervate, Improved Ironbark, Passing Seasons, Thriving Vegetation, Wild Synthesis, Killer Instinct and Harmonious Constitution replace Stonebark, Overgrowth, Verdancy, Tranquil Mind, Astral Influence, Ursine Vigor and Bond with Nature). Copy the new string from the rotation panel.
+- Changed: on packs, spare globals go to Starfire instead of refreshing damage-over-time effects: Sunfire is applied when missing and Moonfire is not maintained. Single target and movement work as before. More Starfire means more Dream of Cenarius healing.
+- Changed: your own Germination is only refreshed while the group is short of lasting Rejuvenations, freeing globals for damage and healing others.
+- Changed: out of combat, Symbiotic Relationship on the tank can be tried again after 1 second instead of 10.
+
 ## 2026-11-28
 
 ### Guardian · Mythic+ · v12.1.0

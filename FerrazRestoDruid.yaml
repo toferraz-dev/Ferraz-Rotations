@@ -1,4 +1,4 @@
-version: "40.1.0"
+version: "41.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -23,7 +23,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-14 | Patch: 12.1 | Version: 40.1.0"
+    text: "Last update: 2026-12-04 | Patch: 12.1 | Version: 41.0.0"
 
   hp_legend:
     section: "Info"
@@ -36,7 +36,7 @@ config:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
-    text: "CkGADBD3hSPCL9Y9gz68WcKvMMMmZZMjZmxsNzgxsxsZZGAAAAAAAAAAsZoZbmx0MDwsYmZGLGeADAAAAgBAMDw22YBTzMLDAgZbmlmtZ2sxMz8ADzMbgmBAzMzMAMA"
+    text: "CkGAAAAAAAAAAAAAAAAAAAAAAMMmZbMjZmxsNz8AwsxsZbGAAAAAAAAAAsZoZbGmmZgHwsYmZGLGegZAAAAAMAAzAAQAAAz2MbNbzsZjxMPwwMzGoZAAmZAYA"
 
   # ---- Toggles -----------------------------------------------------
   force_dps:
@@ -240,7 +240,7 @@ config:
       - label: "All Members"
         value: 2
     default: 2
-    description: "Tanks only, or anyone in the group. All Members by default: with Stonebark, Ironbark also raises your heal-over-time healing on the target, so it is a healing cooldown for whoever is dropping, not just a tank defensive."
+    description: "Tanks only, or anyone in the group. All Members by default, so it goes to whoever is dropping, not just the tank."
 
   ironbark_threshold:
     label: "Ironbark HP % (real HP)"
@@ -447,7 +447,7 @@ lists:
     - mark_of_the_wild,range_check=none,if=(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=15
     # lastcast.474750 (the cast id; the name covers 6 spells): the bond aura reaches the tank a
     # moment after the 1.5s cast ends, and without this gap the line recast it right away.
-    - symbiotic_relationship,name="OOC Symbiotic Relationship (Tank)",cycle=tanks,if=cycle.buff.symbiotic_relationship.down.any&lastcast.474750>=10
+    - symbiotic_relationship,name="OOC Symbiotic Relationship (Tank)",cycle=tanks,if=cycle.buff.symbiotic_relationship.down.any&lastcast.474750>=1
     - lifebloom,cycle=members,name="OOC Self Lifebloom (Everbloom)",range_check=none,if=cycle.self&config.lifebloom_target=1&talent.everbloom&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.refreshable)
     - lifebloom,name="OOC Lifebloom (Tank)",cycle=tanks,if=config.lifebloom_target=2&(cycle.buff.lifebloom.down|cycle.buff.lifebloom.refreshable)
     - rejuvenation,name="OOC Rejuvenation",cycle=members,cycle_order=health.pct,if=cycle.health.effective.pct<config.ooc_heal_hp_pct&cycle.buff.rejuvenation.refreshable
@@ -512,7 +512,8 @@ lists:
 
   abundance_maintenance:
     - rejuvenation,cycle=members,name="Self Rejuvenation Maintenance",range_check=none,if=cycle.self&cycle.buff.rejuvenation.remains<2
-    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.self&cycle.buff.rejuvenation_germination.remains<2
+    # Germination on yourself only while the group is short of lasting Rejuvenations.
+    - rejuvenation,cycle=members,name="Self Germination Maintenance",range_check=none,if=cycle.self&cycle.buff.rejuvenation_germination.remains<2&!var.abundance_safe
     - rejuvenation,name="Abundance Filler (Rejuv Maintenance)",cycle=members,cycle_order=buff.rejuvenation.remains,if=!var.abundance_safe&cycle.buff.rejuvenation.remains<3
     - rejuvenation,name="Abundance Filler (Germination Maintenance)",cycle=members,cycle_order=buff.rejuvenation.remains,if=!var.abundance_safe&cycle.buff.rejuvenation.up&cycle.buff.rejuvenation_germination.remains<3
 
@@ -522,8 +523,10 @@ lists:
   # in Moonkin Form by casting them; no explicit shift. Starsurge only while moving (instant).
   ranged_dps:
     - heart_of_the_wild,name="HotW (Instant Cast)",if=config.use_heart_of_the_wild&talent.heart_of_the_wild&cooldown.heart_of_the_wild.ready
-    - sunfire,name="Sunfire Refresh",if=talent.sunfire&debuff.sunfire.refreshable
-    - moonfire,name="Moonfire Refresh",if=debuff.moonfire.refreshable
+    # Damage windows are often a single global: on packs a DoT that is still ticking waits behind Starfire
+    # (Sunfire only when it is missing, no Moonfire upkeep). Moving or single target keeps both refreshed.
+    - sunfire,name="Sunfire Refresh",if=talent.sunfire&(debuff.sunfire.down|(debuff.sunfire.refreshable&(enemies_around_target<2|player.moving)))
+    - moonfire,name="Moonfire Refresh",if=debuff.moonfire.refreshable&(enemies_around_target<2|player.moving)
     - starsurge,name="Starsurge (Moving)",if=player.moving&cooldown.starsurge.ready
     - starfire,name="Starfire (Pack)",if=enemies_around_target>=2&!player.moving
     - wrath,name="Wrath (Single Target)",if=!player.moving
