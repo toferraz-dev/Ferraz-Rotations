@@ -1,5 +1,5 @@
 
-version: "12.1.0"
+version: "12.2.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 12.1.0"
+    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 12.2.0"
 
   hp_legend:
     section: "Info"
@@ -41,33 +41,55 @@ config:
     label: "Recommended Talent String"
     text: "CgGADBD3hSPCL9Y9gz68WcKvMAAAAAAAAAAAAgZmxsYmZMziZxMmZZZgZzwoJamZWmZmZmlxMAAAAAAMjNDYbbmBjZbAMFAAAYDzMALGDDYxCAzMAG"
 
-  # ---- Defensives --------------------------------------------------
-  survival_instincts_dmg_pct:
-    section: "Defensives"
-    label: "Survival Instincts - Predicted HP % Remaining (effective)"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+  # ---- Potions & Trinkets -----------------------------------------
+  use_potion:
+    section: "Potions & Trinkets"
+    label: "Combat Potion - Auto Use"
+    type: checkbox
+    default: true
+    description: "Use the combat potion by itself during Incarnation/Berserk, or in the last 30 s of a boss fight. OFF never uses one, so you press it yourself."
 
-  survival_instincts_hp_pct:
-    section: "Defensives"
-    label: "Survival Instincts HP % (real HP)"
+  use_health_potion:
+    section: "Potions & Trinkets"
+    label: "Health Potion - Auto Use"
+    type: checkbox
+    default: true
+    description: "Drink a health potion by itself at the HP % below. OFF never uses one, so you press it yourself."
+
+  engine_health_potion:
+    label: "Health Potion HP % (real HP)"
+    section: "Potions & Trinkets"
+    type: slider
+    min: 0
+    max: 100
+    default: 25
+    description: "Health potion below this real health."
+
+  engine_healthstone:
+    label: "Healthstone HP % (real HP)"
+    section: "Potions & Trinkets"
     type: slider
     min: 0
     max: 100
     default: 40
-    description: "Survival Instincts below this real health."
+    description: "Healthstone below this real health."
 
-  barkskin_dmg_pct:
+  trinket_sync_burst:
+    section: "Potions & Trinkets"
+    label: "Trinkets - Sync with Incarnation"
+    type: checkbox
+    default: true
+    description: "Hold on-use trinkets for the Incarnation/Berserk window. OFF fires them on cooldown."
+
+  # ---- Defensives -------------------------------------------------
+  frenzied_regeneration_hp_pct:
     section: "Defensives"
-    label: "Barkskin - Predicted HP % Remaining (effective)"
+    label: "Frenzied Regeneration HP % (effective)"
     type: slider
-    min: 10
+    min: 0
     max: 100
-    default: 40
-    description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %. Like every Barkskin line, it is held while a predicted tank buster is 1-34 s away, and in M+ while the fight is estimated to end in under 20 s, except on the last boss."
+    default: 85
+    description: "Frenzied Regeneration below this effective health: real HP minus heal absorbs plus heals already flying at you. In 12.1 it costs only 10 rage with a 1 s cooldown, so it is a cheap heal rather than an emergency button; the world's top Guardian presses it more than twice as often as this used to, at the same overheal."
 
   barkskin_hp_pct:
     section: "Defensives"
@@ -78,32 +100,32 @@ config:
     default: 50
     description: "Barkskin below this real health. Like every Barkskin line, it is held while a predicted tank buster is 1-34 s away, and in M+ while the fight is estimated to end in under 20 s, except on the last boss."
 
-  frenzied_regeneration_hp_pct:
+  barkskin_dmg_pct:
     section: "Defensives"
-    label: "Frenzied Regeneration HP % (effective)"
+    label: "Barkskin - Predicted HP % Remaining (effective)"
     type: slider
-    min: 0
+    min: 10
     max: 100
-    default: 85
-    description: "Frenzied Regeneration below this effective health: real HP minus heal absorbs plus heals already flying at you. In 12.1 it costs only 10 rage with a 1 s cooldown, so it is a cheap heal rather than an emergency button; the world's top Guardian presses it more than twice as often as this used to, at the same overheal."
+    default: 40
+    description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %. Like every Barkskin line, it is held while a predicted tank buster is 1-34 s away, and in M+ while the fight is estimated to end in under 20 s, except on the last boss."
 
-  engine_healthstone:
-    label: "Healthstone HP % (real HP)"
+  survival_instincts_hp_pct:
     section: "Defensives"
+    label: "Survival Instincts HP % (real HP)"
     type: slider
     min: 0
     max: 100
     default: 40
-    description: "Healthstone below this real health."
+    description: "Survival Instincts below this real health."
 
-  engine_health_potion:
-    label: "Health Potion HP % (real HP)"
+  survival_instincts_dmg_pct:
     section: "Defensives"
+    label: "Survival Instincts - Predicted HP % Remaining (effective)"
     type: slider
-    min: 0
+    min: 10
     max: 100
-    default: 25
-    description: "Health potion below this real health."
+    default: 40
+    description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
   root_cleanse:
     label: "Break Roots by Shapeshifting"
@@ -112,7 +134,7 @@ config:
     default: true
     description: "Shift to Cat and back to break a root or snare. Only with 3+ Ironfur stacks, above 90% HP and Barkskin or Survival Instincts up; otherwise you stay in Bear and accept the root. At most one attempt every 8 s."
 
-  # ---- Rage --------------------------------------------------------
+  # ---- Rage -------------------------------------------------------
   ironfur_dmg_pct:
     section: "Rage"
     label: "Ironfur over Maul - Incoming Damage %"
@@ -131,23 +153,7 @@ config:
     default: 20
     description: "Maul once rage is within this much of the cap, while Ironfur is up and no heavy hit is predicted. Since rage now goes into Ironfur from 40, this rarely triggers; Dream Conduit procs are Mauled on their own line regardless of this slider."
 
-  # ---- Cooldowns ---------------------------------------------------
-  auto_hotw:
-    section: "Cooldowns"
-    label: "Auto Heart of the Wild"
-    type: checkbox
-    default: true
-    description: "Weave Cat Form, Heart of the Wild, then back to Bear Form automatically when HotW is ready."
-
-  hotw_delay:
-    section: "Cooldowns"
-    label: "Heart of the Wild - Delay After Pull"
-    type: slider
-    min: 0
-    max: 30
-    default: 8
-    description: "Seconds of combat required before leaving Bear Form for the HotW weave."
-
+  # ---- Cooldowns --------------------------------------------------
   hotw_max_hold:
     section: "Cooldowns"
     label: "Incarnation - Max Wait for Heart of the Wild"
@@ -157,17 +163,32 @@ config:
     default: 4
     description: "Incarnation/Berserk wait for the HotW weave through the HotW delay at the pull plus this many seconds. After that, if the weave is blocked (moving, low HP, heavy damage predicted, tank buster soon, target dying), Incarnation goes and HotW waits for it to end. 0 = wait only the HotW delay."
 
-  hotw_hp_pct:
+  lunar_beam_moving_check:
     section: "Cooldowns"
-    label: "Heart of the Wild - Minimum HP % (real HP)"
+    label: "Lunar Beam - Only When Standing"
+    type: checkbox
+    default: true
+    description: "Hold Lunar Beam once you have been moving for more than 1 s. It is a ground effect, so running out of it wastes it."
+
+  # ---- Heart of the Wild ------------------------------------------
+  auto_hotw:
+    section: "Heart of the Wild"
+    label: "Heart of the Wild - Auto Use"
+    type: checkbox
+    default: true
+    description: "Weave Cat Form, Heart of the Wild, then back to Bear Form automatically when HotW is ready."
+
+  hotw_delay:
+    section: "Heart of the Wild"
+    label: "Heart of the Wild - Delay After Pull"
     type: slider
     min: 0
-    max: 100
-    default: 80
-    description: "Stay in Bear Form below this health. Leaving Bear drops bear armor and stamina."
+    max: 30
+    default: 8
+    description: "Seconds of combat required before leaving Bear Form for the HotW weave."
 
   hotw_min_standing_time:
-    section: "Cooldowns"
+    section: "Heart of the Wild"
     label: "Heart of the Wild - Min Standing Still"
     type: slider
     min: 0
@@ -175,8 +196,17 @@ config:
     default: 2
     description: "Seconds standing still before the weave may fire. The morph is Feral Frenzy, a 5 yard melee hit that channels five ticks over roughly a second - start it while still repositioning and you either leave range mid-channel or spend the window walking. Standing still also means the pull is parked and the pack is on you. 0 disables the check."
 
+  hotw_hp_pct:
+    section: "Heart of the Wild"
+    label: "Heart of the Wild - Minimum HP % (real HP)"
+    type: slider
+    min: 0
+    max: 100
+    default: 80
+    description: "Stay in Bear Form below this health. Leaving Bear drops bear armor and stamina."
+
   hotw_buster_window:
-    section: "Cooldowns"
+    section: "Heart of the Wild"
     label: "Heart of the Wild - Tank Buster Window"
     type: slider
     min: 0
@@ -185,7 +215,7 @@ config:
     description: "Skip the weave when the Encounter Timeline predicts a tank buster within this many seconds. Same prediction the Barkskin hold uses."
 
   hotw_min_ttd:
-    section: "Cooldowns"
+    section: "Heart of the Wild"
     label: "Heart of the Wild - Minimum Target TTD"
     type: slider
     min: 0
@@ -193,51 +223,29 @@ config:
     default: 10
     description: "Skip the weave when the target dies sooner than this. Heart of the Wild is a 120s cooldown that fires an off-role ability for the current form - Feral Frenzy in Cat - so spending it on a pack that is about to die throws the cooldown away."
 
-  lunar_beam_moving_check:
-    section: "Cooldowns"
-    label: "Lunar Beam - Only When Standing"
+  # ---- Threat & Pull ----------------------------------------------
+  use_growl:
+    section: "Threat & Pull"
+    label: "Auto Taunt (Growl)"
     type: checkbox
     default: true
-    description: "Hold Lunar Beam once you have been moving for more than 1 s. It is a ground effect, so running out of it wastes it."
+    description: "Growl your target and your mouseover when they are not on you. Never fires in a raid, where it would rip a boss off the other tank."
 
-  trinket_sync_burst:
-    section: "Cooldowns"
-    label: "Trinkets - Sync with Incarnation"
-    type: checkbox
-    default: true
-    description: "Hold on-use trinkets for the Incarnation/Berserk window. OFF fires them on cooldown."
-
-  use_potion:
-    section: "Cooldowns"
-    label: "Auto Combat Potion"
-    type: checkbox
-    default: true
-    description: "Use the combat potion during Incarnation/Berserk, or in the last 30 s of the fight."
-
-  # ---- Damage ------------------------------------------------------
   MO_moonfire:
-    section: "Damage"
+    section: "Threat & Pull"
     label: "Moonfire on Mouseover"
     type: checkbox
     default: true
     description: "In combat, Moonfire the enemy under your mouse when it is in combat and missing Moonfire."
 
   allow_pull_with_mo:
-    section: "Damage"
+    section: "Threat & Pull"
     label: "Pull with Mouseover Moonfire"
     type: checkbox
     default: false
     description: "Out of combat, Moonfire the enemy under your mouse to pull it. OFF by default: with it on, hovering any enemy nameplate pulls. Needs Moonfire on Mouseover."
 
-  # ---- Utility -----------------------------------------------------
-  use_growl:
-    section: "Utility"
-    label: "Auto Taunt (Growl)"
-    type: checkbox
-    default: true
-    description: "Growl your target and your mouseover when they are not on you. Never fires in a raid, where it would rip a boss off the other tank."
-
-  # ---- Dispels -----------------------------------------------------
+  # ---- Dispels ----------------------------------------------------
   engine_affix_devour:
     label: "Dispel Devouring Rift (Affix)"
     section: "Dispels"
@@ -259,7 +267,7 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. This is an independent switch: turning Soothe Enrage off does not disable it. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  # ---- Engine ------------------------------------------------------
+  # ---- Engine -----------------------------------------------------
   engine_auto_target:
     label: "Auto Target (Melee)"
     section: "Engine"
@@ -356,7 +364,7 @@ lists:
     - revive.mouseover,name="Revive (Mouseover)",if=config.engine_auto_rez&mouseover.dead&mouseover.friendly&mouseover.unitframe&!player.combat
 
     - healthstone,name="Healthstone",delay=250,if=healthstone.ready&health.pct<=config.engine_healthstone
-    - health_potion,name="Health Potion",delay=250,if=health_potion.ready&health.pct<=config.engine_health_potion
+    - health_potion,name="Health Potion",delay=250,if=config.use_health_potion&health_potion.ready&health.pct<=config.engine_health_potion
 
     - target_enemy,delay=200,off_gcd=true,if=config.engine_auto_target.has(0)&!target.exists&enemies.combat.8y>=1
     - target_enemy,delay=200,off_gcd=true,if=config.engine_auto_target.has(1)&target.dead&enemies.combat.8y>=1
@@ -387,7 +395,7 @@ lists:
     - berserk,name="Berserk",if=target.valid&var.melee_engaged&var.burst_unblocked
     - incarnation_guardian_of_ursoc,name="Incarnation",if=target.valid&var.melee_engaged&var.burst_unblocked
 
-    - combat_potion,name="Combat Potion",off_gcd=true,ignore_queue=true,if=config.use_potion&combat_potion.ready&player.combat&var.melee_engaged&(var.burst_active|fight_remains<=30)
+    - combat_potion,name="Combat Potion",off_gcd=true,ignore_queue=true,if=config.use_potion&combat_potion.ready&player.combat&var.melee_engaged&(var.burst_active|target.boss&fight_remains<=30)
 
     # Wild Guardian only goes out inside Incarnation. Waiting for Lunar Beam (SimC default) left it 0-26 s
     # into the 35 s window; the world #1 Guardian presses it right after Incarnation, so the reset

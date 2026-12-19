@@ -4,6 +4,11 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-19
 
+### Guardian · Mythic+ · v12.2.0
+- New: *Health Potion - Auto Use* switch. Turn it off and the rotation never drinks a health potion by itself. On by default, as before.
+- Changed: the combat potion is no longer spent on a trash pack just because it is about to die. On trash it only goes out with Incarnation or Berserk; the "last 30 seconds" rule now applies to bosses only.
+- Changed: the settings panel is reorganized. Potions, healthstone and trinkets now sit together at the top, Heart of the Wild has its own section, and taunt and pull options are grouped under *Threat & Pull*. *Auto Combat Potion* is now called *Combat Potion - Auto Use*, and *Auto Heart of the Wild* is *Heart of the Wild - Auto Use*. Your saved settings are kept.
+
 ### Feral · Mythic+ · v17.0.0
 - New: the burst waits until you stop. With *Auto Burst* on, Tiger's Fury, your trinkets, the combat potion and Incarnation are held until you have stood still in melee for *Burst - Min Seconds Standing Still* (default 1 second). Keep moving to save the burst, stop to let it go. Once Incarnation is up nothing waits, and Tiger's Fury between bursts is not held. Set the slider to 0 to burst while moving, as before.
 - Changed: with that slider on, trinkets and the combat potion go out at most 1 second before Incarnation instead of 5, so they are not spent if you start moving again.
