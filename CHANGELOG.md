@@ -2,6 +2,12 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-19
+
+### Feral · Mythic+ · v15.2.0
+- New: *Burst Mode* option. On *Manual*, the rotation never opens Incarnation or Berserk by itself: press your Incarnation (or Berserk) key when the pull deserves it, such as a fresh pack, the boss or adds about to spawn. It waits up to 3 seconds for Tiger's Fury, and trinkets, the combat potion and Convoke follow inside the window. *Automatic* (the default) works as before.
+- Changed: the recommended talent build now follows a top Mythic+ Feral: Druid of the Claw with Incarnation: Avatar of Ashamane, Ashamane's Guidance, Hunger for Battle, Moment of Clarity and Heart of the Wild. Copy the new string from the rotation panel.
+
 ## 2026-12-04
 
 ### Restoration · Mythic+ · v41.0.0

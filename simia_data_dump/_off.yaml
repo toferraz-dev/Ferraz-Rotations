@@ -268,3 +268,90 @@
   DESC_VISUAL_FACING: 0x484  # IDA 70688: sub_7FF6DD545E60 (UnitVehicle_C, reads cvar unitFacingPlayerDeadZoneDeg) writes a1+1156 = turn-to-target yaw; same as forever. Not live-checked on retail (-turnscan circle)
 
   AURA_LAYOUT:       1
+
+71138:  # 12.1.7.71138 live (Wow, key 6B062B660754A000). offset_finder + IDA 2026-12-01; live -scan 2026-12-01 (on the 71238 binary) OK on player + creature (header, pos, facing, aura 0x5F0, reach 0x1E40/0x1E44, visual facing 0x484). FLAGS / SUMMONED_BY static only.
+  # Descriptor block moved -0x30 vs 70688 (reach/flags/summoner); EXTRA_REACH +0x30. Raw-dump counts moved 1:1:
+  # 21 `addss [reg+0x1E74]` -> 0x1E44, 69->73 `test byte [reg+0x1E58]` -> 0x1E28, 28->29 at 0x1E60 -> 0x1E30,
+  # 14 `addss [reg+0x204C]` -> 0x207C. offset_finder: FLAGS/FLAGS3/REACH/EXTRA_REACH OK distinct, SUMMONED_BY OK.
+  # IDA: UnitAnim_C turn-to-target (sub_7FF73600FB70, reads cvar unitFacingPlayerDeadZoneDeg) still writes a1+0x484.
+  # Object header: offset_finder FACING 0x70 / L_COS 0x80 / L_SIN 0x84 OK distinct; the rest is the usual static miss
+  # (position goes through the ECS getter). movss/mov64 usage of 0x60..0xE0 is flat vs 70688 -> unchanged, not live-checked.
+  # casttrace kRvas: { 0x6B062B660754A000ull, "retail", 0x4CBA9CC, 0x4A118D0, 0x4A11630 } (CT_LISTS-CT_HISTORY now 0x2A0, was 0x200).
+  REG_OBJECTS:       0x08
+  REG_COUNT:         0x10
+  ENTRY_STRIDE:      0x10
+  ENTRY_PTR:         0x08
+
+  OBJ_GUID_LO:       0x18
+  OBJ_GUID_HI:       0x20
+  OBJ_POS_Y:         0x60
+  OBJ_POS_X:         0x64
+  OBJ_POS_Z:         0x68
+  OBJ_FACING:        0x70
+  OBJ_L_COS:         0x80
+  OBJ_L_SIN:         0x84
+  OBJ_POS2_Y:        0xA4
+  OBJ_POS2_X:        0xA8
+  OBJ_POS2_Z:        0xAC
+  OBJ_W_COS:         0xB4
+  OBJ_W_SIN:         0xB8
+  OBJ_DESC:          0xD8
+  OBJ_HDR_LEN:       0xE8
+
+  DESC_AURA_PTR:     0x5F0
+  DESC_AURA_CNT:     0x5F8
+  DESC_SUMMONED_BY:  0x1D58   # was 0x1D88
+  DESC_FLAGS:        0x1E28   # was 0x1E58
+  DESC_FLAGS3:       0x1E30   # was 0x1E60
+  DESC_BOUND_RADIUS: 0x1E40   # was 0x1E70 (REACH-4)
+  DESC_COMBAT_REACH: 0x1E44   # was 0x1E74
+  DESC_EXTRA_REACH:  0x207C   # was 0x204C
+  DESC_CAST_SPELL:   0x3EC
+  DESC_CAST_TARGET:  0x3F8
+  DESC_CHAN_SPELL:   0x424
+  DESC_VISUAL_FACING: 0x484
+
+  AURA_LAYOUT:       1        # AURA_STRIDE 0x128 unchanged
+
+71238:  # 12.1.7.71238 live (Wow, key 6B0F1514074AF000). Struct offsets = 71138 (live -scan 2026-12-01 ran on this binary).
+  # Retail now scrambles Lua creature GUIDs, v2 scheme as forever 71037+ (8-round Feistel, no server map):
+  # UnitGUID gave Creature-0-21401-0-6819649-... (16-bit realm/24-bit server fields out of range).
+  # Keys found live in .data (pid scan 2026-12-01): sample decodes to realm 0xC42 / server 0x63, as the live registry.
+  # GUID_KEYS is a hint; the client re-resolves it at runtime (any non-zero value turns the descramble on).
+  REG_OBJECTS:       0x08
+  REG_COUNT:         0x10
+  ENTRY_STRIDE:      0x10
+  ENTRY_PTR:         0x08
+
+  OBJ_GUID_LO:       0x18
+  OBJ_GUID_HI:       0x20
+  OBJ_POS_Y:         0x60
+  OBJ_POS_X:         0x64
+  OBJ_POS_Z:         0x68
+  OBJ_FACING:        0x70
+  OBJ_L_COS:         0x80
+  OBJ_L_SIN:         0x84
+  OBJ_POS2_Y:        0xA4
+  OBJ_POS2_X:        0xA8
+  OBJ_POS2_Z:        0xAC
+  OBJ_W_COS:         0xB4
+  OBJ_W_SIN:         0xB8
+  OBJ_DESC:          0xD8
+  OBJ_HDR_LEN:       0xE8
+
+  DESC_AURA_PTR:     0x5F0
+  DESC_AURA_CNT:     0x5F8
+  DESC_SUMMONED_BY:  0x1D58   # was 0x1D88
+  DESC_FLAGS:        0x1E28   # was 0x1E58
+  DESC_FLAGS3:       0x1E30   # was 0x1E60
+  DESC_BOUND_RADIUS: 0x1E40   # was 0x1E70 (REACH-4)
+  DESC_COMBAT_REACH: 0x1E44   # was 0x1E74
+  DESC_EXTRA_REACH:  0x207C   # was 0x204C
+  DESC_CAST_SPELL:   0x3EC
+  DESC_CAST_TARGET:  0x3F8
+  DESC_CHAN_SPELL:   0x424
+  DESC_VISUAL_FACING: 0x484
+
+  AURA_LAYOUT:       1        # AURA_STRIDE 0x128 unchanged
+
+  GUID_KEYS:         0x70BFA40  # u64[8] v2 round keys, random per session

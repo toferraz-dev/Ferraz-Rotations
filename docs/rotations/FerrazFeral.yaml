@@ -1,5 +1,5 @@
 
-version: "15.1.0"
+version: "15.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -8,13 +8,19 @@ description: |
   Feral Druid Ferraz M+
 entry: main
 
+# Manual burst: the Incarnation / Berserk you press is queued and waits up to 3 s for Tiger's Fury,
+# which the rotation fires off the global as soon as it is ready, so the window opens on it.
+queue_logic:
+  102543: "buff.tigers_fury.up|cooldown.tigers_fury.remains>3"
+  106951: "buff.tigers_fury.up|cooldown.tigers_fury.remains>3"
+
 config:
   # ---- Info --------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 15.1.0"
+    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 15.2.0"
 
   hp_legend:
     section: "Info"
@@ -27,9 +33,21 @@ config:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
-    text: "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZ2MzMzMzwmx2YbGzMmZAAAAYLY2MYmZmaGzyMzMzsMmhBAAAAAAYAAAA0MLzyMzMgALwMzDAswgBAAwMbYA"
+    text: "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZYmZmZMmNjtZWmxMjZGAAAAWCmNDPgZG1MmFzMzMLjZYAAAAAAMwAAAAoZWmlZmZABWgZmBYhBDAAgZ2wA"
 
   # ---- Cooldowns ---------------------------------------------------
+  burst_mode:
+    label: "Burst Mode"
+    section: "Cooldowns"
+    type: dropdown
+    options:
+      - label: "Automatic"
+        value: 1
+      - label: "Manual (press Incarnation / Berserk)"
+        value: 2
+    default: 1
+    description: "Automatic: the rotation opens Berserk or Incarnation on its own. Manual: it never does; you press your Incarnation or Berserk key when the pull deserves it (fresh pack, boss, adds about to spawn) and the rotation lines Tiger's Fury, trinkets, combat potion and Convoke up with it. Use Manual to hold the burst for the next pull or the boss, the way top players do."
+
   ttd_berserk:
     label: "Berserk / Incarnation - Min Fight Time (s)"
     section: "Cooldowns"
@@ -343,7 +361,9 @@ variables:
 
   convoke_ready: "!config.require_convoke_ready|!talent.convoke_the_spirits|cooldown.convoke_the_spirits.ready"
 
-  burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5)
+  # Manual burst: trinkets and potion wait for the window itself, not for the cooldown being close.
+  manual_burst: config.burst_mode=2
+  burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5&!var.manual_burst)
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
@@ -404,8 +424,8 @@ lists:
     - fireblood,name="Fireblood",if=var.bs_inc
     - ancestral_call,name="Ancestral Call",if=var.bs_inc
     - combat_potion,name="Combat Potion",if=var.cd_ready&config.use_potion&combat_potion.ready&(var.burst_now&var.potion_ttd_ok&var.potion_worth_it|fight_remains<32)
-    - berserk,name="Berserk",if=var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
-    - incarnation,name="Incarnation",if=var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
+    - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
+    - incarnation,name="Incarnation",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
     - feral_frenzy,name="Feral Frenzy",if=!talent.frantic_frenzy&combo_points<=2+(2*var.bs_inc)
     - frantic_frenzy,name="Frantic Frenzy",if=buff.tigers_fury.up|combo_points<=2+(2*var.bs_inc)
     - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_ready_to_stand&talent.convoke_the_spirits&var.bs_inc&var.convoke_ttd_ok&buff.tigers_fury.up&(prev_gcd.1.rip|prev_gcd.1.ferocious_bite|prev_gcd.1.ravage|prev_gcd.1.primal_wrath|combo_points<=1|buff.tigers_fury.remains<=1+action.convoke_the_spirits.execute_time)
