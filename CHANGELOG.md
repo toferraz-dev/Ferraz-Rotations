@@ -4,6 +4,15 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-19
 
+### Feral · Mythic+ · v16.0.0
+- Fixed: Ravage was often skipped. The rotation pressed it at the wrong moment, during the global cooldown, so the press failed and Shred took the global instead, leaving the Ravage proc and free Ferocious Bites sitting unused. Ravage now goes out like any other finisher.
+- Changed: with *Auto Burst* on, Incarnation (or Berserk) now opens together with Tiger's Fury and your on-use trinket. If the trinket comes back within *Burst - Wait For Trinket* seconds (new slider, default 10), the burst and Tiger's Fury wait for it; a trinket further away is not waited for. Set the slider to 0 to never wait.
+- Fixed: Tiger's Fury is no longer pressed on a flat 30-second cycle by its last-resort line, so it is ready when Incarnation comes back instead of sitting on cooldown.
+- Changed: trinkets and the combat potion only go out in the seconds before the burst when Tiger's Fury will be ready for it too.
+
+### Feral · Raid · v12.2.0
+- Fixed: Ravage is now cast correctly on a Druid of the Claw build (it was pressed at the wrong moment and often skipped). The recommended raid build does not take Ravage, so nothing changes with it.
+
 ### Feral · Mythic+ · v15.3.0
 - Changed: the *Burst Mode* dropdown is now an *Auto Burst* checkbox, the same as Balance. Turn it off to press Incarnation (or Berserk) yourself: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy, the Prowl Rake and Convoke right away, with no fight-time checks. Incarnation no longer waits for Tiger's Fury.
 

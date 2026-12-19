@@ -1,5 +1,5 @@
 
-version: "15.3.0"
+version: "16.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 15.3.0"
+    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 16.0.0"
 
   hp_legend:
     section: "Info"
@@ -98,7 +98,16 @@ config:
     section: "Trinkets & Potion"
     type: checkbox
     default: true
-    description: "Hold on-use trinkets for the Berserk or Incarnation window: they go out while it is up, in the 5 s before it opens, and at the end of a fight. Turn it off to spend them on cooldown."
+    description: "Hold on-use trinkets for the Berserk or Incarnation window: they go out while it is up, in the 5 s before it opens (once Tiger's Fury will be ready for it), and at the end of a fight. Turn it off to spend them on cooldown."
+
+  inc_trinket_wait:
+    label: "Burst - Wait For Trinket (s)"
+    section: "Trinkets & Potion"
+    type: slider
+    min: 0
+    max: 30
+    default: 10
+    description: "Auto Burst only. When Berserk or Incarnation is ready but an on-use trinket comes back within this many seconds, hold the burst (and Tiger's Fury with it) so all three open together. A trinket further away than this is not waited for. Set to 0 to never wait."
 
   ttd_trinkets:
     label: "Trinkets - Min Fight Time (s)"
@@ -354,7 +363,12 @@ variables:
   manual_burst: "!config.auto_burst"
   # Auto Burst off and the burst is up: the player chose this pull, so trinkets and potion skip the TTD gates.
   manual_go: var.manual_burst&var.bs_inc
-  burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5&!var.manual_burst)
+  # Auto Burst holds Berserk/Incarnation (and Tiger's Fury) for an on-use trinket that returns within
+  # the slider. cd>0 guards a trinket disabled in _trinkets.yaml: ready stays 0 with cd 0 and would hold forever.
+  trinket_wait: "!var.manual_burst&((config.use_trinket_1&trinket_1.has_onuse&!trinket_1.ready&trinket_1.cd>0&trinket_1.cd<=config.inc_trinket_wait)|(config.use_trinket_2&trinket_2.has_onuse&!trinket_2.ready&trinket_2.cd>0&trinket_2.cd<=config.inc_trinket_wait))"
+  # Pre-burst window (trinkets, potion up to 5 s early) only when Tiger's Fury will be there too, so they
+  # are not spent while Incarnation waits on it.
+  burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5&!var.manual_burst&!var.trinket_wait&(buff.tigers_fury.up|cooldown.tigers_fury.remains<=var.bs_inc_cd_remains+1))
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
@@ -415,8 +429,8 @@ lists:
     - fireblood,name="Fireblood",if=var.bs_inc
     - ancestral_call,name="Ancestral Call",if=var.bs_inc
     - combat_potion,name="Combat Potion",if=var.cd_ready&config.use_potion&combat_potion.ready&(var.burst_now&var.potion_ttd_ok&var.potion_worth_it|var.manual_go|fight_remains<32)
-    - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
-    - incarnation,name="Incarnation",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
+    - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
+    - incarnation,name="Incarnation",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
     - feral_frenzy,name="Feral Frenzy",if=!talent.frantic_frenzy&combo_points<=2+(2*var.bs_inc)
     - frantic_frenzy,name="Frantic Frenzy",if=buff.tigers_fury.up|combo_points<=2+(2*var.bs_inc)
     - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_ready_to_stand&talent.convoke_the_spirits&var.bs_inc&var.convoke_ttd_ok&buff.tigers_fury.up&(prev_gcd.1.rip|prev_gcd.1.ferocious_bite|prev_gcd.1.ravage|prev_gcd.1.primal_wrath|combo_points<=1|buff.tigers_fury.remains<=1+action.convoke_the_spirits.execute_time)
@@ -426,17 +440,20 @@ lists:
     # Pool for the most energy Bite can spend: 25 + 25, or 18.75 + 18.75 with Incarnation's -25% cost.
     - return,if=combo_points>=5&energy<50-12.5*var.incarn_up
     - ferocious_bite,name="Ferocious Bite (Fallback)",if=combo_points>=5
-    - ravage,name="Ravage (Fallback)",if=combo_points>=5
+    # Ravage by id (441591): the name resolves to no spell data in Simia, so the line ran as ID 0
+    # OFF-GCD and pressed during the GCD while Shred took the global. The Ravage buff is 441585:
+    # buff.ravage also names the passive talent aura 441583.
+    - 441591,name="Ravage (Fallback)",if=combo_points>=5
 
   aoe_finisher:
     - primal_wrath,name="Primal Wrath (Refresh)",if=combo_points>=5&enemies.combat.8y>1&(dot.rip.remains<6.5&!var.bs_inc|dot.rip.refreshable)
-    - ravage,name="Ravage (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&enemies.combat.8y>=2+(3*!talent.rampant_ferocity)
+    - 441591,name="Ravage (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&enemies.combat.8y>=2+(3*!talent.rampant_ferocity)
     - rip,name="Rip (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&(dot.rip.down|dot.rip.refreshable&(buff.tigers_fury.up|!var.rip_tf))
-    - ferocious_bite,name="Ferocious Bite (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|buff.ravage.up&enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
-    - ravage,name="Ravage (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
+    - ferocious_bite,name="Ferocious Bite (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|buff.441585.up&enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
+    - 441591,name="Ravage (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5
     - ferocious_bite,name="Ferocious Bite (AoE Fallback)",if=combo_points>=5
-    - ravage,name="Ravage (AoE Fallback)",if=combo_points>=5
+    - 441591,name="Ravage (AoE Fallback)",if=combo_points>=5
     - thorn_bloom,name="Thorn Bloom"
 
   builder:
@@ -513,17 +530,19 @@ lists:
     - return,if=var.stealthed
 
     # No hold for Frantic Frenzy here: SimC drops that hold in dungeon fight styles (-0.6% with it).
-    - tigers_fury,name="Tigers Fury (Refresh)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1|var.bs_inc_cd_remains>10|var.holdBerserk
+    - tigers_fury,name="Tigers Fury (Refresh)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.trinket_wait|var.bs_inc_cd_remains>10|var.holdBerserk
 
     - chomp,name="Chomp",if=buff.chomp_enabler.up
 
     - call_action_list,name=cooldown
 
     - ferocious_bite,name="Ferocious Bite (Apex Predator)",if=buff.391882.up&!var.rip_preempt
-    - ravage,name="Ravage (Apex Predator)",if=buff.391882.up&!var.rip_preempt
+    - 441591,name="Ravage (Apex Predator)",if=buff.391882.up&!var.rip_preempt
 
     - call_action_list,name=finisher,if=enemies.combat.8y=1
     - call_action_list,name=aoe_finisher,if=enemies.combat.8y>=2
     - call_action_list,name=builder,if=enemies.combat.8y=1&combo_points<=4
     - call_action_list,name=aoe_builder,if=enemies.combat.8y>1&combo_points<=4
-    - tigers_fury,name="Tigers Fury (Fallback)",off_gcd=true,ignore_queue=true
+    # Same hold as the Refresh line: an ungated fallback put Tiger's Fury on a flat 30 s cycle in game,
+    # so it was often on cooldown when Incarnation (which needs it up) came back.
+    - tigers_fury,name="Tigers Fury (Fallback)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.trinket_wait|var.bs_inc_cd_remains>10|var.holdBerserk

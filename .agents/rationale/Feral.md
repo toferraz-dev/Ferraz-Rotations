@@ -1141,3 +1141,18 @@ Data dump refresh: rotation_103.yaml gained `- shred` at the end of `aoe_builder
 Swipe is blocked/disabled; upstream has no fallback past Swipe"). Mirrored in both Feral files as
 `Shred (AoE Fallback)`. Inert while Swipe is castable (the filler line above it is always true on these
 builds), so no SimC run.
+
+## 16.0.0 (2026-12-19) — Ravage by id, Tiger's Fury + trinket sync
+
+- **Ravage was cast as ID 0 OFF-GCD.** Snapshot 2026-12-19 (+17): every `ravage` line read
+  "SANITY FAIL: no spell data" and the cast history logged it as `ID=0 ... OFF-GCD`, pressed 2-3
+  times in a row while Shred took the global. Lines now use the cast id `441591`; the snapshot's
+  morph family maps 22568 -> 441591, so Simia presses the Bite key. `buff.ravage.up` became
+  `buff.441585.up` (the name also matches the always-on passive 441583). Same change in
+  FerrazFeralRaid.yaml, inert there (no Druid of the Claw).
+- **Tiger's Fury (Fallback) was ungated**, which explains the flat 30.0 s Tiger's Fury cycle in the
+  log and Incarnation waiting on it. It now carries the Refresh line's hold.
+- **`trinket_wait`** (slider *Burst - Wait For Trinket*, default 10 s, Auto Burst only) holds
+  Berserk/Incarnation and Tiger's Fury for an on-use trinket coming back within the slider.
+  `cd>0` guards a trinket disabled in `_trinkets.yaml`. The 5 s pre-burst window for trinkets and
+  potion now also requires Tiger's Fury up or due. Not measured in SimC; asked for by the user.

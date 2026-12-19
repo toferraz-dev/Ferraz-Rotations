@@ -1,5 +1,5 @@
 
-version: "12.1.0"
+version: "12.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 12.1.0"
+    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 12.2.0"
 
   hp_legend:
     section: "Info"
@@ -315,17 +315,20 @@ lists:
     - rip,name="Rip",if=combo_points>=5&(dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)|buff.tigers_fury.up&!var.rip_tf&dot.rip.up|buff.tigers_fury.up&buff.tigers_fury.remains<2&dot.rip.up)
     - return,if=combo_points>=5&energy<50
     - ferocious_bite,name="Ferocious Bite (Fallback)",if=combo_points>=5
-    - ravage,name="Ravage (Fallback)",if=combo_points>=5
+    # Ravage by id (441591): the name resolves to no spell data in Simia, so the line ran as ID 0
+    # OFF-GCD and pressed during the GCD while Shred took the global. The Ravage buff is 441585:
+    # buff.ravage also names the passive talent aura 441583.
+    - 441591,name="Ravage (Fallback)",if=combo_points>=5
 
   aoe_finisher:
     - primal_wrath,name="Primal Wrath (Refresh)",if=combo_points>=5&enemies.combat.8y>1&(dot.rip.remains<6.5&!var.bs_inc|dot.rip.refreshable)
-    - ravage,name="Ravage (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&enemies.combat.8y>=2+(3*!talent.rampant_ferocity)
+    - 441591,name="Ravage (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&enemies.combat.8y>=2+(3*!talent.rampant_ferocity)
     - rip,name="Rip (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&(dot.rip.down|dot.rip.refreshable&(buff.tigers_fury.up|!var.rip_tf))
-    - ferocious_bite,name="Ferocious Bite (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|buff.ravage.up&enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
-    - ravage,name="Ravage (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
+    - ferocious_bite,name="Ferocious Bite (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|buff.441585.up&enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
+    - 441591,name="Ravage (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5
     - ferocious_bite,name="Ferocious Bite (AoE Fallback)",if=combo_points>=5
-    - ravage,name="Ravage (AoE Fallback)",if=combo_points>=5
+    - 441591,name="Ravage (AoE Fallback)",if=combo_points>=5
     - thorn_bloom,name="Thorn Bloom"
 
   builder:
@@ -401,7 +404,7 @@ lists:
     - call_action_list,name=cooldown
 
     - ferocious_bite,name="Ferocious Bite (Apex Predator)",if=buff.391882.up
-    - ravage,name="Ravage (Apex Predator)",if=buff.391882.up
+    - 441591,name="Ravage (Apex Predator)",if=buff.391882.up
 
     - call_action_list,name=finisher,if=enemies.combat.8y=1
     - call_action_list,name=aoe_finisher,if=enemies.combat.8y>=2
