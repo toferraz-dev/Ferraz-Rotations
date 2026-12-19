@@ -1156,3 +1156,18 @@ builds), so no SimC run.
   Berserk/Incarnation and Tiger's Fury for an on-use trinket coming back within the slider.
   `cd>0` guards a trinket disabled in `_trinkets.yaml`. The 5 s pre-burst window for trinkets and
   potion now also requires Tiger's Fury up or due. Not measured in SimC; asked for by the user.
+
+## 17.0.0 (2026-12-19) — standing-still burst, single-build cleanup
+
+- **`inc_standing_time`** (default 1 s, 0 = off; Auto Burst only), asked for by the user as the way to save
+  the burst: keep moving. Gates `cd_ready` (trinkets, potion, Incarnation) and the burst Tiger's Fury
+  (`burst_wait`, only when the TTD gate would let Incarnation go). Nothing waits once `bs_inc` is up.
+  `pre_window` drops from 5 s to 1 s with it on. Known cost: a standing gate on Incarnation was removed
+  earlier because strafing reset it (Incarnation ~5 s late, a trinket 8.5 s). Not measured in SimC.
+- **Only the recommended build is supported**, at the user's request: Convoke (settings, hold logic, line),
+  Lunar Inspiration Moonfire, Chomp, plain Feral Frenzy, Wildstalker / Panther's Guile / no-Primal-Wrath
+  branches and duplicate Bite, Ravage and Rake lines removed. Checked with the rotation_sim interpreter
+  over 30,000 random states with the build's talents: same pick as before the cleanup in all of them.
+- The `berserk` line stays: Incarnation was cast through it in the 2026-12-19 snapshot.
+- `sim/rotation_sim.py` evaluates `<?` and `>?` swapped (documentation: `<?` is MAX). Patched in memory
+  for the check above, not fixed in the file.

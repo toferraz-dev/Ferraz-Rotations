@@ -4,6 +4,11 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-19
 
+### Feral · Mythic+ · v17.0.0
+- New: the burst waits until you stop. With *Auto Burst* on, Tiger's Fury, your trinkets, the combat potion and Incarnation are held until you have stood still in melee for *Burst - Min Seconds Standing Still* (default 1 second). Keep moving to save the burst, stop to let it go. Once Incarnation is up nothing waits, and Tiger's Fury between bursts is not held. Set the slider to 0 to burst while moving, as before.
+- Changed: with that slider on, trinkets and the combat potion go out at most 1 second before Incarnation instead of 5, so they are not spent if you start moving again.
+- Removed: the rotation now supports only the recommended build. Convoke the Spirits, Wildstalker, Lunar Inspiration, Panther's Guile, Chomp and the plain Feral Frenzy are no longer handled, and the three Convoke settings are gone from the panel. Nothing changes on the recommended build.
+
 ### Feral · Mythic+ · v16.0.0
 - Fixed: Ravage was often skipped. The rotation pressed it at the wrong moment, during the global cooldown, so the press failed and Shred took the global instead, leaving the Ravage proc and free Ferocious Bites sitting unused. Ravage now goes out like any other finisher.
 - Changed: with *Auto Burst* on, Incarnation (or Berserk) now opens together with Tiger's Fury and your on-use trinket. If the trinket comes back within *Burst - Wait For Trinket* seconds (new slider, default 10), the burst and Tiger's Fury wait for it; a trinket further away is not waited for. Set the slider to 0 to never wait.

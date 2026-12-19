@@ -1,5 +1,5 @@
 
-version: "16.0.0"
+version: "17.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 16.0.0"
+    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 17.0.0"
 
   hp_legend:
     section: "Info"
@@ -35,48 +35,32 @@ config:
     section: "Cooldowns"
     type: checkbox
     default: true
-    description: "Fires Berserk or Incarnation by itself when the pull will last (Min Fight Time sliders). Turn OFF to press Incarnation (or Berserk) yourself through Simia's own queue, on the pull that deserves it: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy, the Prowl Rake and Convoke, with no fight-time checks."
+    description: "Fires Incarnation by itself when the pull will last (Min Fight Time sliders). Turn OFF to press Incarnation yourself through Simia's own queue, on the pull that deserves it: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy and the Prowl Rake, with no fight-time checks."
 
   ttd_berserk:
-    label: "Berserk / Incarnation - Min Fight Time (s)"
+    label: "Incarnation - Min Fight Time (s)"
     section: "Cooldowns"
     type: slider
     min: 5
     max: 30
     default: 20
-    description: "Minimum fight time remaining to use Berserk or Incarnation: Avatar of Ashamane. Bosses ignore it. On an Incarnation build it goes out as soon as Tiger's Fury is up and you are in melee range of your target, moving or not."
+    description: "Minimum fight time remaining to use Incarnation: Avatar of Ashamane. Bosses ignore it. It goes out as soon as Tiger's Fury is up, you are in melee range of your target and you have stood still for Burst - Min Seconds Standing Still."
 
-  require_convoke_ready:
-    label: "Convoke - Hold Burst For Convoke"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Convoke builds only. Hold Berserk, the trinkets and the combat potion until Convoke the Spirits is off cooldown, so the whole window opens on Convoke. Does nothing on an Incarnation build. Turn off if you ever cast Convoke by hand outside a burst window and do not want the rest held for it."
-
-  cd_standing_time:
-    label: "Convoke - Min Seconds Standing Still"
+  inc_standing_time:
+    label: "Burst - Min Seconds Standing Still"
     section: "Cooldowns"
     type: slider
     min: 0
-    max: 10
+    max: 5
     default: 1
-    description: "Convoke builds only. Hold Berserk, Convoke, the trinkets and the combat potion until you have stood still this long, so the window opens together and moving does not cut the Convoke channel. Tiger's Fury is never held. On an Incarnation build nothing waits for this: Incarnation, the trinkets and the potion only need you in melee range. Set to 0 to fire them the moment their own condition is met."
-
-  ttd_convoke:
-    label: "Convoke - Min Fight Time (s)"
-    section: "Cooldowns"
-    type: slider
-    min: 3
-    max: 20
-    default: 15
-    description: "Convoke builds only. Minimum fight time remaining to use Convoke the Spirits. Lower than Berserk's: Convoke pays out over ~4s, so it is worth firing on a shorter pull. Bosses ignore it."
+    description: "Auto Burst only. Hold the whole burst (Tiger's Fury, the trinkets, the combat potion and Incarnation) until you have stood still this long. Keep moving to save it, stop to let it go. Once Incarnation is up nothing waits for this, and Tiger's Fury between bursts is never held. Set to 0 to burst as soon as you are in melee range, moving or not."
 
   use_shadowmeld:
     label: "Shadowmeld - Stealth Rake (Night Elf)"
     section: "Cooldowns"
     type: checkbox
     default: true
-    description: "Night Elf only. Inside Berserk or Incarnation, spend Shadowmeld on a stealthed Rake when your Rake can be refreshed or upgraded, the way the top Ferals play it. Only while standing still in melee, since moving breaks it. Turn off to keep Shadowmeld for mechanics or for dropping aggro."
+    description: "Night Elf only. Inside Incarnation, spend Shadowmeld on a stealthed Rake when your Rake can be refreshed or upgraded, the way the top Ferals play it. Only while standing still in melee, since moving breaks it. Turn off to keep Shadowmeld for mechanics or for dropping aggro."
 
   # ---- Trinkets & Potion -------------------------------------------
   use_trinket_1:
@@ -98,7 +82,7 @@ config:
     section: "Trinkets & Potion"
     type: checkbox
     default: true
-    description: "Hold on-use trinkets for the Berserk or Incarnation window: they go out while it is up, in the 5 s before it opens (once Tiger's Fury will be ready for it), and at the end of a fight. Turn it off to spend them on cooldown."
+    description: "Hold on-use trinkets for the Incarnation window: they go out while it is up, in the last seconds before it opens (once Tiger's Fury will be ready for it), and at the end of a fight. Turn it off to spend them on cooldown."
 
   inc_trinket_wait:
     label: "Burst - Wait For Trinket (s)"
@@ -107,7 +91,7 @@ config:
     min: 0
     max: 30
     default: 10
-    description: "Auto Burst only. When Berserk or Incarnation is ready but an on-use trinket comes back within this many seconds, hold the burst (and Tiger's Fury with it) so all three open together. A trinket further away than this is not waited for. Set to 0 to never wait."
+    description: "Auto Burst only. When Incarnation is ready but an on-use trinket comes back within this many seconds, hold the burst (and Tiger's Fury with it) so all three open together. A trinket further away than this is not waited for. Set to 0 to never wait."
 
   ttd_trinkets:
     label: "Trinkets - Min Fight Time (s)"
@@ -132,7 +116,7 @@ config:
     min: 1
     max: 8
     default: 3
-    description: "The combat potion is on a 5-minute cooldown and a burst window comes every 1.5 to 2 minutes, so only some windows can carry one. This keeps it for a window that is worth it. A boss ignores it, and so does any pull that will live 25s or more, so the potion can never sit unused on a real fight. Set to 1 to spend it on the first window available."
+    description: "The combat potion is on a 5-minute cooldown and a burst window comes every 1.5 minutes, so only some windows can carry one. This keeps it for a window that is worth it. A boss ignores it, and so does any pull that will live 25s or more, so the potion can never sit unused on a real fight. Set to 1 to spend it on the first window available."
 
   ttd_potion:
     label: "Potion - Min Fight Time (s)"
@@ -212,7 +196,7 @@ config:
     section: "Defensives"
     type: checkbox
     default: true
-    description: "Shift to Bear and back to Cat to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish, so it never cuts Convoke."
+    description: "Shift to Bear and back to Cat to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish."
 
   # ---- Self Healing ------------------------------------------------
   predatory_swiftness_heal_solo_hp_pct:
@@ -308,7 +292,6 @@ config:
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
 variables:
-  protected_channel: player.casting.spell_id=323764|player.casting.spell_id=391528
   # Berserk 106951 / Incarnation 102543 by id as well as by name: both names have several rows in the
   # spell table, and an extra OR / MAX term can only turn a missed lookup into the real value.
   incarn_up: buff.incarnation_avatar_of_ashamane.up|buff.102543.up
@@ -316,37 +299,25 @@ variables:
   # <? is MAX. Only one of the two is talented and the other reads 0, so the old >? (MIN) pinned
   # both to 0: Tiger's Fury never lined up with the burst and the trinkets and potion lost their sync.
   bs_inc_cd_remains: cooldown.berserk.remains<?cooldown.106951.remains<?cooldown.incarnation_avatar_of_ashamane.remains<?cooldown.102543.remains
-  bs_inc_cd_duration: cooldown.berserk.duration<?cooldown.incarnation_avatar_of_ashamane.duration
-  dotc_rake_threshold: 99-94*(talent.wild_slashes&talent.merciless_claws)-91*(talent.wild_slashes&!talent.merciless_claws)
-  bs_inc_cd: var.bs_inc_cd_remains+10
-  convoke_cd: cooldown.convoke_the_spirits.remains+10
-  convokeCountRemaining: floor(((fight_remains-var.convoke_cd)%cooldown.convoke_the_spirits.duration)+(fight_remains>cooldown.convoke_the_spirits.remains))
-  zerkCountRemaining: floor(((fight_remains-var.bs_inc_cd)%var.bs_inc_cd_duration)+(fight_remains>var.bs_inc_cd_remains))
-  firstHoldBerserkCondition: var.zerkCountRemaining=1&var.convokeCountRemaining=1&cooldown.convoke_the_spirits.remains>10
-  secondHoldBerserkCondition: cooldown.convoke_the_spirits.remains>20&var.convokeCountRemaining=var.zerkCountRemaining&var.zerkCountRemaining=floor(((fight_remains-var.convoke_cd)%var.bs_inc_cd_duration)+(fight_remains>cooldown.convoke_the_spirits.remains))
-  holdBerserk: talent.convoke_the_spirits&(var.firstHoldBerserkCondition|var.secondHoldBerserkCondition)
   rake_tf: debuff.rake.visual_id=491160
   rip_tf: debuff.rip.visual_id=491158
-  moonfire_tf: debuff.moonfire.visual_id=500891
 
   berserk_ttd_ok: (target.boss|target.time_to_die>=config.ttd_berserk|fight_remains>=config.ttd_berserk)
-  convoke_ttd_ok: (target.boss|target.time_to_die>=config.ttd_convoke|fight_remains>=config.ttd_convoke)
   trinkets_ttd_ok: (target.boss|target.time_to_die>=config.ttd_trinkets|fight_remains>=config.ttd_trinkets)
   potion_ttd_ok: (target.boss|target.time_to_die>=config.ttd_potion|fight_remains>=config.ttd_potion)
 
-  # Convoke builds hold the whole window until you stand still, so Berserk and the Convoke channel go
-  # out together. Incarnation builds only need melee range: standing.time resets while you strafe in
-  # melee, and on bosses it held Incarnation ~5s and a trinket 8.5s while every GCD still landed.
-  cd_ready_to_stand: player.combat&player.standing.time>=config.cd_standing_time
-  cd_in_melee: player.combat&target.in_melee
-  cd_ready: (talent.convoke_the_spirits&var.cd_ready_to_stand)|(!talent.convoke_the_spirits&var.cd_in_melee)
+  # The burst needs melee range plus the standing-still slider, the player's way to save it by moving.
+  # Cost: standing.time resets while you strafe in melee (at 1s it once held Incarnation ~5s and a
+  # trinket 8.5s on bosses), so 0 turns it off and nothing waits once Incarnation is up.
+  inc_stand_ok: var.bs_inc|player.standing.time>=config.inc_standing_time
+  cd_ready: player.combat&target.in_melee&var.inc_stand_ok
 
   # Incarnation allows one Prowl in combat: spend it on a stealth Rake. Prowl 5215 not cast since this
   # Incarnation (102543) began keeps it to one per window. Within 15s of the pre-pull Prowl the opener
   # Rake is still a stealth one, so wait until it is refreshable instead of clipping it.
   incarn_prowl: var.incarn_up&target.in_melee&lastcast.5215>lastcast.102543&(lastcast.5215>=15|dot.rake.refreshable)
 
-  # Night Elf Shadowmeld for a stealth Rake (SimC's builder line), inside Berserk / Incarnation as
+  # Night Elf Shadowmeld for a stealth Rake (SimC's builder line), inside Incarnation as
   # Tigerccat plays it: +0.29% over SimC's use-anywhere on one target, equal on five. Other races do
   # not know the spell, so the line skips itself. Moving breaks Shadowmeld, so standing only.
   shadowmeld_rake: config.use_shadowmeld&var.bs_inc&target.in_melee&player.standing&(!var.rake_tf|dot.rake.refreshable)
@@ -357,18 +328,22 @@ variables:
   # window or while stealthed, where the cast would break the stealth Rake.
   motw_combat: "!var.bs_inc&!var.stealthed&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
 
-  convoke_ready: "!config.require_convoke_ready|!talent.convoke_the_spirits|cooldown.convoke_the_spirits.ready"
-
   # Manual burst: trinkets and potion wait for the window itself, not for the cooldown being close.
   manual_burst: "!config.auto_burst"
   # Auto Burst off and the burst is up: the player chose this pull, so trinkets and potion skip the TTD gates.
   manual_go: var.manual_burst&var.bs_inc
-  # Auto Burst holds Berserk/Incarnation (and Tiger's Fury) for an on-use trinket that returns within
+  # Auto Burst holds Incarnation (and Tiger's Fury) for an on-use trinket that returns within
   # the slider. cd>0 guards a trinket disabled in _trinkets.yaml: ready stays 0 with cd 0 and would hold forever.
   trinket_wait: "!var.manual_burst&((config.use_trinket_1&trinket_1.has_onuse&!trinket_1.ready&trinket_1.cd>0&trinket_1.cd<=config.inc_trinket_wait)|(config.use_trinket_2&trinket_2.has_onuse&!trinket_2.ready&trinket_2.cd>0&trinket_2.cd<=config.inc_trinket_wait))"
-  # Pre-burst window (trinkets, potion up to 5 s early) only when Tiger's Fury will be there too, so they
+  # Tiger's Fury waits with the burst: for the trinket, or for the player to stand still. The second only
+  # when Incarnation would really go out (TTD ok), so a short pull still gets its Tiger's Fury.
+  burst_wait: var.trinket_wait|!var.manual_burst&var.berserk_ttd_ok&!var.inc_stand_ok
+  # 5 s early, or 1 s when the burst waits for standing still: otherwise the trinket could go out and the
+  # player move before Incarnation comes back.
+  pre_window: 5-4*(config.inc_standing_time>0)
+  # Pre-burst window (trinkets, potion a little early) only when Tiger's Fury will be there too, so they
   # are not spent while Incarnation waits on it.
-  burst_now: var.convoke_ready&(var.bs_inc|var.bs_inc_cd_remains<=5&!var.manual_burst&!var.trinket_wait&(buff.tigers_fury.up|cooldown.tigers_fury.remains<=var.bs_inc_cd_remains+1))
+  burst_now: var.bs_inc|var.bs_inc_cd_remains<=var.pre_window&!var.manual_burst&!var.trinket_wait&(buff.tigers_fury.up|cooldown.tigers_fury.remains<=var.bs_inc_cd_remains+1)
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
@@ -429,11 +404,11 @@ lists:
     - fireblood,name="Fireblood",if=var.bs_inc
     - ancestral_call,name="Ancestral Call",if=var.bs_inc
     - combat_potion,name="Combat Potion",if=var.cd_ready&config.use_potion&combat_potion.ready&(var.burst_now&var.potion_ttd_ok&var.potion_worth_it|var.manual_go|fight_remains<32)
-    - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
-    - incarnation,name="Incarnation",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&!var.holdBerserk&var.convoke_ready&var.berserk_ttd_ok
-    - feral_frenzy,name="Feral Frenzy",if=!talent.frantic_frenzy&combo_points<=2+(2*var.bs_inc)
+    # Incarnation replaces Berserk on the same button, and Simia casts it through the base spell: in the
+    # 2026-12-19 snapshot every Incarnation went out on this line. Keep both.
+    - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&var.berserk_ttd_ok
+    - incarnation,name="Incarnation",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&var.berserk_ttd_ok
     - frantic_frenzy,name="Frantic Frenzy",if=buff.tigers_fury.up|combo_points<=2+(2*var.bs_inc)
-    - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_ready_to_stand&talent.convoke_the_spirits&var.bs_inc&var.convoke_ttd_ok&buff.tigers_fury.up&(prev_gcd.1.rip|prev_gcd.1.ferocious_bite|prev_gcd.1.ravage|prev_gcd.1.primal_wrath|combo_points<=1|buff.tigers_fury.remains<=1+action.convoke_the_spirits.execute_time)
 
   finisher:
     - rip,name="Rip",if=combo_points>=5&(dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)|buff.tigers_fury.up&!var.rip_tf&dot.rip.up|buff.tigers_fury.up&buff.tigers_fury.remains<2&dot.rip.up)
@@ -441,39 +416,30 @@ lists:
     - return,if=combo_points>=5&energy<50-12.5*var.incarn_up
     - ferocious_bite,name="Ferocious Bite (Fallback)",if=combo_points>=5
     # Ravage by id (441591): the name resolves to no spell data in Simia, so the line ran as ID 0
-    # OFF-GCD and pressed during the GCD while Shred took the global. The Ravage buff is 441585:
-    # buff.ravage also names the passive talent aura 441583.
+    # OFF-GCD and pressed during the GCD while Shred took the global.
     - 441591,name="Ravage (Fallback)",if=combo_points>=5
 
   aoe_finisher:
     - primal_wrath,name="Primal Wrath (Refresh)",if=combo_points>=5&enemies.combat.8y>1&(dot.rip.remains<6.5&!var.bs_inc|dot.rip.refreshable)
-    - 441591,name="Ravage (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&enemies.combat.8y>=2+(3*!talent.rampant_ferocity)
-    - rip,name="Rip (No Primal Wrath)",if=combo_points>=5&!talent.primal_wrath&(dot.rip.down|dot.rip.refreshable&(buff.tigers_fury.up|!var.rip_tf))
-    - ferocious_bite,name="Ferocious Bite (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|buff.441585.up&enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
-    - 441591,name="Ravage (Rampant/Vines)",if=combo_points>=5&(talent.rampant_ferocity|enemies.combat.8y<8|dot.bloodseeker_vines.ticking&enemies.combat.8y<5)
+    - ferocious_bite,name="Ferocious Bite (AoE)",if=combo_points>=5
+    - 441591,name="Ravage (AoE)",if=combo_points>=5
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5
-    - ferocious_bite,name="Ferocious Bite (AoE Fallback)",if=combo_points>=5
-    - 441591,name="Ravage (AoE Fallback)",if=combo_points>=5
     - thorn_bloom,name="Thorn Bloom"
 
   builder:
     - prowl,name="Prowl (Incarnation Rake)",range_check=none,if=var.incarn_prowl
     - shadowmeld,name="Shadowmeld (Stealth Rake)",off_gcd=true,range_check=none,if=var.shadowmeld_rake&buff.prowl.down
     - rake,name="Rake",if=(buff.tigers_fury.up|dot.rake.remains<cooldown.tigers_fury.remains)&(dot.rake.refreshable&(buff.tigers_fury.up|!var.rake_tf)|dot.rake.remains<2|buff.tigers_fury.up&!var.rake_tf)
-    - moonfire,name="Moonfire (Lunar Inspiration)",if=talent.lunar_inspiration&(buff.tigers_fury.up|dot.moonfire.remains<cooldown.tigers_fury.remains)&(dot.moonfire.refreshable&(buff.tigers_fury.up|!var.moonfire_tf)|dot.moonfire.remains<2|buff.tigers_fury.up&!var.moonfire_tf)
     - shred,name="Shred"
 
   aoe_builder:
     - prowl,name="Prowl (Incarnation Rake AoE)",range_check=none,if=var.incarn_prowl
     - shadowmeld,name="Shadowmeld (Stealth Rake AoE)",off_gcd=true,range_check=none,if=var.shadowmeld_rake&buff.prowl.down&dot.rake.refreshable
-    - rake,name="Rake (Doubleclawed)",if=dot.rake.refreshable&((talent.doubleclawed_rake&(!talent.lunar_inspiration|!talent.panthers_guile|active_dot.rake<5))|hero_tree.wildstalker&(active_dot.rake<2+!talent.panthers_guile+talent.lunar_inspiration))
-    - moonfire,name="Moonfire (Lunar Inspiration)",if=talent.lunar_inspiration&dot.moonfire.refreshable
-    - 106785,name="Swipe (Proc)",if=hero_tree.druid_of_the_claw&var.bs_inc|buff.135700.react&enemies.combat.8y>2&(hero_tree.druid_of_the_claw|enemies.combat.8y<7)
-    - 106785,name="Swipe (Sudden Ambush)",if=buff.1244483.up&enemies.combat.8y>=5+(2*hero_tree.wildstalker)
-    - rake,name="Rake (Wildstalker)",if=dot.rake.refreshable&(hero_tree.wildstalker|enemies.combat.8y<=var.dotc_rake_threshold)
+    - rake,name="Rake (Doubleclawed)",if=dot.rake.refreshable
+    - 106785,name="Swipe (Proc)",if=var.bs_inc|buff.135700.react&enemies.combat.8y>2
+    - 106785,name="Swipe (Sudden Ambush)",if=buff.1244483.up&enemies.combat.8y>=5
     - rake,name="Rake (Tigers Fury)",if=buff.tigers_fury.up&!var.rake_tf&enemies.combat.8y=2
-    - shred,name="Shred (Panther's Guile)",if=combo_points<=1&enemies.combat.8y=2&talent.panthers_guile
-    - 106785,name="Swipe (Filler)",if=combo_points>1|enemies.combat.8y>2|!talent.panthers_guile
+    - 106785,name="Swipe (Filler)"
     # Shred when Swipe cannot go out (blocked in Simia, or out of its reach) - rotation_103 added the
     # same fallback 2026-11; without it the AoE builder suggested nothing.
     - shred,name="Shred (AoE Fallback)"
@@ -511,7 +477,7 @@ lists:
     - bear_form,name="Root Cleanse (to Bear)",if=config.root_cleanse&player.rooted&!player.casting&!player.channeling&!buff.bear_form.up
     - cat_form,name="Root Cleanse (from Bear)",if=config.root_cleanse&player.rooted&!player.casting&!player.channeling&buff.bear_form.up
 
-    - return,if=player.channeling|player.casting|var.protected_channel
+    - return,if=player.channeling|player.casting
 
     - call_action_list,name=engine
 
@@ -530,9 +496,7 @@ lists:
     - return,if=var.stealthed
 
     # No hold for Frantic Frenzy here: SimC drops that hold in dungeon fight styles (-0.6% with it).
-    - tigers_fury,name="Tigers Fury (Refresh)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.trinket_wait|var.bs_inc_cd_remains>10|var.holdBerserk
-
-    - chomp,name="Chomp",if=buff.chomp_enabler.up
+    - tigers_fury,name="Tigers Fury (Refresh)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.burst_wait|var.bs_inc_cd_remains>10
 
     - call_action_list,name=cooldown
 
@@ -545,4 +509,4 @@ lists:
     - call_action_list,name=aoe_builder,if=enemies.combat.8y>1&combo_points<=4
     # Same hold as the Refresh line: an ungated fallback put Tiger's Fury on a flat 30 s cycle in game,
     # so it was often on cooldown when Incarnation (which needs it up) came back.
-    - tigers_fury,name="Tigers Fury (Fallback)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.trinket_wait|var.bs_inc_cd_remains>10|var.holdBerserk
+    - tigers_fury,name="Tigers Fury (Fallback)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.burst_wait|var.bs_inc_cd_remains>10
