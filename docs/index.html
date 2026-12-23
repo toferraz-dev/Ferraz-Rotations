@@ -194,7 +194,7 @@
           <li><b>8</b>rotations</li>
           <li><b>5</b>specs</li>
           <li><b>12.1</b>patch</li>
-          <li><b>12/19</b>last update</li>
+          <li><b>12/23</b>last update</li>
         </ul>
       </div>
     </div>
@@ -229,7 +229,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Guardian</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the Mythic+ build of the world&#x27;s top Guardian: Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">Tank · v12.2.0</span>
+            <span class="spec-meta">Tank · v13.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-mplus">
@@ -562,17 +562,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>12.2.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-12-19</dd></div>
+              <div><dt>Version</dt><dd>13.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-12-23</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazGuardianElune.yaml" download>FerrazGuardianElune.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v13.0.0 · 2026-12-23</span><ul><li>Fixed: Skull Bash was slow. It waited for the global cooldown and for Simia's spell queue, so a cast could finish before the interrupt went out. It now fires instantly on your target, mouseover and focus, the same as on Feral.</li></ul></li>
             <li><span class="rc-ver">v12.2.0 · 2026-12-19</span><ul><li>New: <em>Health Potion - Auto Use</em> switch. Turn it off and the rotation never drinks a health potion by itself. On by default, as before.</li><li>Changed: the combat potion is no longer spent on a trash pack just because it is about to die. On trash it only goes out with Incarnation or Berserk; the "last 30 seconds" rule now applies to bosses only.</li><li>Changed: the settings panel is reorganized. Potions, healthstone and trinkets now sit together at the top, Heart of the Wild has its own section, and taunt and pull options are grouped under <em>Threat &amp; Pull</em>. <em>Auto Combat Potion</em> is now called <em>Combat Potion - Auto Use</em>, and <em>Auto Heart of the Wild</em> is <em>Heart of the Wild - Auto Use</em>. Your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v12.1.0 · 2026-11-28</span><ul><li>Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.</li></ul></li>
-            <li><span class="rc-ver">v12.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -1089,6 +1089,15 @@
           <p>Every player-facing change, newest first, with the version that shipped it.</p>
         </div>
         <div class="timeline">
+    <div class="day">
+      <div class="day-date"><span>2026-12-23</span></div>
+      <div class="day-entries">
+        <div class="entry bark">
+          <h4><span class="entry-title">Guardian · Mythic+</span> <span class="entry-ver">v13.0.0</span></h4>
+          <ul><li>Fixed: Skull Bash was slow. It waited for the global cooldown and for Simia's spell queue, so a cast could finish before the interrupt went out. It now fires instantly on your target, mouseover and focus, the same as on Feral.</li></ul>
+        </div>
+      </div>
+    </div>
     <div class="day">
       <div class="day-date"><span>2026-12-19</span></div>
       <div class="day-entries">

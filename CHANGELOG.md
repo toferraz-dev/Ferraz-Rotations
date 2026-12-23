@@ -2,6 +2,11 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-23
+
+### Guardian · Mythic+ · v13.0.0
+- Fixed: Skull Bash was slow. It waited for the global cooldown and for Simia's spell queue, so a cast could finish before the interrupt went out. It now fires instantly on your target, mouseover and focus, the same as on Feral.
+
 ## 2026-12-19
 
 ### Guardian · Mythic+ · v12.2.0

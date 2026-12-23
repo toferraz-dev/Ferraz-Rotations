@@ -1,5 +1,5 @@
 
-version: "12.2.0"
+version: "13.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -26,7 +26,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 12.2.0"
+    text: "Last update: 2026-12-23 | Patch: 12.1 | Version: 13.0.0"
 
   hp_legend:
     section: "Info"
@@ -493,9 +493,9 @@ lists:
 
     - call_action_list,name=defensives
 
-    - skull_bash,name="Skull Bash",if=interrupt.target.check
-    - skull_bash.mouseover,name="Skull Bash (Mouseover)",if=interrupt.mouseover.check
-    - skull_bash.focus,name="Skull Bash (Focus)",if=interrupt.focus.check
+    - skull_bash,name="Skull Bash",off_gcd=true,ignore_queue=true,if=interrupt.target.check
+    - skull_bash.mouseover,name="Skull Bash (Mouseover)",off_gcd=true,ignore_queue=true,if=interrupt.mouseover.check
+    - skull_bash.focus,name="Skull Bash (Focus)",off_gcd=true,ignore_queue=true,if=interrupt.focus.check
     - mighty_bash,name="Mighty Bash",if=interrupt.cc.check
     - incapacitating_roar,name="Incapacitating Roar",if=interrupt.stun.aoe.check
     - quaking_palm,name="Quaking Palm",if=interrupt.cc.check
