@@ -1,5 +1,5 @@
 
-version: "16.1.0"
+version: "17.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 16.1.0"
+    text: "Last update: 2026-12-24 | Patch: 12.1 | Version: 17.0.0"
 
   hp_legend:
     section: "Info"
@@ -27,7 +27,7 @@ config:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
-    text: "CYGADBD3hSPCL9Y9gz68WcKvMAAAAAAAAAAAAAAAAAWoMbNjxMDMmFzMzMYYGjZWmZzMzYhlZWGjZGLYYAGbbzMLbzsNbz0MzyMBAAAYhZmZGsZgxMAmZwMDMA"
+    text: "CYGADBD3hSPCL9Y9gz68WcKvMAAAAAAAAAAAAAAAAAWoMbNjxMDMmlZmZmBMDWmZbGzYGLsMjZmZMzGGAMALbjFMNzsMCAAAwGzMzMYzAjZAMzAADA"
 
   # ---- Cooldowns ---------------------------------------------------
   use_trinket_1:
@@ -35,21 +35,21 @@ config:
     section: "Cooldowns"
     type: checkbox
     default: true
-    description: "Use trinket 1 during Incarnation, or when Incarnation is more than 40 s away."
+    description: "Use trinket 1 during Celestial Alignment, or when Celestial Alignment is more than 40 s away."
 
   use_trinket_2:
     label: "Auto Trinket 2"
     section: "Cooldowns"
     type: checkbox
     default: true
-    description: "Use trinket 2 during Incarnation, or when Incarnation is more than 40 s away."
+    description: "Use trinket 2 during Celestial Alignment, or when Celestial Alignment is more than 40 s away."
 
   use_potion:
-    label: "Auto Combat Potion (with Incarnation)"
+    label: "Auto Combat Potion (with Celestial Alignment)"
     section: "Cooldowns"
     type: checkbox
     default: true
-    description: "Use the combat potion during Incarnation, or in the last 30 s of the fight."
+    description: "Use the combat potion during Celestial Alignment, or in the last 30 s of the fight."
 
   # ---- Damage ------------------------------------------------------
   enable_mouseover_dots:
@@ -238,11 +238,8 @@ config:
 
 variables:
   eclipse_down: buff.eclipse_solar.down&buff.eclipse_lunar.down
-  cd_active: buff.celestial_alignment.up|buff.incarnation_chosen_of_elune.up
-
-  # Incarnation replaces Celestial Alignment on this build, and CA's own cooldown is never
-  # used then, so "burst ready" reads the talented spell: Incarnation charges, or CA ready.
-  burst_ready: (talent.incarnation_chosen_of_elune&cooldown.incarnation_chosen_of_elune.charges>0)|(!talent.incarnation_chosen_of_elune&cooldown.celestial_alignment.ready)
+  cd_active: buff.celestial_alignment.up
+  burst_ready: cooldown.celestial_alignment.ready
   opener: var.burst_ready&!var.cd_active
 
   # Bear entry and exit read the same two reasons. 1261872 = HotW Bear morph (+max health, 20s);
@@ -250,11 +247,14 @@ variables:
   panic_bear_ready: "!buff.bear_form.up&((health.pct<=config.frenzied_regen_hp&cooldown.frenzied_regeneration.ready&buff.frenzied_regeneration.down)|(config.hotw_bear_defensive&health.effective.pct<=config.hotw_bear_hp&(cooldown.heart_of_the_wild.ready|buff.1261872.up)))"
   bear_defensive_active: (health.pct<=config.frenzied_regen_hp&(cooldown.frenzied_regeneration.ready|buff.frenzied_regeneration.up))|(config.hotw_bear_defensive&health.effective.pct<=config.hotw_bear_hp&(cooldown.heart_of_the_wild.ready|buff.1261872.up))
 
+# Build: Keeper of the Grove, Celestial Alignment + Convoke the Spirits + Force of Nature + Sunseeker Mushroom.
+# Burst = Force of Nature (treants, opens the Harmony of the Grove window), Celestial Alignment on the next
+# global, Convoke the Spirits inside the window. SimC kotg profile on this build: Wrath is the single-target
+# filler (Starfire only with 3+ targets) and Eclipse is the normal Solar/Lunar pair.
 # Numeric ids where the name also matches a talent passive:
 #   450360 Touch the Cosmos free proc (talent 450356), 279709 Starlord buff (talent 202345),
-#   430589 Atmospheric Exposure debuff (talent 429532).
-# Starweaver: Starsurge can make Starfall free (buff.starweavers_warp), Starfall can make Starsurge
-# free (buff.starweavers_weft). Measured on this build: +4.5% single target, +5.5% at 3 targets.
+#   428735 Harmony of the Grove buff (428731 is the passive talent).
+# Moonfire waits while Harmony of the Grove is up (Treants of the Moon): the treants cast it themselves.
 lists:
   emergency:
     - barkskin,name="Barkskin (Emergency)",range_check=none,off_gcd=true,ignore_queue=true,if=health.pct<=config.emergency_hp
@@ -308,8 +308,8 @@ lists:
     - solar_beam.focus,name="Solar Beam (Focus)",if=interrupt.focus.check
 
   trinkets:
-    - trinket_1,name="Trinket 1",off_gcd=true,ignore_queue=true,delay=150,if=config.use_trinket_1&player.combat&trinket_1.ready&(var.cd_active|cooldown.celestial_alignment.remains>40|cooldown.incarnation_chosen_of_elune.remains>40)
-    - trinket_2,name="Trinket 2",off_gcd=true,ignore_queue=true,delay=150,if=config.use_trinket_2&player.combat&trinket_2.ready&(var.cd_active|cooldown.celestial_alignment.remains>40|cooldown.incarnation_chosen_of_elune.remains>40)
+    - trinket_1,name="Trinket 1",off_gcd=true,ignore_queue=true,delay=150,if=config.use_trinket_1&player.combat&trinket_1.ready&(var.cd_active|cooldown.celestial_alignment.remains>40)
+    - trinket_2,name="Trinket 2",off_gcd=true,ignore_queue=true,delay=150,if=config.use_trinket_2&player.combat&trinket_2.ready&(var.cd_active|cooldown.celestial_alignment.remains>40)
     - combat_potion,name="Combat Potion",off_gcd=true,ignore_queue=true,delay=150,if=config.use_potion&player.combat&combat_potion.ready&(var.cd_active|fight_remains<=30)
 
   defensives:
@@ -328,77 +328,82 @@ lists:
     - thorn_bloom,name="Thorn Bloom",if=group.count(cycle.health.effective.pct<config.thorn_bloom_threshold)>=config.thorn_bloom_members&target.valid&target.enemy&!target.dead&target.range<=40
 
   moving_st:
-    - moonfire,name="Moonfire (Refresh)",if=debuff.moonfire.remains<2|debuff.moonfire.refreshable
+    - moonfire,name="Moonfire (Refresh)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable)&(!talent.treants_of_the_moon|buff.428735.down)
     - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable
-    - starfall,name="Starfall (Warp Proc)",if=buff.starweavers_warp.react
-    - starsurge,name="Starsurge (Proc)",if=buff.450360.react|buff.starweavers_weft.react
+    - starsurge,name="Starsurge (Proc)",if=buff.450360.react
     - starsurge,name="Starsurge (AP Dump)",if=astral_power>60
-    - fury_of_elune,name="Fury of Elune (Moving)"
-    - moonfire,name="Moonfire (Moving Filler)"
     - sunfire,name="Sunfire (Moving Filler)"
+    - moonfire,name="Moonfire (Moving Filler)"
 
   moving_aoe:
     - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable
-    - moonfire,name="Moonfire (Refresh)",if=debuff.moonfire.remains<2|debuff.moonfire.refreshable
-    - starfall,name="Starfall (Proc)",if=buff.450360.react|buff.starweavers_warp.react
+    - moonfire,name="Moonfire (Refresh)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable)&(!talent.treants_of_the_moon|buff.428735.down)
+    - starfall,name="Starfall (Proc)",if=buff.450360.react
     - starfall,name="Starfall (AP Dump)",if=astral_power>50
-    - starsurge,name="Starsurge (Proc under Starfall)",if=buff.starfall.up&(buff.450360.react|buff.starweavers_weft.react)
+    - starsurge,name="Starsurge (Proc under Starfall)",if=buff.starfall.up&buff.450360.react
     - starsurge,name="Starsurge (AP Dump under Starfall)",if=buff.starfall.up&astral_power>60
-    - fury_of_elune,name="Fury of Elune (Moving)",if=!talent.sundered_firmament|debuff.430589.remains<2
     - sunfire,name="Sunfire (Moving Filler)"
     - moonfire,name="Moonfire (Moving Filler)"
 
   st:
-    - moonfire,name="Moonfire (Refresh)",if=debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down
-    - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down
+    - moonfire,name="Moonfire (Refresh)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down)&(!talent.treants_of_the_moon|buff.428735.down)
+    - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down&buff.428735.down
 
+    - solar_eclipse,name="Solar Eclipse",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse",if=var.eclipse_down
-    - fury_of_elune,name="Fury of Elune"
 
-    - starfall,name="Starfall (Warp Proc)",if=buff.starweavers_warp.react
-    - starsurge,name="Starsurge (Proc)",if=buff.450360.react|buff.starweavers_weft.react
+    - force_of_nature,name="Force of Nature (in Celestial Alignment)",if=var.cd_active
+    - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_active&buff.428735.up&(astral_power<40|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
+    - convoke_the_spirits,name="Convoke the Spirits (Fight End)",if=fight_remains<6
 
+    - starsurge,name="Starsurge (Proc)",if=buff.450360.react
     - starsurge,name="Starsurge (In Eclipse)",if=!var.eclipse_down&astral_power>=40
     - starsurge,name="Starsurge (AP Capping)",if=var.eclipse_down&astral_power.deficit<20
 
-    - incarnation_chosen_of_elune,name="Incarnation",global_delay=500,if=!var.cd_active&buff.ascendant_stars.down&(!talent.elunes_guidance|cooldown.lunar_eclipse.charges_fractional<1.5)
-
-    - starfire,name="Starfire (Filler)"
+    - wild_mushroom,name="Sunseeker Mushroom",if=buff.eclipse_solar.up&cooldown.wild_mushroom.charges>=1
+    - starfire,name="Starfire (3+ Targets)",if=enemies.combat.40y>2
+    - wrath,name="Wrath (Filler)"
 
   aoe:
-    - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down
-    - moonfire,name="Moonfire (Refresh)",if=debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down
+    - sunfire,name="Sunfire (Refresh)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down&buff.428735.down
+    - moonfire,name="Moonfire (Refresh)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down)&(!talent.treants_of_the_moon|buff.428735.down)
+    - solar_eclipse,name="Solar Eclipse",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse",if=var.eclipse_down
-    - fury_of_elune,name="Fury of Elune",if=!talent.sundered_firmament|debuff.430589.remains<2
-    - incarnation_chosen_of_elune,name="Incarnation",global_delay=500,if=!var.cd_active&(var.eclipse_down|fight_remains<20)
-    - starfall,name="Starfall (Proc)",if=buff.450360.react|buff.starweavers_warp.react
+    - force_of_nature,name="Force of Nature (in Celestial Alignment)",if=var.cd_active
+    - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_active&buff.428735.up&(astral_power<50|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
+    - convoke_the_spirits,name="Convoke the Spirits (Fight End)",if=fight_remains<6
+    - starfall,name="Starfall (Proc)",if=buff.450360.react
     - starfall,name="Starfall (AP Dump)",if=(astral_power>50)&target.time_to_die>5
-    - starsurge,name="Starsurge (Proc under Starfall)",if=buff.starfall.up&(buff.450360.react|buff.starweavers_weft.react)
+    - starsurge,name="Starsurge (Proc under Starfall)",if=buff.starfall.up&buff.450360.react
     - starsurge,name="Starsurge (AP Dump under Starfall)",if=buff.starfall.up&astral_power>80&buff.279709.stack<3
-    - starfire,name="Starfire (Filler)"
+    - wild_mushroom,name="Sunseeker Mushroom",if=buff.eclipse_solar.up&cooldown.wild_mushroom.charges>=1
+    - starfire,name="Starfire (3+ Targets)",if=enemies.combat.40y>2
+    - wrath,name="Wrath (Filler)"
 
   opener_st:
-    - moonfire,name="Moonfire (Opener)",if=debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down
+    - moonfire,name="Moonfire (Opener)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down)&(!talent.treants_of_the_moon|buff.428735.down)
     - sunfire,name="Sunfire (Opener)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down
+    - solar_eclipse,name="Solar Eclipse (Opener)",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse (Opener)",if=var.eclipse_down
-    - starfall,name="Starfall (Warp Proc)",if=buff.starweavers_warp.react
-    - starsurge,name="Starsurge (Ascendant Stars or Proc)",if=buff.ascendant_stars.up|buff.450360.react|buff.starweavers_weft.react
-    - fury_of_elune,name="Fury of Elune (Opener)"
-    - incarnation_chosen_of_elune,name="Incarnation (Opener)",global_delay=500,if=!var.cd_active
-    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!talent.incarnation_chosen_of_elune&!var.cd_active
+    - wild_mushroom,name="Sunseeker Mushroom (Opener)"
+    - force_of_nature,name="Force of Nature (Opener)",if=!var.cd_active
+    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!var.cd_active&!cooldown.force_of_nature.ready
+    - starsurge,name="Starsurge (Ascendant Stars or Proc)",if=buff.ascendant_stars.up|buff.450360.react
     - starsurge,name="Starsurge (Opener AP Dump)",if=astral_power>80
-    - starfire,name="Starfire (Opener Filler)"
+    - wrath,name="Wrath (Opener Filler)"
 
   opener_aoe:
     - sunfire,name="Sunfire (Opener)",if=debuff.sunfire.refreshable
-    - moonfire,name="Moonfire (Opener)",if=debuff.moonfire.refreshable
-    - fury_of_elune,name="Fury of Elune (Opener)"
-    - incarnation_chosen_of_elune,name="Incarnation (Opener)",global_delay=500,if=!var.cd_active
-    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!talent.incarnation_chosen_of_elune&!var.cd_active
+    - moonfire,name="Moonfire (Opener)",if=debuff.moonfire.refreshable&(!talent.treants_of_the_moon|buff.428735.down)
+    - solar_eclipse,name="Solar Eclipse (Opener)",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse (Opener)",if=var.eclipse_down
-    - starfall,name="Starfall (Opener)",if=astral_power>50|buff.ascendant_stars.up|buff.starweavers_warp.react
+    - wild_mushroom,name="Sunseeker Mushroom (Opener)"
+    - force_of_nature,name="Force of Nature (Opener)",if=!var.cd_active
+    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!var.cd_active&!cooldown.force_of_nature.ready
+    - starfall,name="Starfall (Opener)",if=astral_power>50|buff.ascendant_stars.up
     - starsurge,name="Starsurge (Opener, Ascendant Stars)",if=buff.starfall.up&buff.ascendant_stars.up
-    - starfire,name="Starfire (Opener, Ascendant Stars)",if=buff.ascendant_stars.up
+    - starfire,name="Starfire (Opener)",if=enemies.combat.40y>2
+    - wrath,name="Wrath (Opener)"
 
   main:
     - bear_form,name="Root Cleanse (to Bear)",if=config.root_cleanse&player.rooted&!player.casting&!player.channeling&!buff.bear_form.up
@@ -425,8 +430,7 @@ lists:
 
     - return,if=!target.valid|target.dead|!target.attackable
 
-    - starfire,name="Back to Moonkin (Fluid Form)",if=talent.fluid_form&buff.moonkin_form.down&!var.bear_defensive_active&!player.moving
-    - moonkin_form,name="Back to Moonkin",if=buff.moonkin_form.down&!var.bear_defensive_active&(!talent.fluid_form|player.moving)
+    - moonkin_form,name="Back to Moonkin",if=buff.moonkin_form.down&!var.bear_defensive_active
 
     # Mouseover DoT spreading sits above every damage list. Called only from `aoe` before, it was never
     # reached while moving (moving_aoe ends on unconditional DoT fillers) or during the opener.

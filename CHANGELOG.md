@@ -2,6 +2,15 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-24
+
+### Balance · Raid · v17.0.0
+- New: rebuilt for the Keeper of the Grove build (Celestial Alignment, Convoke the Spirits, Force of Nature, Sunseeker Mushroom). The talent string in the panel is updated.
+- Changed: every burst now runs Force of Nature first, then Celestial Alignment on the next global, and Convoke the Spirits is cast inside the window while the treants' Harmony of the Grove is up.
+- Changed: Wrath is the single target filler and Starfire is only used from three targets. Eclipse is cast whenever neither Eclipse is active, and Sunseeker Mushroom goes out under Solar Eclipse.
+- Changed: Moonfire is no longer refreshed while the treants are out, since they apply it themselves.
+- Removed: all Incarnation, Starweaver, Fury of Elune and Fluid Form logic, which this build no longer has. This build also drops Remove Corruption, so the self-cleanse options do nothing on it.
+
 ## 2026-12-23
 
 ### Guardian · Mythic+ · v13.0.0
