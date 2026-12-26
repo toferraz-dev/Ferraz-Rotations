@@ -33,7 +33,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.c8b6462-win64', 'simc.exe')
+SIMC = os.path.join(ROOT, 'sim', 'tools', 'simc-1210.01.518c670-win64', 'simc.exe')
 PROFILE = os.path.join(ROOT, 'sim', 'Ferraz_balance.simc')
 APL_DIR = os.path.join(ROOT, 'sim', 'apl_balance')
 OUT_DIR = os.path.join(ROOT, 'sim', 'out_balance')
