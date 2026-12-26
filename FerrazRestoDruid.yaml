@@ -1,4 +1,4 @@
-version: "41.1.0"
+version: "41.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -23,7 +23,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 41.1.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 41.2.0"
 
   hp_legend:
     section: "Info"
@@ -263,7 +263,7 @@ config:
     type: slider
     min: 25
     max: 99
-    default: 25
+    default: 30
     description: "Panic Bear + Frenzied Regeneration below this real health."
 
   healthstone_pct:
@@ -272,7 +272,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 50
     description: "Healthstone below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility."
 
   health_potion_pct:
@@ -290,7 +290,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 45
     description: "Real health below which Barkskin, the healthstone and the health potion fire while you are casting. Channels are never cut: during Convoke only Barkskin fires (Convoke allows defensives mid-channel), during Tranquility nothing does. Below it a hardcast may also be cut (see Cut the Cast in an Emergency). Set to 0 to turn it off."
 
   # ---- Mana -------------------------------------------------------

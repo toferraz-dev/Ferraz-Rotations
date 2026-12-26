@@ -1,5 +1,5 @@
 
-version: "17.1.0"
+version: "17.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 17.1.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 17.2.0"
 
   hp_legend:
     section: "Info"
@@ -131,7 +131,7 @@ config:
     section: "Survival"
     type: note
     label: "How to tune"
-    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
+    text: "Defaults are for Mythic+ 20 and higher. Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   barkskin_hp_pct:
     section: "Survival"
@@ -139,7 +139,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 50
+    default: 60
     description: "Barkskin below this real health."
 
   barkskin_dmg_pct:
@@ -148,7 +148,7 @@ config:
     type: slider
     min: 10
     max: 100
-    default: 40
+    default: 50
     description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
   survival_instincts_hp_pct:
@@ -157,7 +157,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 45
     description: "Survival Instincts below this real health."
 
   survival_instincts_dmg_pct:
@@ -175,7 +175,7 @@ config:
     type: slider
     min: 1
     max: 99
-    default: 25
+    default: 30
     description: "Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation."
 
   engine_healthstone:
@@ -184,7 +184,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 50
     description: "Healthstone below this real health."
 
   engine_health_potion:
@@ -193,7 +193,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 25
+    default: 35
     description: "Health potion below this real health."
 
   predatory_swiftness_heal_group_hp_pct:
@@ -202,7 +202,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 50
     description: "Same, in a group. Lower than solo because a healer is covering you."
 
   predatory_swiftness_heal_solo_hp_pct:

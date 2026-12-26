@@ -1,5 +1,5 @@
 
-version: "1.1.0"
+version: "1.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 1480
@@ -27,7 +27,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 1.1.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 1.2.0"
 
   hp_legend:
     section: "Info"
@@ -76,7 +76,7 @@ config:
     section: "Survival"
     type: note
     label: "How to tune"
-    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
+    text: "Defaults are for Mythic+ 20 and higher. Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   blur_hp_pct:
     label: "Blur - HP % (real)"
@@ -84,7 +84,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 35
+    default: 45
     description: "Blur below this real health. Also fires while you channel Void Ray."
 
   blur_dmg_pct:
@@ -93,7 +93,7 @@ config:
     type: slider
     min: 10
     max: 100
-    default: 40
+    default: 50
     description: "Use Blur when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
   darkness_hp_pct:
@@ -102,7 +102,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 30
+    default: 35
     description: "Darkness below this real health. It also protects allies standing in it, so it is kept for real danger."
 
   soul_immolation_hp_pct:
@@ -120,7 +120,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 50
     description: "Healthstone below this real health."
 
   health_potion_pct:
@@ -129,7 +129,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 30
+    default: 35
     description: "Health potion below this real health."
 
   # ---- Utility ----------------------------------------------------

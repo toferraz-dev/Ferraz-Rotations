@@ -213,7 +213,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Restoration</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Wildstalker</span>
-            <span class="spec-meta">Healer · v41.1.0</span>
+            <span class="spec-meta">Healer · v41.2.0</span>
           </span>
         </a>
         <a class="spec-card leaf" href="#resto-raid">
@@ -237,7 +237,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Elune&#x27;s Chosen with Lunar Calling</span>
-            <span class="spec-meta">DPS · v19.2.0</span>
+            <span class="spec-meta">DPS · v20.0.0</span>
           </span>
         </a>
         <a class="spec-card arcane" href="#balance-raid">
@@ -245,7 +245,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Balance</span><span class="badge">Raid</span></span>
             <span class="spec-build">Keeper of the Grove with Celestial Alignment</span>
-            <span class="spec-meta">DPS · v17.1.0</span>
+            <span class="spec-meta">DPS · v18.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-mplus">
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the current Mythic+ meta build: Druid of the Claw with Incarnation: Avatar of Ashamane</span>
-            <span class="spec-meta">DPS · v17.1.0</span>
+            <span class="spec-meta">DPS · v17.2.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -269,7 +269,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Devourer</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">Annihilator with Collapsing Star</span>
-            <span class="spec-meta">DPS · v1.1.0</span>
+            <span class="spec-meta">DPS · v1.2.0</span>
           </span>
         </a>
         </div>
@@ -323,7 +323,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>41.1.0</dd></div>
+              <div><dt>Version</dt><dd>41.2.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-26</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazRestoDruid.yaml" download>FerrazRestoDruid.yaml</a></dd></div>
@@ -331,9 +331,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v41.2.0 · 2026-12-26</span><ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: healthstone at 50% health (was 40), mid-cast emergency 45% (was 40) and Frenzied Regeneration 30% (was 25). Healing thresholds are the same: they already play well in a +20. Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul></li>
             <li><span class="rc-ver">v41.1.0 · 2026-12-26</span><ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Healing</em>, <em>Healing Cooldowns</em>, <em>Trinkets &amp; Potion</em>, <em>Survival</em> and <em>Mana</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v41.0.0 · 2026-12-04</span><ul><li>Changed: the recommended talent build now follows a top player's +22 key (Innervate, Improved Ironbark, Passing Seasons, Thriving Vegetation, Wild Synthesis, Killer Instinct and Harmonious Constitution replace Stonebark, Overgrowth, Verdancy, Tranquil Mind, Astral Influence, Ursine Vigor and Bond with Nature). Copy the new string from the rotation panel.</li><li>Changed: on packs, spare globals go to Starfire instead of refreshing damage-over-time effects: Sunfire is applied when missing and Moonfire is not maintained. Single target and movement work as before. More Starfire means more Dream of Cenarius healing.</li><li>Changed: your own Germination is only refreshed while the group is short of lasting Rejuvenations, freeing globals for damage and healing others.</li><li>Changed: out of combat, Symbiotic Relationship on the tank can be tried again after 1 second instead of 10.</li></ul></li>
-            <li><span class="rc-ver">v40.1.0 · 2026-11-14</span><ul><li>Internal: uses the current Simia name for "this party member is you". No change in behavior.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -379,10 +379,10 @@
           <div class="set-group">
             <h5>Survival</h5>
             <div class="set-row"><span class="set-label">Barkskin - Predicted HP % (effective)</span><span class="set-default">60</span><span class="set-desc">Use Barkskin when your current effective health minus the biggest predicted incoming hit (health.effective.pct-incoming.pct) would put you at or below this HP%. Example: at 90% HP with a hit predicted to take 30%, that's 60% projected - set this to 40 and it won't fire yet; set it to 60+ and it will.</span></div>
-            <div class="set-row"><span class="set-label">Frenzied Regeneration - HP % (real)</span><span class="set-default">25</span><span class="set-desc">Panic Bear + Frenzied Regeneration below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Healthstone below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility.</span></div>
+            <div class="set-row"><span class="set-label">Frenzied Regeneration - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Panic Bear + Frenzied Regeneration below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Healthstone below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility.</span></div>
             <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Health potion below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility.</span></div>
-            <div class="set-row"><span class="set-label">Emergency HP % (mid-cast, real)</span><span class="set-default">40</span><span class="set-desc">Real health below which Barkskin, the healthstone and the health potion fire while you are casting. Channels are never cut: during Convoke only Barkskin fires (Convoke allows defensives mid-channel), during Tranquility nothing does. Below it a hardcast may also be cut (see Cut the Cast in an Emergency). Set to 0 to turn it off.</span></div>
+            <div class="set-row"><span class="set-label">Emergency HP % (mid-cast, real)</span><span class="set-default">45</span><span class="set-desc">Real health below which Barkskin, the healthstone and the health potion fire while you are casting. Channels are never cut: during Convoke only Barkskin fires (Convoke allows defensives mid-channel), during Tranquility nothing does. Below it a hardcast may also be cut (see Cut the Cast in an Emergency). Set to 0 to turn it off.</span></div>
           </div>
           <div class="set-group">
             <h5>Mana</h5>
@@ -673,7 +673,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>19.2.0</dd></div>
+              <div><dt>Version</dt><dd>20.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-26</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalance.yaml" download>FerrazBalance.yaml</a></dd></div>
@@ -681,9 +681,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v20.0.0 · 2026-12-26</span><ul><li>Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.</li><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 50% predicted health (was 40), Frenzied Regeneration 35% (was 30), healthstone 50% (was 40), health potion 35% (was 25), mid-cast emergency 45% (was 35) and the Heart of the Wild party heal 45% (was 35). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul></li>
             <li><span class="rc-ver">v19.2.0 · 2026-12-26</span><ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Burst &amp; Trinkets</em> and <em>Survival</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v19.1.0 · 2026-11-28</span><ul><li>Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.</li></ul></li>
-            <li><span class="rc-ver">v19.0.0 · 2026-11-28</span><ul><li>Fixed: Heartstop Poison (Murder Row) was never cleansed from you. Simia's rule for it (wait for 4 stacks) only works when the rotation scans the group, so the self-only cleanse never saw it. It now has its own line and is removed from you at 4 stacks, same as a healer would.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -711,17 +711,17 @@
           <div class="set-group">
             <h5>Survival</h5>
             <div class="set-row"><span class="set-label">Barkskin - HP % (real)</span><span class="set-default">60</span><span class="set-desc">Barkskin below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Barkskin - Predicted HP % (effective)</span><span class="set-default">40</span><span class="set-desc">Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%.</span></div>
-            <div class="set-row"><span class="set-label">Frenzied Regeneration - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Panic Bear + Frenzied Regeneration below this real health, when Frenzied Regeneration is ready. The rotation stays in Bear while the heal ticks, then goes back to Moonkin.</span></div>
-            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Healthstone below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">25</span><span class="set-desc">Health potion below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Emergency HP % (mid-cast, real)</span><span class="set-default">35</span><span class="set-desc">Real health below which Barkskin, the healthstone and the health potion may fire while you are casting. The rotation normally does nothing mid-cast. Set to 0 to turn it off.</span></div>
+            <div class="set-row"><span class="set-label">Barkskin - Predicted HP % (effective)</span><span class="set-default">50</span><span class="set-desc">Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%.</span></div>
+            <div class="set-row"><span class="set-label">Frenzied Regeneration - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Panic Bear + Frenzied Regeneration below this real health, when Frenzied Regeneration is ready. The rotation stays in Bear while the heal ticks, then goes back to Moonkin.</span></div>
+            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Healthstone below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Health potion below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Emergency HP % (mid-cast, real)</span><span class="set-default">45</span><span class="set-desc">Real health below which Barkskin, the healthstone and the health potion may fire while you are casting. The rotation normally does nothing mid-cast. Set to 0 to turn it off.</span></div>
             <div class="set-row"><span class="set-label">Cut the Cast in an Emergency</span><span class="set-default">On</span><span class="set-desc">Below the Emergency HP, end the current cast only when Panic Bear is about to fire (at or below Frenzied Regen HP with Frenzied Regeneration ready). Barkskin and the consumables are off-GCD and never need it. Channels are never cut.</span></div>
           </div>
           <div class="set-group">
             <h5>Group Support</h5>
             <div class="set-row"><span class="set-label">HotW Party Heal - Auto Use (Moonkin)</span><span class="set-default">On</span><span class="set-desc">Press Heart of the Wild in Moonkin Form when a party member drops below the HP% below. It lands a healing HoT on all five players and costs no form change.</span></div>
-            <div class="set-row"><span class="set-label">HotW Party Heal - HP % (effective)</span><span class="set-default">35</span><span class="set-desc">Heart of the Wild party heal once any party member is below this effective health.</span></div>
+            <div class="set-row"><span class="set-label">HotW Party Heal - HP % (effective)</span><span class="set-default">45</span><span class="set-desc">Heart of the Wild party heal once any party member is below this effective health.</span></div>
             <div class="set-row"><span class="set-label">Thorn Bloom (Racial) - HP % (effective)</span><span class="set-default">75</span><span class="set-desc">Members counted for Thorn Bloom must be below this effective health.</span></div>
             <div class="set-row"><span class="set-label">Thorn Bloom (Racial) - Min Members</span><span class="set-default">2</span><span class="set-desc">Thorn Bloom once this many members are below the Thorn Bloom (Racial) - HP %.</span></div>
           </div>
@@ -772,7 +772,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>17.1.0</dd></div>
+              <div><dt>Version</dt><dd>18.0.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-26</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazBalanceRaid.yaml" download>FerrazBalanceRaid.yaml</a></dd></div>
@@ -780,9 +780,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v18.0.0 · 2026-12-26</span><ul><li>Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.</li></ul></li>
             <li><span class="rc-ver">v17.1.0 · 2026-12-26</span><ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Burst &amp; Trinkets</em> and <em>Survival</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v17.0.0 · 2026-12-24</span><ul><li>New: rebuilt for the Keeper of the Grove build (Celestial Alignment, Convoke the Spirits, Force of Nature, Sunseeker Mushroom). The talent string in the panel is updated.</li><li>Changed: every burst now runs Force of Nature first, then Celestial Alignment on the next global, and Convoke the Spirits is cast inside the window while the treants' Harmony of the Grove is up.</li><li>Changed: Wrath is the single target filler and Starfire is only used from three targets. Eclipse is cast whenever neither Eclipse is active, and Sunseeker Mushroom goes out under Solar Eclipse.</li><li>Changed: Moonfire is no longer refreshed while the treants are out, since they apply it themselves.</li><li>Removed: all Incarnation, Starweaver, Fury of Elune and Fluid Form logic, which this build no longer has. This build also drops Remove Corruption, so the self-cleanse options do nothing on it.</li></ul></li>
-            <li><span class="rc-ver">v16.1.0 · 2026-11-28</span><ul><li>Changed: Heartstop Poison (Murder Row) is now cleansed from you at 3 stacks instead of 4.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -862,7 +862,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>17.1.0</dd></div>
+              <div><dt>Version</dt><dd>17.2.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-26</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
@@ -870,9 +870,9 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v17.2.0 · 2026-12-26</span><ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 60% health (was 50) and 50% predicted (was 40), Survival Instincts 45% (was 40), panic Bear Form 30% (was 25), healthstone 50% (was 40), health potion 35% (was 25) and the free Predatory Swiftness Regrowth in a group 50% (was 40). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul></li>
             <li><span class="rc-ver">v17.1.0 · 2026-12-26</span><ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Burst &amp; Trinkets</em> and <em>Survival</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v17.0.0 · 2026-12-19</span><ul><li>New: the burst waits until you stop. With <em>Auto Burst</em> on, Tiger's Fury, your trinkets, the combat potion and Incarnation are held until you have stood still in melee for <em>Burst - Min Seconds Standing Still</em> (default 1 second). Keep moving to save the burst, stop to let it go. Once Incarnation is up nothing waits, and Tiger's Fury between bursts is not held. Set the slider to 0 to burst while moving, as before.</li><li>Changed: with that slider on, trinkets and the combat potion go out at most 1 second before Incarnation instead of 5, so they are not spent if you start moving again.</li><li>Removed: the rotation now supports only the recommended build. Convoke the Spirits, Wildstalker, Lunar Inspiration, Panther's Guile, Chomp and the plain Feral Frenzy are no longer handled, and the three Convoke settings are gone from the panel. Nothing changes on the recommended build.</li></ul></li>
-            <li><span class="rc-ver">v16.0.0 · 2026-12-19</span><ul><li>Fixed: Ravage was often skipped. The rotation pressed it at the wrong moment, during the global cooldown, so the press failed and Shred took the global instead, leaving the Ravage proc and free Ferocious Bites sitting unused. Ravage now goes out like any other finisher.</li><li>Changed: with <em>Auto Burst</em> on, Incarnation (or Berserk) now opens together with Tiger's Fury and your on-use trinket. If the trinket comes back within <em>Burst - Wait For Trinket</em> seconds (new slider, default 10), the burst and Tiger's Fury wait for it; a trinket further away is not waited for. Set the slider to 0 to never wait.</li><li>Fixed: Tiger's Fury is no longer pressed on a flat 30-second cycle by its last-resort line, so it is ready when Incarnation comes back instead of sitting on cooldown.</li><li>Changed: trinkets and the combat potion only go out in the seconds before the burst when Tiger's Fury will be ready for it too.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -897,14 +897,14 @@
           </div>
           <div class="set-group">
             <h5>Survival</h5>
-            <div class="set-row"><span class="set-label">Barkskin - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Barkskin below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Barkskin - Predicted HP % (effective)</span><span class="set-default">40</span><span class="set-desc">Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %.</span></div>
-            <div class="set-row"><span class="set-label">Survival Instincts - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Survival Instincts below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Barkskin - HP % (real)</span><span class="set-default">60</span><span class="set-desc">Barkskin below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Barkskin - Predicted HP % (effective)</span><span class="set-default">50</span><span class="set-desc">Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %.</span></div>
+            <div class="set-row"><span class="set-label">Survival Instincts - HP % (real)</span><span class="set-default">45</span><span class="set-desc">Survival Instincts below this real health.</span></div>
             <div class="set-row"><span class="set-label">Survival Instincts - Predicted HP % (effective)</span><span class="set-default">40</span><span class="set-desc">Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %.</span></div>
-            <div class="set-row"><span class="set-label">Panic Bear Form - HP % (real)</span><span class="set-default">25</span><span class="set-desc">Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation.</span></div>
-            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Healthstone below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">25</span><span class="set-desc">Health potion below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - Group HP % (real)</span><span class="set-default">40</span><span class="set-desc">Same, in a group. Lower than solo because a healer is covering you.</span></div>
+            <div class="set-row"><span class="set-label">Panic Bear Form - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation.</span></div>
+            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Healthstone below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Health potion below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - Group HP % (real)</span><span class="set-default">50</span><span class="set-desc">Same, in a group. Lower than solo because a healer is covering you.</span></div>
             <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - Solo HP % (real)</span><span class="set-default">80</span><span class="set-desc">Spend a Predatory Swiftness proc on an instant Regrowth on yourself below this real health while solo.</span></div>
             <div class="set-row"><span class="set-label">Regrowth - Out of Combat HP % (real)</span><span class="set-default">60</span><span class="set-desc">Hardcast Regrowth on yourself out of combat below this real health.</span></div>
           </div>
@@ -1043,7 +1043,7 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>1.1.0</dd></div>
+              <div><dt>Version</dt><dd>1.2.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-26</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazDevourer.yaml" download>FerrazDevourer.yaml</a></dd></div>
@@ -1051,6 +1051,7 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v1.2.0 · 2026-12-26</span><ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Blur at 45% health (was 35) and 50% predicted (was 40), Darkness 35% (was 30), healthstone 50% (was 40) and health potion 35% (was 30). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul></li>
             <li><span class="rc-ver">v1.1.0 · 2026-12-26</span><ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Burst &amp; Trinkets</em> and <em>Survival</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul></li>
             <li><span class="rc-ver">v1.0.0 · 2026-10-23</span><ul><li>New rotation: Devourer Demon Hunter for Mythic+, on the meta Annihilator build.</li><li>Follows the current SimulationCraft priority: Void Metamorphosis as soon as it is ready, Collapsing Star and Void Ray inside it, Reap only on a full load of souls, Voidfall spent at 3 stacks.</li><li>Never cuts the Void Ray channel or the Collapsing Star cast, and never starts either while moving.</li><li>Predictive Blur, Darkness and Soul Immolation for defense; Disrupt on target, mouseover and focus; Consume Magic purge.</li></ul></li>
             </ul>
@@ -1069,12 +1070,12 @@
           </div>
           <div class="set-group">
             <h5>Survival</h5>
-            <div class="set-row"><span class="set-label">Blur - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Blur below this real health. Also fires while you channel Void Ray.</span></div>
-            <div class="set-row"><span class="set-label">Blur - Predicted HP % (effective)</span><span class="set-default">40</span><span class="set-desc">Use Blur when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %.</span></div>
-            <div class="set-row"><span class="set-label">Darkness - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Darkness below this real health. It also protects allies standing in it, so it is kept for real danger.</span></div>
+            <div class="set-row"><span class="set-label">Blur - HP % (real)</span><span class="set-default">45</span><span class="set-desc">Blur below this real health. Also fires while you channel Void Ray.</span></div>
+            <div class="set-row"><span class="set-label">Blur - Predicted HP % (effective)</span><span class="set-default">50</span><span class="set-desc">Use Blur when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %.</span></div>
+            <div class="set-row"><span class="set-label">Darkness - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Darkness below this real health. It also protects allies standing in it, so it is kept for real danger.</span></div>
             <div class="set-row"><span class="set-label">Soul Immolation Heal - HP % (real)</span><span class="set-default">45</span><span class="set-desc">Soul Immolation heals a large part of your health over 5 s. Below this real health it is used as a heal, whatever the damage setting above.</span></div>
-            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Healthstone below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Health potion below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Healthstone below this real health.</span></div>
+            <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Health potion below this real health.</span></div>
           </div>
           <div class="set-group">
             <h5>Utility</h5>
@@ -1104,6 +1105,26 @@
     <div class="day">
       <div class="day-date"><span>2026-12-26</span></div>
       <div class="day-entries">
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Raid</span> <span class="entry-ver">v18.0.0</span></h4>
+          <ul><li>Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.</li></ul>
+        </div>
+        <div class="entry arcane">
+          <h4><span class="entry-title">Balance · Mythic+</span> <span class="entry-ver">v20.0.0</span></h4>
+          <ul><li>Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.</li><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 50% predicted health (was 40), Frenzied Regeneration 35% (was 30), healthstone 50% (was 40), health potion 35% (was 25), mid-cast emergency 45% (was 35) and the Heart of the Wild party heal 45% (was 35). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul>
+        </div>
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v17.2.0</span></h4>
+          <ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 60% health (was 50) and 50% predicted (was 40), Survival Instincts 45% (was 40), panic Bear Form 30% (was 25), healthstone 50% (was 40), health potion 35% (was 25) and the free Predatory Swiftness Regrowth in a group 50% (was 40). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul>
+        </div>
+        <div class="entry leaf">
+          <h4><span class="entry-title">Restoration · Mythic+</span> <span class="entry-ver">v41.2.0</span></h4>
+          <ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: healthstone at 50% health (was 40), mid-cast emergency 45% (was 40) and Frenzied Regeneration 30% (was 25). Healing thresholds are the same: they already play well in a +20. Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul>
+        </div>
+        <div class="entry void">
+          <h4><span class="entry-title">Devourer · Mythic+</span> <span class="entry-ver">v1.2.0</span></h4>
+          <ul><li>Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Blur at 45% health (was 35) and 50% predicted (was 40), Darkness 35% (was 30), healthstone 50% (was 40) and health potion 35% (was 30). Settings you already saved are kept, so reset them in the panel to get the new values.</li></ul>
+        </div>
         <div class="entry arcane">
           <h4><span class="entry-title">Balance · Mythic+</span> <span class="entry-ver">v19.2.0</span></h4>
           <ul><li>Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: <em>Burst &amp; Trinkets</em> and <em>Survival</em> come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.</li></ul>

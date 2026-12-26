@@ -4,6 +4,22 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-26
 
+### Balance · Raid · v18.0.0
+- Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.
+
+### Balance · Mythic+ · v20.0.0
+- Fixed: Barkskin waited for the global cooldown on a predicted hit or at low health. It now goes out instantly between casts, in the middle of a global if needed.
+- Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 50% predicted health (was 40), Frenzied Regeneration 35% (was 30), healthstone 50% (was 40), health potion 35% (was 25), mid-cast emergency 45% (was 35) and the Heart of the Wild party heal 45% (was 35). Settings you already saved are kept, so reset them in the panel to get the new values.
+
+### Feral · Mythic+ · v17.2.0
+- Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Barkskin at 60% health (was 50) and 50% predicted (was 40), Survival Instincts 45% (was 40), panic Bear Form 30% (was 25), healthstone 50% (was 40), health potion 35% (was 25) and the free Predatory Swiftness Regrowth in a group 50% (was 40). Settings you already saved are kept, so reset them in the panel to get the new values.
+
+### Restoration · Mythic+ · v41.2.0
+- Changed: the default survival settings are now tuned for Mythic+ 20 and higher: healthstone at 50% health (was 40), mid-cast emergency 45% (was 40) and Frenzied Regeneration 30% (was 25). Healing thresholds are the same: they already play well in a +20. Settings you already saved are kept, so reset them in the panel to get the new values.
+
+### Devourer · Mythic+ · v1.2.0
+- Changed: the default survival settings are now tuned for Mythic+ 20 and higher: Blur at 45% health (was 35) and 50% predicted (was 40), Darkness 35% (was 30), healthstone 50% (was 40) and health potion 35% (was 30). Settings you already saved are kept, so reset them in the panel to get the new values.
+
 ### Balance · Mythic+ · v19.2.0
 - Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
 

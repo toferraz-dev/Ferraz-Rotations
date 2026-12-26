@@ -1,5 +1,5 @@
 
-version: "17.1.0"
+version: "18.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 17.1.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 18.0.0"
 
   hp_legend:
     section: "Info"
@@ -320,7 +320,7 @@ lists:
     - combat_potion,name="Combat Potion",off_gcd=true,ignore_queue=true,delay=150,if=config.use_potion&player.combat&combat_potion.ready&(var.cd_active|fight_remains<=30)
 
   defensives:
-    - barkskin,range_check=none,name="Barkskin (predicted)",if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
+    - barkskin,name="Barkskin (predicted)",range_check=none,off_gcd=true,ignore_queue=true,if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
 
     - bear_form,name="Panic Bear Form",if=var.panic_bear_ready
 
@@ -328,7 +328,7 @@ lists:
     - 1261872,name="HotW (Bear morph)",range_check=none,ignore_cds_toggle=true,if=config.hotw_bear_defensive&buff.bear_form.up&health.effective.pct<=config.hotw_bear_hp&!buff.1261872.up
 
     - frenzied_regeneration,name="Frenzied Regeneration",if=buff.bear_form.up&health.pct<=config.frenzied_regen_hp&buff.frenzied_regeneration.down
-    - barkskin,range_check=none,name="Barkskin (low HP)",if=health.pct<=config.barkskin_hp
+    - barkskin,name="Barkskin (low HP)",range_check=none,off_gcd=true,ignore_queue=true,if=health.pct<=config.barkskin_hp
 
   heal_support:
     - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10

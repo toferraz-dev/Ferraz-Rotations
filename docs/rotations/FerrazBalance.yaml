@@ -1,5 +1,5 @@
 
-version: "19.2.0"
+version: "20.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -18,7 +18,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 19.2.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 20.0.0"
 
   hp_legend:
     section: "Info"
@@ -125,7 +125,7 @@ config:
     section: "Survival"
     type: note
     label: "How to tune"
-    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
+    text: "Defaults are for Mythic+ 20 and higher. Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   barkskin_hp:
     label: "Barkskin - HP % (real)"
@@ -142,7 +142,7 @@ config:
     type: slider
     min: 10
     max: 100
-    default: 40
+    default: 50
     description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%."
 
   frenzied_regen_hp:
@@ -151,7 +151,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 30
+    default: 35
     description: "Panic Bear + Frenzied Regeneration below this real health, when Frenzied Regeneration is ready. The rotation stays in Bear while the heal ticks, then goes back to Moonkin."
 
   engine_healthstone:
@@ -160,7 +160,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 50
     description: "Healthstone below this real health."
 
   engine_health_potion:
@@ -169,7 +169,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 25
+    default: 35
     description: "Health potion below this real health."
 
   emergency_hp:
@@ -178,7 +178,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 35
+    default: 45
     description: "Real health below which Barkskin, the healthstone and the health potion may fire while you are casting. The rotation normally does nothing mid-cast. Set to 0 to turn it off."
 
   emergency_stop_casting:
@@ -202,7 +202,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 35
+    default: 45
     description: "Heart of the Wild party heal once any party member is below this effective health."
 
   thorn_bloom_threshold:
@@ -394,7 +394,7 @@ lists:
     - soothe,name="Soothe (Enrage)",if=config.auto_purge_enrage&target.purgeable.enrage
 
   defensives:
-    - barkskin,range_check=none,name="Barkskin (predicted)",if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
+    - barkskin,name="Barkskin (predicted)",range_check=none,off_gcd=true,ignore_queue=true,if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
 
 
     - bear_form,name="Panic Bear Form",if=var.panic_bear_ready
@@ -402,7 +402,7 @@ lists:
     - heart_of_the_wild,name="HotW (Party Heal)",range_check=none,ignore_cds_toggle=true,if=config.hotw_party_heal&buff.moonkin_form.up&group.count(cycle.health.effective.pct<config.hotw_hp)>=1
 
     - frenzied_regeneration,name="Frenzied Regeneration",if=buff.bear_form.up&health.pct<=config.frenzied_regen_hp&buff.frenzied_regeneration.down
-    - barkskin,range_check=none,name="Barkskin (low HP)",if=health.pct<=config.barkskin_hp
+    - barkskin,name="Barkskin (low HP)",range_check=none,off_gcd=true,ignore_queue=true,if=health.pct<=config.barkskin_hp
 
 
   heal_support:
