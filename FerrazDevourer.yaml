@@ -1,5 +1,5 @@
 
-version: "1.0.0"
+version: "1.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 1480
@@ -22,11 +22,12 @@ spell_overrides:
   void_ray: "!player.moving"
 
 config:
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-10-23 | Patch: 12.1 | Version: 1.0.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 1.1.0"
 
   hp_legend:
     section: "Info"
@@ -34,61 +35,70 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. real HP = actual health only, used for emergencies, defensives and consumables."
 
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CgcBAAAAAAAAAAAAAAAAAAAAAAA2mxMzMzYmxwMAAAAAAALGz2gZAAAAAAAAYGzwMzMzMzMzMMziZMWkFmZmZ2abmZGADDABegxMMmB"
 
+  # ---- Burst & Trinkets -------------------------------------------
   use_trinket_1:
-    label: "Auto Trinket 1 (with Void Metamorphosis)"
-    section: "Cooldowns"
+    label: "Trinket 1 - Auto Use (with Void Metamorphosis)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 1 during Void Metamorphosis, or in the last 30 s of the fight."
 
   use_trinket_2:
-    label: "Auto Trinket 2 (with Void Metamorphosis)"
-    section: "Cooldowns"
+    label: "Trinket 2 - Auto Use (with Void Metamorphosis)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 2 during Void Metamorphosis, or in the last 30 s of the fight."
 
   use_potion:
-    label: "Auto Combat Potion (with Void Metamorphosis)"
-    section: "Cooldowns"
+    label: "Combat Potion - Auto Use (with Void Metamorphosis)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use the combat potion during Void Metamorphosis, or in the last 30 s of the fight."
 
   soul_immolation_on_cd:
     label: "Soul Immolation on Cooldown"
-    section: "Cooldowns"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "ON: Soul Immolation is used for damage, Fury and souls whenever it is ready outside Void Metamorphosis and as Void Metamorphosis runs out (the SimulationCraft priority). OFF: it is kept for the low-health heal below and for the end of Void Metamorphosis only."
 
-  blur_dmg_pct:
-    label: "Blur - Predicted HP % Remaining (effective)"
-    section: "Defensives"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Blur when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+  # ---- Survival ---------------------------------------------------
+  tuning_note:
+    section: "Survival"
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   blur_hp_pct:
-    label: "Blur HP % (real HP)"
-    section: "Defensives"
+    label: "Blur - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 35
     description: "Blur below this real health. Also fires while you channel Void Ray."
 
+  blur_dmg_pct:
+    label: "Blur - Predicted HP % (effective)"
+    section: "Survival"
+    type: slider
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Blur when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+
   darkness_hp_pct:
-    label: "Darkness HP % (real HP)"
-    section: "Defensives"
+    label: "Darkness - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -96,8 +106,8 @@ config:
     description: "Darkness below this real health. It also protects allies standing in it, so it is kept for real danger."
 
   soul_immolation_hp_pct:
-    label: "Soul Immolation Heal HP % (real HP)"
-    section: "Defensives"
+    label: "Soul Immolation Heal - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -105,8 +115,8 @@ config:
     description: "Soul Immolation heals a large part of your health over 5 s. Below this real health it is used as a heal, whatever the damage setting above."
 
   healthstone_pct:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -114,14 +124,15 @@ config:
     description: "Healthstone below this real health."
 
   health_potion_pct:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 30
     description: "Health potion below this real health."
 
+  # ---- Utility ----------------------------------------------------
   auto_purge:
     label: "Consume Magic (Purge Target)"
     section: "Utility"
@@ -136,6 +147,7 @@ config:
     default: true
     description: "Use Sigil of Misery when several enemies are casting something that should be stopped. Its effect lands after a short delay."
 
+  # ---- Engine -----------------------------------------------------
   auto_target:
     label: "Auto Target"
     section: "Engine"
@@ -157,6 +169,7 @@ config:
     default: true
     description: "Loot corpses in reach out of combat."
 
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button

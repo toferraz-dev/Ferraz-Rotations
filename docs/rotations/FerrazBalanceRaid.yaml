@@ -1,5 +1,5 @@
 
-version: "17.0.0"
+version: "17.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -9,12 +9,12 @@ description: |
 entry: main
 
 config:
-  # ---- Info --------------------------------------------------------
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-24 | Patch: 12.1 | Version: 17.0.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 17.1.0"
 
   hp_legend:
     section: "Info"
@@ -22,36 +22,36 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. Good for 'does this still need healing'. real HP = actual health only, used for emergencies, defensives and consumables."
 
-  # ---- Talents -----------------------------------------------------
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CYGADBD3hSPCL9Y9gz68WcKvMAAAAAAAAAAAAAAAAAWoMbNjxMDMmlZmZmBMDWmZbGzYGLsMjZmZMzGGAMALbjFMNzsMCAAAwGzMzMYzAjZAMzAADA"
 
-  # ---- Cooldowns ---------------------------------------------------
+  # ---- Burst & Trinkets -------------------------------------------
   use_trinket_1:
-    label: "Auto Trinket 1"
-    section: "Cooldowns"
+    label: "Trinket 1 - Auto Use"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 1 during Celestial Alignment, or when Celestial Alignment is more than 40 s away."
 
   use_trinket_2:
-    label: "Auto Trinket 2"
-    section: "Cooldowns"
+    label: "Trinket 2 - Auto Use"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 2 during Celestial Alignment, or when Celestial Alignment is more than 40 s away."
 
   use_potion:
-    label: "Auto Combat Potion (with Celestial Alignment)"
-    section: "Cooldowns"
+    label: "Combat Potion - Auto Use (with Celestial Alignment)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use the combat potion during Celestial Alignment, or in the last 30 s of the fight."
 
-  # ---- Damage ------------------------------------------------------
+  # ---- Damage -----------------------------------------------------
   enable_mouseover_dots:
     label: "Spread DoTs on Mouseover"
     section: "Damage"
@@ -59,28 +59,34 @@ config:
     default: true
     description: "Suggests Moonfire/Sunfire on the unit under your mouse while it is missing the DoT. Does nothing on single target."
 
-  # ---- Defensives --------------------------------------------------
-  barkskin_dmg_pct:
-    label: "Barkskin - Predicted HP % Remaining (effective)"
-    section: "Defensives"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%."
+  # ---- Survival ---------------------------------------------------
+  tuning_note:
+    section: "Survival"
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   barkskin_hp:
-    label: "Barkskin HP % (real HP)"
-    section: "Defensives"
+    label: "Barkskin - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 60
     description: "Barkskin below this real health."
 
+  barkskin_dmg_pct:
+    label: "Barkskin - Predicted HP % (effective)"
+    section: "Survival"
+    type: slider
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%."
+
   frenzied_regen_hp:
-    label: "Frenzied Regen HP % (real HP)"
-    section: "Defensives"
+    label: "Frenzied Regeneration - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -88,24 +94,42 @@ config:
     description: "Panic Bear + Frenzied Regeneration below this real health, when Frenzied Regeneration is ready. The rotation stays in Bear while the heal ticks, then goes back to Moonkin."
 
   hotw_bear_defensive:
-    label: "HotW in Bear Form (Defensive)"
-    section: "Defensives"
+    label: "HotW Bear Defensive - Auto Use"
+    section: "Survival"
     type: checkbox
     default: true
     description: "In the emergency Bear Form window, press Heart of the Wild before Frenzied Regeneration. Stamina lands first, so the heal arrives on a bigger health pool."
 
   hotw_bear_hp:
-    label: "HotW Bear Defensive HP % (effective)"
-    section: "Defensives"
+    label: "HotW Bear Defensive - HP % (effective)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 35
     description: "Effective health below which the rotation shifts to Bear for the Heart of the Wild max-health morph."
 
+  engine_healthstone:
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "Healthstone below this real health."
+
+  engine_health_potion:
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
+    type: slider
+    min: 0
+    max: 100
+    default: 25
+    description: "Health potion below this real health."
+
   emergency_hp:
-    label: "Emergency HP % (mid-cast, real HP)"
-    section: "Defensives"
+    label: "Emergency HP % (mid-cast, real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -114,39 +138,14 @@ config:
 
   emergency_stop_casting:
     label: "Cut the Cast in an Emergency"
-    section: "Defensives"
+    section: "Survival"
     type: checkbox
     default: true
     description: "Below the Emergency HP, end the current cast only when Panic Bear is about to fire, for Frenzied Regeneration or the HotW morph. Barkskin and the consumables are off-GCD and never need it. Channels are never cut."
 
-  engine_healthstone:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
-    type: slider
-    min: 0
-    max: 100
-    default: 40
-    description: "Healthstone below this real health."
-
-  engine_health_potion:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
-    type: slider
-    min: 0
-    max: 100
-    default: 25
-    description: "Health potion below this real health."
-
-  root_cleanse:
-    label: "Break Roots by Shapeshifting"
-    section: "Defensives"
-    type: checkbox
-    default: true
-    description: "Shift to Bear and back to Moonkin to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish."
-
-  # ---- Group Support -----------------------------------------------
+  # ---- Group Support ----------------------------------------------
   thorn_bloom_threshold:
-    label: "Thorn Bloom (Racial) HP % (effective)"
+    label: "Thorn Bloom (Racial) - HP % (effective)"
     section: "Group Support"
     type: slider
     min: 25
@@ -161,16 +160,9 @@ config:
     min: 1
     max: 4
     default: 2
-    description: "Thorn Bloom once this many members are below the Thorn Bloom HP %."
+    description: "Thorn Bloom once this many members are below the Thorn Bloom (Racial) - HP %."
 
-  # ---- Dispels -----------------------------------------------------
-  engine_affix_devour:
-    label: "Dispel Devouring Rift (Affix)"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Remove Corruption on Devouring Rift (440313), you first."
-
+  # ---- Dispels ----------------------------------------------------
   auto_purge_enrage:
     label: "Soothe Enrage (Target)"
     section: "Dispels"
@@ -185,7 +177,36 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. This is an independent switch: turning Soothe Enrage off does not disable it. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  # ---- Engine ------------------------------------------------------
+  engine_affix_devour:
+    label: "Dispel Devouring Rift (Affix)"
+    section: "Dispels"
+    type: checkbox
+    default: true
+    description: "Remove Corruption on Devouring Rift (440313), you first."
+
+  # ---- Utility ----------------------------------------------------
+  root_cleanse:
+    label: "Break Roots by Shapeshifting"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Shift to Bear and back to Moonkin to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish."
+
+  engine_auto_brez:
+    label: "Rebirth on Mouseover (in combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form."
+
+  engine_auto_rez:
+    label: "Revive on Mouseover (out of combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Revive the dead ally under your mouse out of combat."
+
+  # ---- Engine -----------------------------------------------------
   engine_auto_target:
     label: "Auto Target (Ranged)"
     section: "Engine"
@@ -199,20 +220,6 @@ config:
         value: 2
     default: [0, 1]
     description: "When to pick a new enemy automatically, within 40 yd."
-
-  engine_auto_brez:
-    label: "Rebirth on Mouseover (in combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form."
-
-  engine_auto_rez:
-    label: "Revive on Mouseover (out of combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Revive the dead ally under your mouse out of combat."
 
   engine_loot_nearby:
     label: "Loot Nearby Corpses"
@@ -228,7 +235,7 @@ config:
     default: false
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
-  # ---- Help --------------------------------------------------------
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button

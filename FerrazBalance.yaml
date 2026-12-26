@@ -1,5 +1,5 @@
 
-version: "19.1.0"
+version: "19.2.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -13,12 +13,12 @@ spell_overrides:
   lunar_eclipse: "buff.eclipse_lunar.down"
 
 config:
-  # ---- Info --------------------------------------------------------
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 19.1.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 19.2.0"
 
   hp_legend:
     section: "Info"
@@ -26,92 +26,92 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. Good for 'does this still need healing'. real HP = actual health only, used for emergencies, defensives and consumables."
 
-  # ---- Talents -----------------------------------------------------
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CYGADBD3hSPCL9Y9gz68WcKvMAAAAAAAAAAAAAAAAAWoMbNjxMDwsMzMzMLMYMLzsMzCzM2YZmlxMjxGGGgx22MDGz2IwEAAAgFmZmZwmhxYAAYmBLDA"
 
-  # ---- Cooldowns ---------------------------------------------------
+  # ---- Burst & Trinkets -------------------------------------------
   auto_burst:
     label: "Auto Burst"
-    section: "Cooldowns"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Fires Incarnation, trinkets and potion by itself. The TTD sliders still hold them back on trash that is about to die. Turn OFF to press Incarnation yourself through Simia's own queue - trinkets/potion still ride whichever cooldown goes up (Celestial Alignment or Incarnation), manual or automatic."
 
-  inc_min_standing_time:
-    label: "Incarnation - Min Standing Still (s)"
-    section: "Cooldowns"
-    type: slider
-    min: 0
-    max: 10
-    default: 2
-    description: "Seconds standing still before Fury of Elune opens the burst. Incarnation follows Fury of Elune even if you start moving. 0 disables the check. Raise it if the burst still goes out too early; lower it on fights where you are forced to keep moving."
-
   ttd_incarnation:
     label: "Incarnation - Min Fight Time (s)"
-    section: "Cooldowns"
+    section: "Burst & Trinkets"
     type: slider
     min: 5
     max: 30
     default: 25
     description: "Minimum fight time remaining to use Incarnation. Below this the pull dies before the window pays for itself and the charge is better saved for the next one. Past 30 it starts skipping pulls that deserved it."
 
+  inc_min_standing_time:
+    label: "Incarnation - Min Standing Still (s)"
+    section: "Burst & Trinkets"
+    type: slider
+    min: 0
+    max: 10
+    default: 2
+    description: "Seconds standing still before Fury of Elune opens the burst. Incarnation follows Fury of Elune even if you start moving. 0 disables the check. Raise it if the burst still goes out too early; lower it on fights where you are forced to keep moving."
+
   ttd_fury_of_elune:
     label: "Fury of Elune - Min Fight Time (s)"
-    section: "Cooldowns"
+    section: "Burst & Trinkets"
     type: slider
     min: 3
     max: 20
     default: 8
     description: "Minimum fight time remaining to use Fury of Elune."
 
-  ttd_starfall:
-    label: "Starfall - Min Fight Time (s)"
-    section: "Cooldowns"
-    type: slider
-    min: 2
-    max: 15
-    default: 5
-    description: "Minimum fight time remaining to spend Astral Power on Starfall."
-
   use_trinket_1:
-    label: "Auto Trinket 1 (with Incarnation)"
-    section: "Cooldowns"
+    label: "Trinket 1 - Auto Use (with Incarnation)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 1 during Incarnation or Celestial Alignment."
 
   use_trinket_2:
-    label: "Auto Trinket 2 (with Incarnation)"
-    section: "Cooldowns"
+    label: "Trinket 2 - Auto Use (with Incarnation)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use trinket 2 during Incarnation or Celestial Alignment."
 
   use_potion:
-    label: "Auto Combat Potion (with Incarnation)"
-    section: "Cooldowns"
+    label: "Combat Potion - Auto Use (with Incarnation)"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use the combat potion during Incarnation or Celestial Alignment."
 
-  # ---- Damage ------------------------------------------------------
-  wrath_filler:
-    label: "Wrath Filler (ST)"
-    section: "Damage"
-    type: checkbox
-    default: false
-    description: "Casts Wrath as filler between Starfire on single target. Test both with an A/B sim against your own gear — the crit/haste ratio decides which wins."
-
+  # ---- Damage -----------------------------------------------------
   enable_mouseover_dots:
     label: "Spread DoTs on Mouseover"
     section: "Damage"
     type: checkbox
     default: true
     description: "In AoE, suggests Moonfire/Sunfire on the mouseover unit while enemies near the target are missing the DoT. Spreading the DoTs is the single largest AoE gain. A boss under the mouse is skipped; adds around it are not."
+
+  ttd_starfall:
+    label: "Starfall - Min Fight Time (s)"
+    section: "Damage"
+    type: slider
+    min: 2
+    max: 15
+    default: 5
+    description: "Minimum fight time remaining to spend Astral Power on Starfall."
+
+  wrath_filler:
+    label: "Wrath - Single Target Filler"
+    section: "Damage"
+    type: checkbox
+    default: false
+    description: "Casts Wrath as filler between Starfire on single target. Test both with an A/B sim against your own gear — the crit/haste ratio decides which wins."
 
   swap_off_dying:
     label: "Swap Off a Dying Target"
@@ -120,37 +120,61 @@ config:
     default: false
     description: "In AoE, switch to the nearest other enemy when the current target will die before a Starfire cast can land. Switches to the NEAREST enemy, not the healthiest — Simia cannot pick by criteria. Off by default: unvalidated by simulation."
 
-  # ---- Defensives --------------------------------------------------
-  barkskin_dmg_pct:
-    label: "Barkskin - Predicted HP % Remaining (effective)"
-    section: "Defensives"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%."
+  # ---- Survival ---------------------------------------------------
+  tuning_note:
+    section: "Survival"
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   barkskin_hp:
-    label: "Barkskin HP % (real HP)"
-    section: "Defensives"
+    label: "Barkskin - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 60
     description: "Barkskin below this real health."
 
+  barkskin_dmg_pct:
+    label: "Barkskin - Predicted HP % (effective)"
+    section: "Survival"
+    type: slider
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (after active defensives) would put you at or below this HP%."
+
   frenzied_regen_hp:
-    label: "Frenzied Regen HP % (real HP)"
-    section: "Defensives"
+    label: "Frenzied Regeneration - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 30
     description: "Panic Bear + Frenzied Regeneration below this real health, when Frenzied Regeneration is ready. The rotation stays in Bear while the heal ticks, then goes back to Moonkin."
 
+  engine_healthstone:
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "Healthstone below this real health."
+
+  engine_health_potion:
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
+    type: slider
+    min: 0
+    max: 100
+    default: 25
+    description: "Health potion below this real health."
+
   emergency_hp:
-    label: "Emergency HP % (mid-cast, real HP)"
-    section: "Defensives"
+    label: "Emergency HP % (mid-cast, real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -159,46 +183,21 @@ config:
 
   emergency_stop_casting:
     label: "Cut the Cast in an Emergency"
-    section: "Defensives"
+    section: "Survival"
     type: checkbox
     default: true
     description: "Below the Emergency HP, end the current cast only when Panic Bear is about to fire (at or below Frenzied Regen HP with Frenzied Regeneration ready). Barkskin and the consumables are off-GCD and never need it. Channels are never cut."
 
-  engine_healthstone:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
-    type: slider
-    min: 0
-    max: 100
-    default: 40
-    description: "Healthstone below this real health."
-
-  engine_health_potion:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
-    type: slider
-    min: 0
-    max: 100
-    default: 25
-    description: "Health potion below this real health."
-
-  root_cleanse:
-    label: "Break Roots by Shapeshifting"
-    section: "Defensives"
-    type: checkbox
-    default: true
-    description: "Shift to Bear and back to Moonkin to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish. Turn OFF if you would rather never lose Moonkin uptime to it."
-
-  # ---- Group Support -----------------------------------------------
+  # ---- Group Support ----------------------------------------------
   hotw_party_heal:
-    label: "HotW Party Heal (Moonkin)"
+    label: "HotW Party Heal - Auto Use (Moonkin)"
     section: "Group Support"
     type: checkbox
     default: true
     description: "Press Heart of the Wild in Moonkin Form when a party member drops below the HP% below. It lands a healing HoT on all five players and costs no form change."
 
   hotw_hp:
-    label: "HotW Party Heal HP % (effective)"
+    label: "HotW Party Heal - HP % (effective)"
     section: "Group Support"
     type: slider
     min: 0
@@ -207,7 +206,7 @@ config:
     description: "Heart of the Wild party heal once any party member is below this effective health."
 
   thorn_bloom_threshold:
-    label: "Thorn Bloom (Racial) HP % (effective)"
+    label: "Thorn Bloom (Racial) - HP % (effective)"
     section: "Group Support"
     type: slider
     min: 25
@@ -222,16 +221,9 @@ config:
     min: 1
     max: 4
     default: 2
-    description: "Thorn Bloom once this many members are below the Thorn Bloom HP %."
+    description: "Thorn Bloom once this many members are below the Thorn Bloom (Racial) - HP %."
 
-  # ---- Dispels -----------------------------------------------------
-  engine_affix_devour:
-    label: "Dispel Devouring Rift (Affix)"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Remove Corruption on the Devour affix debuff (440313), self first. Bypasses the normal dispel-type matching — the affix is removable by any dispel."
-
+  # ---- Dispels ----------------------------------------------------
   auto_purge_enrage:
     label: "Soothe Enrage (Target)"
     section: "Dispels"
@@ -246,7 +238,36 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. This is an independent switch: turning Soothe Enrage off does not disable it. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  # ---- Engine ------------------------------------------------------
+  engine_affix_devour:
+    label: "Dispel Devouring Rift (Affix)"
+    section: "Dispels"
+    type: checkbox
+    default: true
+    description: "Remove Corruption on the Devour affix debuff (440313), self first. Bypasses the normal dispel-type matching — the affix is removable by any dispel."
+
+  # ---- Utility ----------------------------------------------------
+  root_cleanse:
+    label: "Break Roots by Shapeshifting"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Shift to Bear and back to Moonkin to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish. Turn OFF if you would rather never lose Moonkin uptime to it."
+
+  engine_auto_brez:
+    label: "Rebirth on Mouseover (in combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form."
+
+  engine_auto_rez:
+    label: "Revive on Mouseover (out of combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Out-of-combat Revive on a dead ally under the mouse."
+
+  # ---- Engine -----------------------------------------------------
   engine_auto_target:
     label: "Auto Target (Ranged)"
     section: "Engine"
@@ -260,20 +281,6 @@ config:
         value: 2
     default: [0, 1]
     description: "When to pick a new enemy automatically, within 40y."
-
-  engine_auto_brez:
-    label: "Rebirth on Mouseover (in combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Battle rez the dead ally under your mouse in combat. Pools rage first if you are in Bear Form."
-
-  engine_auto_rez:
-    label: "Revive on Mouseover (out of combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Out-of-combat Revive on a dead ally under the mouse."
 
   engine_loot_nearby:
     label: "Loot Nearby Corpses"
@@ -289,7 +296,7 @@ config:
     default: false
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
-  # ---- Help --------------------------------------------------------
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button

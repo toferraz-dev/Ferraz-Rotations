@@ -10,11 +10,11 @@ Restoration, Guardian, Balance and Feral Druid, each tuned separately for Mythic
 
 | Rotation | Role | Version | Updated | Download |
 |---|---|---|---|---|
-| [Restoration · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#resto-mplus) | Healer | 41.0.0 | 2026-12-04 | [FerrazRestoDruid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazRestoDruid.yaml) |
-| [Restoration · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#resto-raid) | Healer | 32.0.0 | 2026-11-28 | [FerrazRestoDruidRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazRestoDruidRaid.yaml) |
+| [Restoration · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#resto-mplus) | Healer | 41.1.0 | 2026-12-26 | [FerrazRestoDruid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazRestoDruid.yaml) |
+| [Restoration · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#resto-raid) | Healer | 32.1.0 | 2026-12-26 | [FerrazRestoDruidRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazRestoDruidRaid.yaml) |
 | [Guardian · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#guardian) | Tank | 14.0.0 | 2026-12-26 | [FerrazGuardianElune.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazGuardianElune.yaml) |
-| [Balance · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#balance-mplus) | DPS | 19.1.0 | 2026-11-28 | [FerrazBalance.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazBalance.yaml) |
-| [Balance · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#balance-raid) | DPS | 17.0.0 | 2026-12-24 | [FerrazBalanceRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazBalanceRaid.yaml) |
-| [Feral · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#feral-mplus) | DPS | 17.0.0 | 2026-12-19 | [FerrazFeral.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazFeral.yaml) |
-| [Feral · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#feral-raid) | DPS | 12.2.0 | 2026-12-19 | [FerrazFeralRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazFeralRaid.yaml) |
-| [Devourer · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#devourer-mplus) | DPS | 1.0.0 | 2026-10-23 | [FerrazDevourer.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazDevourer.yaml) |
+| [Balance · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#balance-mplus) | DPS | 19.2.0 | 2026-12-26 | [FerrazBalance.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazBalance.yaml) |
+| [Balance · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#balance-raid) | DPS | 17.1.0 | 2026-12-26 | [FerrazBalanceRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazBalanceRaid.yaml) |
+| [Feral · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#feral-mplus) | DPS | 17.1.0 | 2026-12-26 | [FerrazFeral.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazFeral.yaml) |
+| [Feral · Raid](https://toferraz-dev.github.io/Ferraz-Rotations/#feral-raid) | DPS | 12.3.0 | 2026-12-26 | [FerrazFeralRaid.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazFeralRaid.yaml) |
+| [Devourer · Mythic+](https://toferraz-dev.github.io/Ferraz-Rotations/#devourer-mplus) | DPS | 1.1.0 | 2026-12-26 | [FerrazDevourer.yaml](https://toferraz-dev.github.io/Ferraz-Rotations/rotations/FerrazDevourer.yaml) |

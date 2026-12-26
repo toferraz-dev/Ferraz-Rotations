@@ -1,5 +1,5 @@
 
-version: "32.0.0"
+version: "32.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -19,12 +19,12 @@ queue_logic:
   391528: "!buff.bear_form.up&!buff.cat_form.up&!buff.moonkin_form.up"
 
 config:
-  # ---- Info --------------------------------------------------------
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-11-28 | Patch: 12.1 | Version: 32.0.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 32.1.0"
 
   hp_legend:
     section: "Info"
@@ -32,14 +32,14 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. Good for 'does this still need healing'. real HP = actual health only, used for emergencies, defensives and consumables."
 
-  # ---- Talents -----------------------------------------------------
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CkGAAAAAAAAAAAAAAAAAAAAAAYMmZZmZMzMmthZwsZsNmBAAAAAAAAAALGa2MjpZGgZZmZmZYYGAAAAAGAAAAAAAwsNzSz2Mb2YMzMYGY0MAAzMAMA"
 
-  # ---- Toggles -----------------------------------------------------
+  # ---- Toggles ----------------------------------------------------
   disable_natures_swiftness:
     label: "Disable Nature's Swiftness"
     section: "Toggles"
@@ -47,21 +47,15 @@ config:
     spell: 132158
     description: "Ephemeral, hotkeyable toggle. OFF (default) = Nature's Swiftness stays on. Hit the bound key to suppress it for the rest of the session/pull; state resets to OFF (enabled) on reload."
 
-  # ---- Healing -----------------------------------------------------
-  raid_lifebloom_target:
-    label: "Lifebloom Target"
+  # ---- Healing ----------------------------------------------------
+  tuning_note:
     section: "Healing"
-    type: dropdown
-    options:
-      - label: "Tank"
-        value: 2
-      - label: "Self"
-        value: 1
-    default: 1
-    description: "Who keeps Lifebloom. Self is the Everbloom setup."
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = cast earlier and more often. People dropping low while the spell is ready: raise it. Too much overheal or running out of mana: lower it. Go in steps of 5 to 10."
 
   raid_regrowth_emergency_threshold:
-    label: "Regrowth Emergency HP % (real HP)"
+    label: "Regrowth - Emergency HP % (real)"
     section: "Healing"
     type: slider
     min: 25
@@ -69,8 +63,17 @@ config:
     default: 60
     description: "Emergency Regrowth on anyone below this real health. Sits above every other heal in the healing list, Tree of Life included."
 
+  raid_natures_swiftness_threshold:
+    label: "Nature's Swiftness - HP % (effective)"
+    section: "Healing"
+    type: slider
+    min: 10
+    max: 99
+    default: 70
+    description: "Nature's Swiftness + instant Regrowth when anyone is below this effective health."
+
   raid_regrowth_threshold:
-    label: "Regrowth HP % (effective)"
+    label: "Regrowth - HP % (effective)"
     section: "Healing"
     type: slider
     min: 25
@@ -79,31 +82,13 @@ config:
     description: "Regrowth on anyone below this effective health (Tree of Life, Soul of the Forest, Abundance, filler)."
 
   raid_rejuvenation_threshold:
-    label: "Rejuvenation HP % (effective)"
+    label: "Rejuvenation - HP % (effective)"
     section: "Healing"
     type: slider
     min: 25
     max: 99
     default: 80
     description: "Rejuvenation and Germination on anyone below this effective health, while Abundance is not already safe."
-
-  raid_wild_growth_threshold:
-    label: "Wild Growth HP % (effective)"
-    section: "Healing"
-    type: slider
-    min: 25
-    max: 99
-    default: 95
-    description: "Members counted for Wild Growth must be below this effective health. High on purpose: a 20-player raid almost always has 6 injured targets, and every Wild Growth also grows a Symbiotic Bloom (Implant)."
-
-  raid_wild_growth_members:
-    label: "Wild Growth - Min Members"
-    section: "Healing"
-    type: slider
-    min: 1
-    max: 20
-    default: 2
-    description: "Wild Growth once this many members are below the Wild Growth HP %."
 
   raid_rejuv_blanket_max:
     label: "Rejuvenation Blanket - Max Active"
@@ -123,24 +108,45 @@ config:
     default: 25
     description: "The blanket stops below this mana, so it never eats the mana you need for real damage."
 
-  raid_natures_swiftness_threshold:
-    label: "Nature's Swiftness HP % (effective)"
+  raid_wild_growth_threshold:
+    label: "Wild Growth - HP % (effective)"
     section: "Healing"
     type: slider
-    min: 10
+    min: 25
     max: 99
-    default: 70
-    description: "Nature's Swiftness + instant Regrowth when anyone is below this effective health."
+    default: 95
+    description: "Members counted for Wild Growth must be below this effective health. High on purpose: a 20-player raid almost always has 6 injured targets, and every Wild Growth also grows a Symbiotic Bloom (Implant)."
+
+  raid_wild_growth_members:
+    label: "Wild Growth - Min Members"
+    section: "Healing"
+    type: slider
+    min: 1
+    max: 20
+    default: 2
+    description: "Wild Growth once this many members are below the Wild Growth - HP %."
+
+  raid_lifebloom_target:
+    label: "Lifebloom - Target"
+    section: "Healing"
+    type: dropdown
+    options:
+      - label: "Tank"
+        value: 2
+      - label: "Self"
+        value: 1
+    default: 1
+    description: "Who keeps Lifebloom. Self is the Everbloom setup."
 
   raid_use_mouseover:
-    label: "Mouseover Emergency Healing"
+    label: "Mouseover Emergency - Auto Use"
     section: "Healing"
     type: checkbox
     default: true
-    description: "Heal the ally under your mouse first when they fall below the Mouseover Emergency HP %."
+    description: "Heal the ally under your mouse first when they fall below the Mouseover Emergency - HP %."
 
   raid_mouseover_emergency_hp:
-    label: "Mouseover Emergency HP % (effective)"
+    label: "Mouseover Emergency - HP % (effective)"
     section: "Healing"
     type: slider
     min: 10
@@ -148,60 +154,9 @@ config:
     default: 80
     description: "Effective health under which the hovered ally gets priority healing."
 
-  # ---- Cooldowns ---------------------------------------------------
-  raid_convoke_threshold:
-    label: "Convoke HP % (effective)"
-    section: "Cooldowns"
-    type: slider
-    min: 25
-    max: 99
-    default: 75
-    description: "Members counted for Convoke (and the trinkets and potion synced to it) must be below this effective health."
-
-  raid_convoke_members:
-    label: "Convoke - Min Members"
-    section: "Cooldowns"
-    type: slider
-    min: 1
-    max: 20
-    default: 4
-    description: "Convoke once this many members are below the Convoke HP %."
-
-  raid_tranquility_threshold:
-    label: "Tranquility HP % (effective)"
-    section: "Cooldowns"
-    type: slider
-    min: 25
-    max: 99
-    default: 65
-    description: "Members counted for Tranquility must be below this effective health."
-
-  raid_tranquility_members:
-    label: "Tranquility - Min Members"
-    section: "Cooldowns"
-    type: slider
-    min: 1
-    max: 20
-    default: 4
-    description: "Tranquility once this many members are below the Tranquility HP %. Never cast while moving."
-
-  raid_manual_tranquility:
-    label: "Manual Tranquility"
-    section: "Cooldowns"
-    type: checkbox
-    default: false
-    description: "Turn off automatic Tranquility and press it yourself."
-
-  raid_reforestation_prestack:
-    label: "Pre-stack Reforestation (out of combat)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Out of combat, Swiftmend a HoT target until Reforestation reaches 3 stacks, so the first Swiftmend of the next pull grants Tree of Life. Works on trash. The game wipes the Reforestation counter when a raid boss encounter starts, so on a boss cast the 4th Swiftmend yourself 1-2 sec before the pull: Tree of Life is only removed when the encounter ends."
-
   raid_thorn_bloom_threshold:
-    label: "Thorn Bloom (Racial) HP % (effective)"
-    section: "Cooldowns"
+    label: "Thorn Bloom (Racial) - HP % (effective)"
+    section: "Healing"
     type: slider
     min: 25
     max: 99
@@ -210,47 +165,69 @@ config:
 
   raid_thorn_bloom_members:
     label: "Thorn Bloom (Racial) - Min Members"
-    section: "Cooldowns"
+    section: "Healing"
     type: slider
     min: 1
     max: 20
     default: 3
-    description: "Thorn Bloom once this many members are below the Thorn Bloom HP %."
+    description: "Thorn Bloom once this many members are below the Thorn Bloom (Racial) - HP %."
 
-  raid_use_trinket_1:
-    label: "Auto Trinket 1 (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use trinket 1 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
-
-  raid_use_trinket_2:
-    label: "Auto Trinket 2 (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use trinket 2 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
-
-  raid_use_potion:
-    label: "Auto Combat Potion (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use the combat potion when the Convoke group condition is met."
-
-  # ---- Defensives --------------------------------------------------
-  raid_barkskin_threshold:
-    label: "Barkskin - Predicted HP % Remaining (real HP)"
-    section: "Defensives"
+  # ---- Healing Cooldowns ------------------------------------------
+  raid_convoke_threshold:
+    label: "Convoke - HP % (effective)"
+    section: "Healing Cooldowns"
     type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Barkskin when your real health minus the biggest predicted incoming hit (health.pct-incoming.pct) would put you at or below this HP%. With no hit predicted it works as a plain real-HP threshold. Example: at 90% HP with a hit predicted to take 30%, that's 60% projected."
+    min: 25
+    max: 99
+    default: 75
+    description: "Members counted for Convoke (and the trinkets and potion synced to it) must be below this effective health."
+
+  raid_convoke_members:
+    label: "Convoke - Min Members"
+    section: "Healing Cooldowns"
+    type: slider
+    min: 1
+    max: 20
+    default: 4
+    description: "Convoke once this many members are below the Convoke - HP %."
+
+  raid_tranquility_threshold:
+    label: "Tranquility - HP % (effective)"
+    section: "Healing Cooldowns"
+    type: slider
+    min: 25
+    max: 99
+    default: 65
+    description: "Members counted for Tranquility must be below this effective health."
+
+  raid_tranquility_members:
+    label: "Tranquility - Min Members"
+    section: "Healing Cooldowns"
+    type: slider
+    min: 1
+    max: 20
+    default: 4
+    description: "Tranquility once this many members are below the Tranquility - HP %. Never cast while moving."
+
+  raid_manual_tranquility:
+    label: "Tranquility - Manual Only"
+    section: "Healing Cooldowns"
+    type: checkbox
+    default: false
+    description: "Turn off automatic Tranquility and press it yourself."
+
+  raid_ironbark_threshold:
+    label: "Ironbark - HP % (real)"
+    section: "Healing Cooldowns"
+    type: slider
+    min: 25
+    max: 99
+    default: 60
+    description: "Ironbark when the target is below this real health."
 
   raid_ironbark_target:
-    label: "Ironbark Target"
-    section: "Defensives"
+    label: "Ironbark - Target"
+    section: "Healing Cooldowns"
     type: dropdown
     options:
       - label: "Tanks Only"
@@ -260,18 +237,48 @@ config:
     default: 1
     description: "Tanks only, or anyone in the raid."
 
-  raid_ironbark_threshold:
-    label: "Ironbark HP % (real HP)"
-    section: "Defensives"
+  raid_reforestation_prestack:
+    label: "Pre-stack Reforestation (out of combat)"
+    section: "Healing Cooldowns"
+    type: checkbox
+    default: true
+    description: "Out of combat, Swiftmend a HoT target until Reforestation reaches 3 stacks, so the first Swiftmend of the next pull grants Tree of Life. Works on trash. The game wipes the Reforestation counter when a raid boss encounter starts, so on a boss cast the 4th Swiftmend yourself 1-2 sec before the pull: Tree of Life is only removed when the encounter ends."
+
+  # ---- Trinkets & Potion ------------------------------------------
+  raid_use_trinket_1:
+    label: "Trinket 1 - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use trinket 1 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
+
+  raid_use_trinket_2:
+    label: "Trinket 2 - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use trinket 2 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
+
+  raid_use_potion:
+    label: "Combat Potion - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use the combat potion when the Convoke group condition is met."
+
+  # ---- Survival ---------------------------------------------------
+  raid_barkskin_threshold:
+    label: "Barkskin - Predicted HP % (real)"
+    section: "Survival"
     type: slider
-    min: 25
-    max: 99
-    default: 60
-    description: "Ironbark when the target is below this real health."
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Barkskin when your real health minus the biggest predicted incoming hit (health.pct-incoming.pct) would put you at or below this HP%. With no hit predicted it works as a plain real-HP threshold. Example: at 90% HP with a hit predicted to take 30%, that's 60% projected."
 
   raid_frenzied_regen_threshold:
-    label: "Frenzied Regen HP % (real HP)"
-    section: "Defensives"
+    label: "Frenzied Regeneration - HP % (real)"
+    section: "Survival"
     type: slider
     min: 25
     max: 99
@@ -279,8 +286,8 @@ config:
     description: "Panic Bear + Frenzied Regeneration below this real health. Skipped during Tree of Life."
 
   engine_healthstone:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -288,37 +295,34 @@ config:
     description: "Healthstone below this real health, mid-cast included, but never during Convoke or Tranquility."
 
   engine_health_potion:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 25
     description: "Health potion below this real health, mid-cast included, but never during Convoke or Tranquility."
 
-  root_cleanse:
-    label: "Break Roots by Shapeshifting"
-    section: "Defensives"
-    type: checkbox
-    default: true
-    description: "Shift form to break a root, using the real player.rooted self-state (not stun, not fear - there is no equivalent snare check). Never shifts while you are casting or channelling, so Tranquility, Convoke and hardcasts are not cancelled."
+  # ---- Mana -------------------------------------------------------
+  raid_innervate_threshold:
+    label: "Innervate - Mana %"
+    section: "Mana"
+    type: slider
+    min: 25
+    max: 99
+    default: 75
+    description: "Innervate yourself below this mana."
 
-  # ---- Dispels -----------------------------------------------------
-  auto_dispel_group:
-    label: "Nature's Cure (Group)"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Nature's Cure on any dispellable raid member in range."
+  engine_mana_potion:
+    label: "Mana Potion - Mana %"
+    section: "Mana"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "Mana potion below this mana."
 
-  soothe_mouseover:
-    label: "Soothe Mouseover"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
-
-  # ---- Damage ------------------------------------------------------
+  # ---- Damage -----------------------------------------------------
   raid_ranged_dps:
     label: "Ranged DPS (Moonfire/Starsurge/Starfire)"
     section: "Damage"
@@ -344,33 +348,51 @@ config:
     default: 2
     description: "DPS only while fewer than this many members are under the DPS - Group HP %."
 
-  # ---- Utility -----------------------------------------------------
-  raid_innervate_threshold:
-    label: "Innervate Mana %"
-    section: "Utility"
-    type: slider
-    min: 25
-    max: 99
-    default: 75
-    description: "Innervate yourself below this mana."
+  # ---- Dispels ----------------------------------------------------
+  auto_dispel_group:
+    label: "Nature's Cure (Group)"
+    section: "Dispels"
+    type: checkbox
+    default: true
+    description: "Nature's Cure on any dispellable raid member in range."
 
-  engine_mana_potion:
-    label: "Mana Potion Mana %"
-    section: "Utility"
-    type: slider
-    min: 0
-    max: 100
-    default: 40
-    description: "Mana potion below this mana."
+  soothe_mouseover:
+    label: "Soothe Mouseover"
+    section: "Dispels"
+    type: checkbox
+    default: true
+    description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
+  # ---- Utility ----------------------------------------------------
   raid_use_mark_of_the_wild:
-    label: "Auto Mark of the Wild"
+    label: "Mark of the Wild - Auto Use"
     section: "Utility"
     type: checkbox
     default: true
     description: "Rebuff Mark of the Wild out of combat, and in combat only when nothing else needs the global."
 
-  # ---- Engine ------------------------------------------------------
+  root_cleanse:
+    label: "Break Roots by Shapeshifting"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Shift form to break a root, using the real player.rooted self-state (not stun, not fear - there is no equivalent snare check). Never shifts while you are casting or channelling, so Tranquility, Convoke and hardcasts are not cancelled."
+
+  engine_auto_brez:
+    label: "Rebirth on Mouseover (in combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Rebirth the dead ally under your mouse in combat."
+
+  engine_auto_rez:
+    label: "Revitalize on Mouseover (out of combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Revitalize the dead ally under your mouse out of combat."
+
+  # ---- Engine -----------------------------------------------------
   engine_auto_target:
     label: "Auto Target (Ranged)"
     section: "Engine"
@@ -384,20 +406,6 @@ config:
         value: 2
     default: [0, 1]
     description: "In combat, target the nearest enemy when you have none, it died, or it is out of 40 yd."
-
-  engine_auto_brez:
-    label: "Rebirth on Mouseover (in combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Rebirth the dead ally under your mouse in combat."
-
-  engine_auto_rez:
-    label: "Revitalize on Mouseover (out of combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Revitalize the dead ally under your mouse out of combat."
 
   engine_loot_nearby:
     label: "Loot Nearby Corpses"
@@ -413,7 +421,7 @@ config:
     default: false
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
-  # ---- Help --------------------------------------------------------
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button

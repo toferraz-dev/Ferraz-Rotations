@@ -1,5 +1,5 @@
 
-version: "12.2.0"
+version: "12.3.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -9,12 +9,12 @@ description: |
 entry: main
 
 config:
-  # ---- Info --------------------------------------------------------
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-19 | Patch: 12.1 | Version: 12.2.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 12.3.0"
 
   hp_legend:
     section: "Info"
@@ -22,82 +22,88 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. Good for 'does this still need healing'. real HP = actual health only, used for emergencies, defensives and consumables."
 
-  # ---- Talents -----------------------------------------------------
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CcGADBD3hSPCL9Y9gz68WcKvMAAAAAAAjZ2YmZmxY2WGLjtZmZmHYmBAAAglgZDGzMqZMLMzMjxMzAAAAAAAYAAAAEAMbzs0sMzyGYmBYxMDDAgZGAMA"
 
-  # ---- Cooldowns ---------------------------------------------------
+  # ---- Burst & Trinkets -------------------------------------------
   use_trinket_1:
-    label: "Auto Trinket 1"
-    section: "Cooldowns"
+    label: "Trinket 1 - Auto Use"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
-    description: "Use trinket 1. See Trinkets Only In Burst."
+    description: "Use trinket 1. See Trinkets - Only In Burst."
 
   use_trinket_2:
-    label: "Auto Trinket 2"
-    section: "Cooldowns"
+    label: "Trinket 2 - Auto Use"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
-    description: "Use trinket 2. See Trinkets Only In Burst."
+    description: "Use trinket 2. See Trinkets - Only In Burst."
 
   trinkets_burst_only:
-    label: "Trinkets Only In Burst"
-    section: "Cooldowns"
+    label: "Trinkets - Only In Burst"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Hold on-use trinkets for the Berserk window (they also fire 5s before it opens, and at the end of a fight). Turn it off to spend them on cooldown."
 
   use_potion:
-    label: "Auto Combat Potion"
-    section: "Cooldowns"
+    label: "Combat Potion - Auto Use"
+    section: "Burst & Trinkets"
     type: checkbox
     default: true
     description: "Use the combat potion in the Berserk window, or in the last 32 s of the fight."
 
-  # ---- Defensives --------------------------------------------------
-  survival_instincts_dmg_pct:
-    section: "Defensives"
-    label: "Survival Instincts - Predicted HP % Remaining (effective)"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
-
-  survival_instincts_hp_pct:
-    section: "Defensives"
-    label: "Survival Instincts HP % (real HP)"
-    type: slider
-    min: 0
-    max: 100
-    default: 40
-    description: "Survival Instincts below this real health."
-
-  barkskin_dmg_pct:
-    section: "Defensives"
-    label: "Barkskin - Predicted HP % Remaining (effective)"
-    type: slider
-    min: 10
-    max: 100
-    default: 40
-    description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+  # ---- Survival ---------------------------------------------------
+  tuning_note:
+    section: "Survival"
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = used earlier. Dying with a defensive ready: raise its HP %. Defensive already gone when the big hit comes: lower it. Go in steps of 5 to 10."
 
   barkskin_hp_pct:
-    section: "Defensives"
-    label: "Barkskin HP % (real HP)"
+    section: "Survival"
+    label: "Barkskin - HP % (real)"
     type: slider
     min: 0
     max: 100
     default: 50
     description: "Barkskin below this real health."
 
+  barkskin_dmg_pct:
+    section: "Survival"
+    label: "Barkskin - Predicted HP % (effective)"
+    type: slider
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+
+  survival_instincts_hp_pct:
+    section: "Survival"
+    label: "Survival Instincts - HP % (real)"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "Survival Instincts below this real health."
+
+  survival_instincts_dmg_pct:
+    section: "Survival"
+    label: "Survival Instincts - Predicted HP % (effective)"
+    type: slider
+    min: 10
+    max: 100
+    default: 40
+    description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+
   panic_bear_hp_pct:
-    label: "Panic Bear Form HP % (real HP)"
-    section: "Defensives"
+    label: "Panic Bear Form - HP % (real)"
+    section: "Survival"
     type: slider
     min: 1
     max: 99
@@ -105,8 +111,8 @@ config:
     description: "Below this real health, shift to Bear Form for Frenzied Regeneration (and Heart of the Wild if talented), then back to Cat. Only shifts when one of them is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation."
 
   engine_healthstone:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -114,25 +120,17 @@ config:
     description: "Healthstone below this real health."
 
   engine_health_potion:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 25
     description: "Health potion below this real health."
 
-  root_cleanse:
-    label: "Break Roots by Shapeshifting"
-    section: "Defensives"
-    type: checkbox
-    default: true
-    description: "Shift to Bear and back to Cat to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish, so it never cuts Convoke."
-
-  # ---- Self Healing ------------------------------------------------
   predatory_swiftness_heal_hp_pct:
-    section: "Self Healing"
-    label: "Regrowth (Predatory Swiftness) HP % (real HP)"
+    section: "Survival"
+    label: "Regrowth (Predatory Swiftness) - HP % (real)"
     type: slider
     min: 0
     max: 100
@@ -140,22 +138,15 @@ config:
     description: "Spend a Predatory Swiftness proc on an instant Regrowth on yourself below this real health."
 
   regrowth_ooc_hp_pct:
-    section: "Self Healing"
-    label: "Regrowth Out of Combat HP % (real HP)"
+    section: "Survival"
+    label: "Regrowth - Out of Combat HP % (real)"
     type: slider
     min: 0
     max: 100
     default: 60
     description: "Hardcast Regrowth on yourself out of combat below this real health."
 
-  # ---- Dispels -----------------------------------------------------
-  engine_affix_devour:
-    label: "Dispel Devouring Rift (Affix)"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Remove Corruption on Devouring Rift (440313), you first."
-
+  # ---- Dispels ----------------------------------------------------
   auto_purge_enrage:
     label: "Soothe Enrage (Target)"
     section: "Dispels"
@@ -170,7 +161,36 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. This is an independent switch: turning Soothe Enrage off does not disable it. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  # ---- Engine ------------------------------------------------------
+  engine_affix_devour:
+    label: "Dispel Devouring Rift (Affix)"
+    section: "Dispels"
+    type: checkbox
+    default: true
+    description: "Remove Corruption on Devouring Rift (440313), you first."
+
+  # ---- Utility ----------------------------------------------------
+  root_cleanse:
+    label: "Break Roots by Shapeshifting"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Shift to Bear and back to Cat to break a root, using the real player.rooted state (not stun or fear). Waits for the current cast or channel to finish, so it never cuts Convoke."
+
+  engine_auto_brez:
+    label: "Rebirth on Mouseover (in combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Battle rez a dead ally while hovering their unit frame. Pools rage first if you are in Bear Form."
+
+  engine_auto_rez:
+    label: "Revive on Mouseover (out of combat)"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Revive the dead ally under your mouse out of combat."
+
+  # ---- Engine -----------------------------------------------------
   engine_auto_target:
     label: "Auto Target (Melee)"
     section: "Engine"
@@ -184,20 +204,6 @@ config:
         value: 2
     default: [0, 1]
     description: "In combat, target the nearest enemy within 8 yd when you have none, it died, or it is 25+ yd away."
-
-  engine_auto_brez:
-    label: "Rebirth on Mouseover (in combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Battle rez a dead ally while hovering their unit frame. Pools rage first if you are in Bear Form."
-
-  engine_auto_rez:
-    label: "Revive on Mouseover (out of combat)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Revive the dead ally under your mouse out of combat."
 
   engine_loot_nearby:
     label: "Loot Nearby Corpses"
@@ -213,7 +219,7 @@ config:
     default: false
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
-  # ---- Help --------------------------------------------------------
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button

@@ -4,6 +4,27 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-26
 
+### Balance · Mythic+ · v19.2.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Balance · Raid · v17.1.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Devourer · Mythic+ · v1.1.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Feral · Mythic+ · v17.1.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Feral · Raid · v12.3.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Burst & Trinkets* and *Survival* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Restoration · Mythic+ · v41.1.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Healing*, *Healing Cooldowns*, *Trinkets & Potion*, *Survival* and *Mana* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
+### Restoration · Raid · v32.1.0
+- Changed: the settings panel is reorganized so related sliders sit together, in the same layout as Guardian: *Healing*, *Healing Cooldowns*, *Trinkets & Potion*, *Survival* and *Mana* come first, with a short note on how to tune the health thresholds. Names follow one pattern (spell, then what it changes). Defaults and in-game behavior are the same, and your saved settings are kept.
+
 ### Guardian · Mythic+ · v14.0.0
 - Fixed: Barkskin and Survival Instincts waited for the global cooldown. They now go out instantly, in the middle of a global if needed.
 - Fixed: Barkskin could stay locked while you were dying, because it was being saved for a tank buster or because the pack was almost dead. New *Barkskin - Emergency HP %* slider (45% by default): below it, Barkskin fires as soon as it is ready.

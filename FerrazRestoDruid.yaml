@@ -1,4 +1,4 @@
-version: "41.0.0"
+version: "41.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -18,12 +18,12 @@ queue_logic:
   391528: "!buff.bear_form.up&!buff.cat_form.up&!buff.moonkin_form.up"
 
 config:
-  # ---- Info --------------------------------------------------------
+  # ---- Info -------------------------------------------------------
   about:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-04 | Patch: 12.1 | Version: 41.0.0"
+    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 41.1.0"
 
   hp_legend:
     section: "Info"
@@ -31,14 +31,14 @@ config:
     label: "HP % (effective) vs (real HP)"
     text: "effective = real HP + incoming heals - heal absorbs. Good for 'does this still need healing'. real HP = actual health only, used for emergencies, defensives and consumables."
 
-  # ---- Talents -----------------------------------------------------
+  # ---- Talents ----------------------------------------------------
   recommended_talents:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
     text: "CkGAAAAAAAAAAAAAAAAAAAAAAMMmZbMjZmxsNz8AwsxsZbGAAAAAAAAAAsZoZbGmmZgHwsYmZGLGegZAAAAAMAAzAAQAAAz2MbNbzsZjxMPwwMzGoZAAmZAYA"
 
-  # ---- Toggles -----------------------------------------------------
+  # ---- Toggles ----------------------------------------------------
   force_dps:
     label: "Force DPS Only (Panic Button)"
     section: "Toggles"
@@ -53,21 +53,15 @@ config:
     spell: 132158
     description: "Ephemeral, hotkeyable toggle. OFF (default) = Nature's Swiftness stays on. Hit the bound key to suppress it for the rest of the session/pull; state resets to OFF (enabled) on reload."
 
-  # ---- Healing -----------------------------------------------------
-  lifebloom_target:
-    label: "Lifebloom Target"
+  # ---- Healing ----------------------------------------------------
+  tuning_note:
     section: "Healing"
-    type: dropdown
-    options:
-      - label: "Tank"
-        value: 2
-      - label: "Self"
-        value: 1
-    default: 1
-    description: "Who keeps Lifebloom. Self is the Everbloom setup."
+    type: note
+    label: "How to tune"
+    text: "Higher HP % = cast earlier and more often. People dropping low while the spell is ready: raise it. Too much overheal or running out of mana: lower it. Go in steps of 5 to 10."
 
   regrowth_emergency_threshold:
-    label: "Regrowth Emergency HP % (real HP)"
+    label: "Regrowth - Emergency HP % (real)"
     section: "Healing"
     type: slider
     min: 25
@@ -75,8 +69,17 @@ config:
     default: 35
     description: "Emergency Regrowth on anyone below this real health. While someone is below it, Lifebloom waits until 2s are left so the emergency heals go first."
 
+  natures_swiftness_threshold:
+    label: "Nature's Swiftness - HP % (effective)"
+    section: "Healing"
+    type: slider
+    min: 10
+    max: 99
+    default: 65
+    description: "Nature's Swiftness + instant Regrowth when anyone is below this effective health."
+
   regrowth_threshold:
-    label: "Regrowth HP % (effective)"
+    label: "Regrowth - HP % (effective)"
     section: "Healing"
     type: slider
     min: 25
@@ -85,7 +88,7 @@ config:
     description: "Regrowth on anyone below this effective health (Soul of the Forest, Abundance, filler)."
 
   rejuvenation_threshold:
-    label: "Rejuvenation HP % (effective)"
+    label: "Rejuvenation - HP % (effective)"
     section: "Healing"
     type: slider
     min: 25
@@ -94,7 +97,7 @@ config:
     description: "Rejuvenation and Germination on anyone below this effective health, while Abundance is not already safe."
 
   wild_growth_threshold:
-    label: "Wild Growth HP % (effective)"
+    label: "Wild Growth - HP % (effective)"
     section: "Healing"
     type: slider
     min: 25
@@ -109,35 +112,29 @@ config:
     min: 1
     max: 4
     default: 2
-    description: "Wild Growth once this many members are below the Wild Growth HP %."
+    description: "Wild Growth once this many members are below the Wild Growth - HP %."
 
-  natures_swiftness_threshold:
-    label: "Nature's Swiftness HP % (effective)"
+  lifebloom_target:
+    label: "Lifebloom - Target"
     section: "Healing"
-    type: slider
-    min: 10
-    max: 99
-    default: 65
-    description: "Nature's Swiftness + instant Regrowth when anyone is below this effective health."
-
-  ooc_heal_hp_pct:
-    label: "OOC Heal Below HP % (effective)"
-    section: "Healing"
-    type: slider
-    min: 25
-    max: 100
-    default: 100
-    description: "Out of combat, only heal group members under this health. Set to 100 to go back to topping everyone off."
+    type: dropdown
+    options:
+      - label: "Tank"
+        value: 2
+      - label: "Self"
+        value: 1
+    default: 1
+    description: "Who keeps Lifebloom. Self is the Everbloom setup."
 
   use_mouseover:
-    label: "Mouseover Emergency Healing"
+    label: "Mouseover Emergency - Auto Use"
     section: "Healing"
     type: checkbox
     default: true
-    description: "Heal the ally under your mouse first when they fall below the Mouseover Emergency HP %."
+    description: "Heal the ally under your mouse first when they fall below the Mouseover Emergency - HP %."
 
   mouseover_emergency_hp:
-    label: "Mouseover Emergency HP % (effective)"
+    label: "Mouseover Emergency - HP % (effective)"
     section: "Healing"
     type: slider
     min: 10
@@ -145,20 +142,28 @@ config:
     default: 60
     description: "Effective health under which the hovered ally gets priority healing."
 
-  # ---- Dungeons ----------------------------------------------------
+  ooc_heal_hp_pct:
+    label: "Out of Combat Healing - HP % (effective)"
+    section: "Healing"
+    type: slider
+    min: 25
+    max: 100
+    default: 100
+    description: "Out of combat, only heal group members under this health. Set to 100 to go back to topping everyone off."
+
   avatar_party_hp:
     label: "Avatar of Sethraliss - Party Safety HP % (effective)"
-    section: "Dungeons"
+    section: "Healing"
     type: slider
     min: 0
     max: 90
     default: 50
     description: "Temple of Sethraliss last boss. Hover or target the Avatar once and the rotation sets it as your focus, then spends every heal on it while it is friendly and can be healed. If anyone in the party falls below this effective health, the rotation heals the party until they are back above it. 0 = never leave the Avatar."
 
-  # ---- Cooldowns ---------------------------------------------------
+  # ---- Healing Cooldowns ------------------------------------------
   convoke_threshold:
-    label: "Convoke HP % (effective)"
-    section: "Cooldowns"
+    label: "Convoke - HP % (effective)"
+    section: "Healing Cooldowns"
     type: slider
     min: 25
     max: 99
@@ -167,16 +172,16 @@ config:
 
   convoke_members:
     label: "Convoke - Min Members"
-    section: "Cooldowns"
+    section: "Healing Cooldowns"
     type: slider
     min: 1
     max: 4
     default: 2
-    description: "Convoke once this many non-tank members are below the Convoke HP %. Convoke is on a ~60s cooldown: at 3 of 4 non-tanks it sat ready for 2-4 minutes in a full key."
+    description: "Convoke once this many non-tank members are below the Convoke - HP %. Convoke is on a ~60s cooldown: at 3 of 4 non-tanks it sat ready for 2-4 minutes in a full key."
 
   tranquility_threshold:
-    label: "Tranquility HP % (effective)"
-    section: "Cooldowns"
+    label: "Tranquility - HP % (effective)"
+    section: "Healing Cooldowns"
     type: slider
     min: 25
     max: 99
@@ -185,54 +190,32 @@ config:
 
   tranquility_members:
     label: "Tranquility - Min Members"
-    section: "Cooldowns"
+    section: "Healing Cooldowns"
     type: slider
     min: 1
     max: 4
     default: 3
-    description: "Tranquility once this many non-tank members are below the Tranquility HP %. Never cast while moving."
+    description: "Tranquility once this many non-tank members are below the Tranquility - HP %. Never cast while moving."
 
   manual_tranquility:
-    label: "Manual Tranquility"
-    section: "Cooldowns"
+    label: "Tranquility - Manual Only"
+    section: "Healing Cooldowns"
     type: checkbox
     default: false
     description: "Turn off automatic Tranquility and press it yourself."
 
-  use_trinket_1:
-    label: "Auto Trinket 1 (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use trinket 1 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
-
-  use_trinket_2:
-    label: "Auto Trinket 2 (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use trinket 2 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
-
-  use_potion:
-    label: "Auto Combat Potion (with Convoke)"
-    section: "Cooldowns"
-    type: checkbox
-    default: true
-    description: "Use the combat potion when the Convoke group condition is met."
-
-  # ---- Defensives --------------------------------------------------
-  barkskin_incoming_pct:
-    label: "Barkskin - Predicted HP % Remaining (effective)"
-    section: "Defensives"
+  ironbark_threshold:
+    label: "Ironbark - HP % (real)"
+    section: "Healing Cooldowns"
     type: slider
-    min: 10
-    max: 100
-    default: 60
-    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (health.effective.pct-incoming.pct) would put you at or below this HP%. Example: at 90% HP with a hit predicted to take 30%, that's 60% projected - set this to 40 and it won't fire yet; set it to 60+ and it will."
+    min: 25
+    max: 99
+    default: 70
+    description: "Use Ironbark when the target is below this health. HP% only - no incoming-damage form exists for a unit other than the player, so unlike Barkskin, Ironbark cannot react before the hit lands."
 
   ironbark_target:
-    label: "Ironbark Target"
-    section: "Defensives"
+    label: "Ironbark - Target"
+    section: "Healing Cooldowns"
     type: dropdown
     options:
       - label: "Tanks Only"
@@ -242,18 +225,41 @@ config:
     default: 2
     description: "Tanks only, or anyone in the group. All Members by default, so it goes to whoever is dropping, not just the tank."
 
-  ironbark_threshold:
-    label: "Ironbark HP % (real HP)"
-    section: "Defensives"
+  # ---- Trinkets & Potion ------------------------------------------
+  use_trinket_1:
+    label: "Trinket 1 - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use trinket 1 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
+
+  use_trinket_2:
+    label: "Trinket 2 - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use trinket 2 when the Convoke group condition is met. Soulcoiler Ritual Vessel is the exception: off the global cooldown, up to 8 s before an enemy AoE lands, or as soon as the group starts taking damage."
+
+  use_potion:
+    label: "Combat Potion - Auto Use (with Convoke)"
+    section: "Trinkets & Potion"
+    type: checkbox
+    default: true
+    description: "Use the combat potion when the Convoke group condition is met."
+
+  # ---- Survival ---------------------------------------------------
+  barkskin_incoming_pct:
+    label: "Barkskin - Predicted HP % (effective)"
+    section: "Survival"
     type: slider
-    min: 25
-    max: 99
-    default: 70
-    description: "Use Ironbark when the target is below this health. HP% only - no incoming-damage form exists for a unit other than the player, so unlike Barkskin, Ironbark cannot react before the hit lands."
+    min: 10
+    max: 100
+    default: 60
+    description: "Use Barkskin when your current effective health minus the biggest predicted incoming hit (health.effective.pct-incoming.pct) would put you at or below this HP%. Example: at 90% HP with a hit predicted to take 30%, that's 60% projected - set this to 40 and it won't fire yet; set it to 60+ and it will."
 
   frenzied_regen_threshold:
-    label: "Frenzied Regen HP % (real HP)"
-    section: "Defensives"
+    label: "Frenzied Regeneration - HP % (real)"
+    section: "Survival"
     type: slider
     min: 25
     max: 99
@@ -261,8 +267,8 @@ config:
     description: "Panic Bear + Frenzied Regeneration below this real health."
 
   healthstone_pct:
-    label: "Healthstone HP % (real HP)"
-    section: "Defensives"
+    label: "Healthstone - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -270,8 +276,8 @@ config:
     description: "Healthstone below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility."
 
   health_potion_pct:
-    label: "Health Potion HP % (real HP)"
-    section: "Defensives"
+    label: "Health Potion - HP % (real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
@@ -279,22 +285,58 @@ config:
     description: "Health potion below this real health. Also fires mid-cast when below the Emergency HP %, but never during Convoke or Tranquility."
 
   emergency_hp:
-    label: "Emergency HP % (mid-cast, real HP)"
-    section: "Defensives"
+    label: "Emergency HP % (mid-cast, real)"
+    section: "Survival"
     type: slider
     min: 0
     max: 100
     default: 40
     description: "Real health below which Barkskin, the healthstone and the health potion fire while you are casting. Channels are never cut: during Convoke only Barkskin fires (Convoke allows defensives mid-channel), during Tranquility nothing does. Below it a hardcast may also be cut (see Cut the Cast in an Emergency). Set to 0 to turn it off."
 
-  root_cleanse:
-    label: "Break Roots by Shapeshifting"
-    section: "Defensives"
+  # ---- Mana -------------------------------------------------------
+  innervate_threshold:
+    label: "Innervate - Mana %"
+    section: "Mana"
+    type: slider
+    min: 25
+    max: 99
+    default: 70
+    description: "Innervate yourself below this mana."
+
+  mana_potion_pct:
+    label: "Mana Potion - Mana %"
+    section: "Mana"
+    type: slider
+    min: 0
+    max: 100
+    default: 30
+    description: "Mana potion below this mana."
+
+  # ---- Damage -----------------------------------------------------
+  ranged_dps:
+    label: "Ranged DPS (Sunfire/Moonfire/Wrath/Starfire)"
+    section: "Damage"
     type: checkbox
     default: true
-    description: "Shift form to break a root, using the real player.rooted self-state (not stun, not fear - there is no equivalent snare check). Never shifts while you are casting or channelling, so Tranquility, Convoke and hardcasts are not cancelled."
+    description: "Spend free globals on damage while the group is healthy (see DPS - Group HP %). With Dream of Cenarius every Wrath and Starfire also heals a nearby ally."
 
-  # ---- Dispels -----------------------------------------------------
+  dps_group_hp:
+    label: "DPS - Group HP % (effective)"
+    section: "Damage"
+    type: slider
+    min: 25
+    max: 99
+    default: 80
+    description: "Ranged DPS only runs while the most hurt group member (group.lowest, effective health) is at or above this. Healing is never held back for it: every healing list runs first and DPS only takes the globals they leave free, so this decides whether those spare globals go to damage or stay idle."
+
+  use_heart_of_the_wild:
+    label: "Heart of the Wild - Auto Use"
+    section: "Damage"
+    type: checkbox
+    default: false
+    description: "Instant-cast burst in Moonkin Form. OFF by default: the top Mythic+ Restoration Druid never presses it, and its global is worth more as a Dream of Cenarius Wrath or Starfire."
+
+  # ---- Dispels ----------------------------------------------------
   auto_dispel:
     label: "Nature's Cure (Group)"
     section: "Dispels"
@@ -316,50 +358,22 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  # ---- Damage ------------------------------------------------------
-  ranged_dps:
-    label: "Ranged DPS (Sunfire/Moonfire/Wrath/Starfire)"
-    section: "Damage"
+  # ---- Utility ----------------------------------------------------
+  root_cleanse:
+    label: "Break Roots by Shapeshifting"
+    section: "Utility"
     type: checkbox
     default: true
-    description: "Spend free globals on damage while the group is healthy (see DPS - Group HP %). With Dream of Cenarius every Wrath and Starfire also heals a nearby ally."
+    description: "Shift form to break a root, using the real player.rooted self-state (not stun, not fear - there is no equivalent snare check). Never shifts while you are casting or channelling, so Tranquility, Convoke and hardcasts are not cancelled."
 
-  dps_group_hp:
-    label: "DPS - Group HP % (effective)"
-    section: "Damage"
-    type: slider
-    min: 25
-    max: 99
-    default: 80
-    description: "Ranged DPS only runs while the most hurt group member (group.lowest, effective health) is at or above this. Healing is never held back for it: every healing list runs first and DPS only takes the globals they leave free, so this decides whether those spare globals go to damage or stay idle."
-
-  use_heart_of_the_wild:
-    label: "Auto Heart of the Wild"
-    section: "Damage"
+  auto_rez:
+    label: "Auto Revitalize / Rebirth (Mouseover)"
+    section: "Utility"
     type: checkbox
-    default: false
-    description: "Instant-cast burst in Moonkin Form. OFF by default: the top Mythic+ Restoration Druid never presses it, and its global is worth more as a Dream of Cenarius Wrath or Starfire."
+    default: true
+    description: "Revitalize out of combat, Rebirth in combat, on the ally under your mouse."
 
-  # ---- Utility -----------------------------------------------------
-  innervate_threshold:
-    label: "Innervate Mana %"
-    section: "Utility"
-    type: slider
-    min: 25
-    max: 99
-    default: 70
-    description: "Innervate yourself below this mana."
-
-  mana_potion_pct:
-    label: "Mana Potion Mana %"
-    section: "Utility"
-    type: slider
-    min: 0
-    max: 100
-    default: 30
-    description: "Mana potion below this mana."
-
-  # ---- Engine ------------------------------------------------------
+  # ---- Engine -----------------------------------------------------
   auto_target:
     label: "Auto Target (Ranged)"
     section: "Engine"
@@ -373,13 +387,6 @@ config:
         value: 2
     default: [0, 1]
     description: "In combat, target the nearest enemy when you have none, it died, or it is out of 40 yd."
-
-  auto_rez:
-    label: "Auto Revitalize / Rebirth (Mouseover)"
-    section: "Engine"
-    type: checkbox
-    default: true
-    description: "Revitalize out of combat, Rebirth in combat, on the ally under your mouse."
 
   loot_nearby:
     label: "Loot Nearby Corpses"
@@ -395,7 +402,7 @@ config:
     default: false
     description: "Stop the whole rotation while you are in Travel Form. OFF by default: the rotation keeps running, and the first thing it suggests will shift you out. Turn ON if you use Travel Form to move between packs and want it left alone — nothing at all is suggested until you leave the form."
 
-  # ---- Help --------------------------------------------------------
+  # ---- Help -------------------------------------------------------
   discord_button:
     section: "Help"
     type: button
