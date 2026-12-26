@@ -1330,3 +1330,25 @@ The 7 Ironfur lines used `use_off_gcd=1`. The expression catalog lists it as "Si
 ignored - use off_gcd=1 for real off-GCD handling" (already so in the 2026-10-24 catalog), so Ironfur was
 an on-GCD action: it waited for the global and displaced a Mangle/Thrash/Moonfire. Now `off_gcd=true`.
 SIMIA_DOCUMENTATION section 3 had listed `use_off_gcd=1` as "not confirmed to be the same"; it is not.
+
+---
+
+## 14.0.0 (2026-12-26) — off-GCD defensives, Barkskin emergency, burst TTD, no HotW hold
+
+- Barkskin (22812) and Survival Instincts (61336) have no GCD in SimC spell data, but their lines had no
+  off_gcd, unlike every other Ferraz file. Frenzied Regeneration does have a 1.5 s GCD: left alone.
+- The Barkskin override also gated "Barkskin (HP)", so a predicted buster 1-34 s away blocked it at any
+  health. barkskin_emergency_hp (45, a judgement, not measured) bypasses the whole override.
+- burst_min_ttd: SimC uses 15 (`raid_event.pull.remains>=15`); default 25 so most of the 30 s window is used.
+- Defaults for M+ 20+ at Ferraz's request, all judgement, none measured (SimC has no damage intake): barkskin_hp 60,
+  barkskin_dmg 50, survival_instincts_hp 50, healthstone 50, health_potion 35, hotw_hp 85, hotw_buster_window 8.
+  Left alone: Frenzied Regeneration 85 (from the top-1 log), SI predicted 40 (2 long charges), ironfur_dmg 20.
+- Removed hotw_max_hold / burst_unblocked. SimC 518c670, gear of 2026-12-26, Patchwerk 240 s, no hold vs
+  hold: 1T +0.2/+0.5%, 3T +1.5/+1.6%, 5T +1.4/+1.7% (two runs). Reverses the +0.95% that justified it.
+  sim/ab_test.py agrees at 3T/5T (+1.0/+0.8%) but reads -1.1% at 1T; its APL predates Ironfur at 40 rage and
+  Dream Conduit Maul, so it runs 13-16% under SimC and weighs less here.
+  The hold also gave time to gather the pack, so burst_ok waits while player.moving.time>1, except at or
+  below barkskin_hp_pct (Incarnation is max health). That part is not measurable in SimC.
+- Same session, not adopted: rage into Maul instead of Ironfur (-0.3 to -5.6%), Moonfire over Swipe at 3T
+  (about -1%). Wild Guardian on Lunar Beam and Mangle without the rage gate: noise.
+- Talents: Raider.io top 400 Guardians, 366 readable with every key 22+; this exact build is the most common (76).

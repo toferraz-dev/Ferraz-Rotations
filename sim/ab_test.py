@@ -109,7 +109,7 @@ def build(v):
 
     # --- cooldowns ------------------------------------------------------------
     lunar = 'cooldown.incarnation_guardian_of_ursoc.up|cooldown.berserk.up' if v['lunar_sync'] else ''
-    # Berserk/Incarnation after the HotW window, the way SimC orders them.
+    # The rotation no longer holds Berserk/Incarnation for the HotW weave (14.0.0).
     burst_gate = '!cooldown.heart_of_the_wild.up' if v['burst_after_hotw'] else ''
     add('actions.cooldowns=use_items')
     # Barkskin is kept because Matted Fur turns it into an absorb, which shows up
@@ -221,7 +221,7 @@ def build(v):
 
 
 DEFAULTS = dict(ironfur_off_gcd=True, gory_fur=True, raze_aoe_gate=False,
-                ironfur_rage40=False, lunar_sync=False, burst_after_hotw=True,
+                ironfur_rage40=False, lunar_sync=False, burst_after_hotw=False,
                 mf_maintain=True, mf_st_prio=False, mf_lunation=True,
                 mf_lunation_capped=False, mf_gg='late', wildpower_line=True,
                 mangle_override='none', moonfire_override='full', lc_companion=False,
@@ -238,7 +238,7 @@ VARIANTS = {
     'raze_gated':    (dict(raze_aoe_gate=True), 'Raze preso em 3+ alvos (mede o item 3)'),
     'ironfur_40':    (dict(ironfur_rage40=True), 'Dump de Ironfur em rage>=40 como o SimC'),
     'lunar_sync':    (dict(lunar_sync=True), 'Lunar Beam sincronizado com Incarnation/Berserk'),
-    'burst_early':   (dict(burst_after_hotw=False), 'Volta Incarnation/Berserk imediatos'),
+    'burst_late':    (dict(burst_after_hotw=True), 'Volta o hold: Incarnation/Berserk depois do HotW'),
     'mf_no_maintain': (dict(mf_maintain=False), 'Sem Moonfire (maintain)'),
     'mf_st_prio_back': (dict(mf_st_prio=True), 'Devolve Moonfire (ST prio)'),
     'mf_no_lunation': (dict(mf_lunation=False), 'Sem Moonfire (Lunation)'),
@@ -272,7 +272,6 @@ VARIANTS = {
     'no_hotw':       (dict(hotw_weave=False), 'Sem o weave de Heart of the Wild'),
     'aoe_at_3':      (dict(aoe_threshold=3), 'Volta o limiar de AoE para 3 alvos'),
     'aoe_at_4':      (dict(aoe_threshold=4), 'So entra na lista aoe com 4+ alvos'),
-    'combo':         (dict(burst_after_hotw=True, aoe_threshold=2), 'burst_late + aoe_at_2 juntos'),
 }
 
 

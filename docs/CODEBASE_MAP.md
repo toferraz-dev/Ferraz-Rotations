@@ -107,8 +107,6 @@ graph TB
 │   ├── Ferraz_*.simc             Baseline gear profiles the harnesses feed to SimC
 │   ├── Tassiana_*.simc            The user's own real SimC-addon character exports
 │   ├── apl*/                     Saved/generated SimC APL translations, one per rotation
-│   ├── bag_*.simc, gem*.simc,     Gear/enchant/trinket profileset sweeps (not A/B harness input -
-│   │   trinket_pairs*.simc        standalone stat-optimization runs)
 │   ├── dungeon_route.simc        M+ pull-route definition for fight_style=DungeonRoute
 │   └── tools/                    VENDORED - SimulationCraft binary distribution. Do not read.
 │

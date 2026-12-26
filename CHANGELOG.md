@@ -2,6 +2,17 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-26
+
+### Guardian · Mythic+ · v14.0.0
+- Fixed: Barkskin and Survival Instincts waited for the global cooldown. They now go out instantly, in the middle of a global if needed.
+- Fixed: Barkskin could stay locked while you were dying, because it was being saved for a tank buster or because the pack was almost dead. New *Barkskin - Emergency HP %* slider (45% by default): below it, Barkskin fires as soon as it is ready.
+- New: *Incarnation - Min Pull Time Left* slider (25 seconds by default). Incarnation is no longer spent on a trash pull that is about to end. Bosses ignore it. Lunar Beam also skips trash with less than 8 seconds left.
+- Changed: Incarnation no longer waits for the Heart of the Wild weave, about +1% to +1.5% damage at 3 to 5 targets in SimulationCraft and between -1% and +0.5% on a single target. It waits while you are still running with the pack, unless your health is low. The *Max Wait for Heart of the Wild* slider is gone.
+- Changed: the settings panel is reorganized so related sliders sit together. Every health threshold, healthstone and health potion included, is in *Survival*, with a short note on how to tune it. Next come *Burst & Trinkets*, *Heart of the Wild* and *Rage*. Names follow one pattern (spell, then what it changes), with seconds marked. Your saved settings are kept.
+- Changed: the default settings are now tuned for Mythic+ 20 and higher, where hits are bigger and packs live longer. Barkskin: 60% health (was 50) and 50% predicted (was 40). Survival Instincts: 50% health (was 40). Healthstone 50% (was 40), health potion 35% (was 25). The Heart of the Wild weave needs 85% health (was 80) and no tank buster within 8 seconds (was 6). Settings you already saved are kept, so reset them in the panel to get the new values.
+- Changed: the recommended talents are now the most common build among the top-ranked Guardians doing +22 and higher (Moondust and The Light of Elune). The other popular variants sim within about 1% of it.
+
 ## 2026-12-24
 
 ### Balance · Raid · v17.0.0
