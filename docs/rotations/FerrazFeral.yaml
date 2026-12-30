@@ -1,5 +1,5 @@
 
-version: "20.0.0"
+version: "20.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.1.0"
 
   hp_legend:
     section: "Info"
@@ -131,8 +131,8 @@ config:
     label: "Spread Rake (swaps your target)"
     section: "Damage"
     type: checkbox
-    default: false
-    description: "For big pulls. With 3+ enemies in melee it swaps to the nearest enemy until 4 of them carry your Rake. It stops when the pull has under 8 s left, never swaps off a boss or off a target that is casting, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it. Needs the AoE toggle on. Simia cannot choose who it swaps to, so your priority target changes, also during Incarnation, and Ferocious Bite follows it. Leave off for normal pulls or when one enemy has to die first."
+    default: true
+    description: "For big pulls. With 3+ enemies in melee it swaps to the nearest enemy until 4 of them carry your Rake. It stops when the pull has under 8 s left, never swaps off a boss or off a target that is casting, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it. Needs the AoE toggle on. Simia cannot choose who it swaps to, so your priority target changes, also during Incarnation, and Ferocious Bite follows it. Turn off when one enemy has to die first."
 
   # ---- Survival ---------------------------------------------------
   tuning_note:

@@ -1178,6 +1178,11 @@ builds), so no SimC run.
   listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
   both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
 
+## 20.1.0 (2026-12-30) — Spread Rake on by default
+
+- Ferraz's choice. SimC (v20 gates): about +1.7 to 2.9% on 3-8 targets, tie on the route. The swap itself is still
+  not confirmed in game.
+
 ## 20.0.0 (2026-12-30) — Spread Rake never swapped on dummies
 
 - Ferraz: option on, no swap on training dummies. Likely cause, from reading the conditions (no in-game log): the

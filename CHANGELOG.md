@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-30
 
+### Feral · Mythic+ · v20.1.0
+- Changed: *Spread Rake* is now on by default. On pulls of 3 or more enemies your target will change by itself. Turn it off in *Damage* when one enemy has to die first.
+
 ### Feral · Mythic+ · v20.0.0
 - Fixed: *Spread Rake* almost never found a moment to swap. It was off during Incarnation and in the last 15 seconds of a pull, which together cover most of a normal one. It now also works during Incarnation and until the pull has 8 seconds left. In SimulationCraft this is worth about 2% on a 30 second pull of 5 enemies, where the old rules gave nothing.
 - Fixed: *Spread Rake* also did not swap when any enemy outside the pull stood within 20 yards, or on boss-level training dummies. It now swaps in both cases, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it.
