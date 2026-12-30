@@ -1,5 +1,5 @@
 
-version: "17.2.0"
+version: "18.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 17.2.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 18.0.0"
 
   hp_legend:
     section: "Info"
@@ -168,6 +168,15 @@ config:
     max: 100
     default: 40
     description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
+
+  defensive_stack_hp:
+    section: "Survival"
+    label: "Defensives - Stack Below HP % (real)"
+    type: slider
+    min: 0
+    max: 100
+    default: 30
+    description: "Above this real health Barkskin and Survival Instincts take turns: the low-health lines never use one while the other is active, so they cover more time. At or below it both go out together. A predicted hit can still use both when one is not enough."
 
   panic_bear_hp_pct:
     label: "Panic Bear Form - HP % (real)"
@@ -397,9 +406,10 @@ lists:
 
   defensives:
     - barkskin,name="Barkskin (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
-    - survival_instincts,name="Survival Instincts (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.survival_instincts_dmg_pct
-    - survival_instincts,name="Survival Instincts (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.survival_instincts_hp_pct
-    - barkskin,name="Barkskin (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.barkskin_hp_pct
+    - survival_instincts,name="Survival Instincts (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.survival_instincts_dmg_pct&lastcast.barkskin>=1
+    # One at a time above defensive_stack_hp. The lastcast checks cover the moment before the new buff shows up.
+    - barkskin,name="Barkskin (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.barkskin_hp_pct&(buff.survival_instincts.down&lastcast.survival_instincts>=1|health.pct<=config.defensive_stack_hp)
+    - survival_instincts,name="Survival Instincts (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.survival_instincts_hp_pct&(buff.barkskin.down&lastcast.barkskin>=1|health.pct<=config.defensive_stack_hp)
 
   cooldown:
     - trinket_1,name="Trinket 1 (Burst Sync)",if=var.cd_ready&config.use_trinket_1&trinket_1.ready&(var.trinkets_ttd_ok|var.manual_go)&var.trinket_sync_ok

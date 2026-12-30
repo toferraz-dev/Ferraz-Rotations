@@ -1358,3 +1358,11 @@ SIMIA_DOCUMENTATION section 3 had listed `use_off_gcd=1` as "not confirmed to be
 - The line only asked for Bear Form, so it spent Barkskin on the pull and on every cooldown, which made the
   HP and predicted-damage sliders mostly irrelevant. Reported in game by Ferraz. 14.0.0 made it worse by
   adding off_gcd and range_check=none to it. Do not bring it back: Barkskin is reactive here.
+
+## 16.0.0 (2026-12-30) — staggered defensives, Lunar Beam needs an enemy in melee
+
+- Low-health lines stagger Barkskin and Survival Instincts above defensive_stack_hp (30, a judgement). SI used to be
+  listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
+  both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
+- Lunar Beam reads var.melee_engaged like Incarnation. A mouseover Moonfire pull starts combat before the pack arrives.
+- Known gap, left as is by Ferraz: root cleanse needs Barkskin or SI up, rare since 15.0.0 removed Barkskin on cooldown.

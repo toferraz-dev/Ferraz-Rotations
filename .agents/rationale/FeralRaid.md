@@ -642,3 +642,10 @@ both read 0 on every build:
 Fixed to `<?` (MAX). On the M+ profile, trinkets on cooldown instead of synced measured
 -1.04% in DungeonSlice and noise on Patchwerk single target; not re-measured on the raid
 build.
+
+## 13.0.0 (2026-12-30) — melee range on the burst, staggered defensives
+
+- Low-health lines stagger Barkskin and Survival Instincts above defensive_stack_hp (30, a judgement). SI used to be
+  listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
+  both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
+- Berserk, Incarnation, Convoke, trinkets and potion need target.in_melee, like cd_ready in the M+ file.

@@ -1,5 +1,5 @@
 
-version: "18.0.0"
+version: "19.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 18.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 19.0.0"
 
   hp_legend:
     section: "Info"
@@ -177,13 +177,6 @@ config:
     default: true
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. This is an independent switch: turning Soothe Enrage off does not disable it. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
-  engine_affix_devour:
-    label: "Dispel Devouring Rift (Affix)"
-    section: "Dispels"
-    type: checkbox
-    default: true
-    description: "Remove Corruption on Devouring Rift (440313), you first."
-
   # ---- Utility ----------------------------------------------------
   root_cleanse:
     label: "Break Roots by Shapeshifting"
@@ -246,17 +239,21 @@ config:
 variables:
   eclipse_down: buff.eclipse_solar.down&buff.eclipse_lunar.down
   cd_active: buff.celestial_alignment.up
-  burst_ready: cooldown.celestial_alignment.ready
-  opener: var.burst_ready&!var.cd_active
+  dots_up: debuff.moonfire.up&debuff.sunfire.up
+
+  # Mark of the Wild in combat (after a battle res, a late joiner): only for you or a living ally in range,
+  # since a dead or far member would recast it every 10s. Not in the burst window, not in Bear Form.
+  motw_combat: "!var.cd_active&buff.bear_form.down&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
 
   # Bear entry and exit read the same two reasons. 1261872 = HotW Bear morph (+max health, 20s);
   # the name heart_of_the_wild covers 8 spell ids, so the buff is read by id.
   panic_bear_ready: "!buff.bear_form.up&((health.pct<=config.frenzied_regen_hp&cooldown.frenzied_regeneration.ready&buff.frenzied_regeneration.down)|(config.hotw_bear_defensive&health.effective.pct<=config.hotw_bear_hp&(cooldown.heart_of_the_wild.ready|buff.1261872.up)))"
   bear_defensive_active: (health.pct<=config.frenzied_regen_hp&(cooldown.frenzied_regeneration.ready|buff.frenzied_regeneration.up))|(config.hotw_bear_defensive&health.effective.pct<=config.hotw_bear_hp&(cooldown.heart_of_the_wild.ready|buff.1261872.up))
 
-# Build: Keeper of the Grove, Celestial Alignment + Convoke the Spirits + Force of Nature + Sunseeker Mushroom.
-# Burst = Force of Nature (treants, opens the Harmony of the Grove window), Celestial Alignment on the next
-# global, Convoke the Spirits inside the window. SimC kotg profile on this build: Wrath is the single-target
+# Build: Keeper of the Grove, Celestial Alignment + Convoke the Spirits + Force of Nature.
+# Force of Nature on cooldown (treants, opens the 10 s Harmony of the Grove window), Celestial Alignment on the
+# next global when it is ready, Convoke the Spirits inside the Harmony window with or without Celestial Alignment.
+# Sunseeker Mushroom is passive (Sunfire procs it). SimC kotg profile on this build: Wrath is the single-target
 # filler (Starfire only with 3+ targets) and Eclipse is the normal Solar/Lunar pair.
 # Numeric ids where the name also matches a talent passive:
 #   450360 Touch the Cosmos free proc (talent 450356), 279709 Starlord buff (talent 202345),
@@ -282,7 +279,6 @@ lists:
     - interact_target,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&loot_nearby
     - interact_mouseover,delay=350,if=config.engine_loot_nearby&(!player.combat|enemies.10y=0)&mouseover.lootable&mouseover.range<=5
 
-    - remove_corruption,delay=500,range_check=none,name="Devouring Rift (Affix, Self)",if=config.engine_affix_devour&player.debuff.440313.up.any&(!target.exists|target.enemy)
 
     - pool_resource,resource=rage,for_next=1,if=config.engine_auto_brez&mouseover.dead&mouseover.friendly&mouseover.unitframe&buff.bear_form.up&cooldown.rebirth.ready
     - rebirth.mouseover,name="Rebirth (Mouseover)",if=config.engine_auto_brez&mouseover.dead&mouseover.friendly&mouseover.unitframe&player.combat
@@ -304,8 +300,6 @@ lists:
   dispels:
     # player.dispelable.list skips Simia's conditional dispel entries (written with cycle.*, there is no cycle unit here),
     # so Heartstop Poison (Murder Row) never counts. Cleansed at 3 stacks (Simia's rule waits for 4).
-    - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Heartstop Poison, Self)",if=player.debuff.1216590.stacks.any>=3&(!target.exists|target.enemy)
-    - remove_corruption,delay=500,range_check=none,name="Remove Corruption (Self)",if=player.dispelable.list&(!target.exists|target.enemy)
     - soothe.mouseover,name="Soothe Enrage (Mouseover)",range_check=mouseover,if=config.soothe_mouseover&mouseover.exists&mouseover.enemy&mouseover.attackable&!mouseover.dead&mouseover.combat&mouseover.purgeable.enrage
     - soothe,name="Soothe (Enrage)",if=config.auto_purge_enrage&target.purgeable.enrage
 
@@ -332,6 +326,7 @@ lists:
 
   heal_support:
     - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (Combat)",range_check=none,if=player.combat&var.motw_combat&lastcast.mark_of_the_wild>=10
     - thorn_bloom,name="Thorn Bloom",if=group.count(cycle.health.effective.pct<config.thorn_bloom_threshold)>=config.thorn_bloom_members&target.valid&target.enemy&!target.dead&target.range<=40
 
   moving_st:
@@ -359,15 +354,13 @@ lists:
     - solar_eclipse,name="Solar Eclipse",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse",if=var.eclipse_down
 
-    - force_of_nature,name="Force of Nature (in Celestial Alignment)",if=var.cd_active
-    - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_active&buff.428735.up&(astral_power<40|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
+    - convoke_the_spirits,name="Convoke the Spirits",if=buff.428735.up&(astral_power<40|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
     - convoke_the_spirits,name="Convoke the Spirits (Fight End)",if=fight_remains<6
 
     - starsurge,name="Starsurge (Proc)",if=buff.450360.react
     - starsurge,name="Starsurge (In Eclipse)",if=!var.eclipse_down&astral_power>=40
     - starsurge,name="Starsurge (AP Capping)",if=var.eclipse_down&astral_power.deficit<20
 
-    - wild_mushroom,name="Sunseeker Mushroom",if=buff.eclipse_solar.up&cooldown.wild_mushroom.charges>=1
     - starfire,name="Starfire (3+ Targets)",if=enemies.combat.40y>2
     - wrath,name="Wrath (Filler)"
 
@@ -376,41 +369,21 @@ lists:
     - moonfire,name="Moonfire (Refresh)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down)&(!talent.treants_of_the_moon|buff.428735.down)
     - solar_eclipse,name="Solar Eclipse",if=var.eclipse_down
     - lunar_eclipse,name="Lunar Eclipse",if=var.eclipse_down
-    - force_of_nature,name="Force of Nature (in Celestial Alignment)",if=var.cd_active
-    - convoke_the_spirits,name="Convoke the Spirits",if=var.cd_active&buff.428735.up&(astral_power<50|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
+    - convoke_the_spirits,name="Convoke the Spirits",if=buff.428735.up&(astral_power<50|buff.450360.react&astral_power.deficit>60|buff.428735.remains<5)
     - convoke_the_spirits,name="Convoke the Spirits (Fight End)",if=fight_remains<6
     - starfall,name="Starfall (Proc)",if=buff.450360.react
     - starfall,name="Starfall (AP Dump)",if=(astral_power>50)&target.time_to_die>5
     - starsurge,name="Starsurge (Proc under Starfall)",if=buff.starfall.up&buff.450360.react
     - starsurge,name="Starsurge (AP Dump under Starfall)",if=buff.starfall.up&astral_power>80&buff.279709.stack<3
-    - wild_mushroom,name="Sunseeker Mushroom",if=buff.eclipse_solar.up&cooldown.wild_mushroom.charges>=1
     - starfire,name="Starfire (3+ Targets)",if=enemies.combat.40y>2
     - wrath,name="Wrath (Filler)"
 
-  opener_st:
-    - moonfire,name="Moonfire (Opener)",if=(debuff.moonfire.remains<2|debuff.moonfire.refreshable&var.eclipse_down)&(!talent.treants_of_the_moon|buff.428735.down)
-    - sunfire,name="Sunfire (Opener)",if=debuff.sunfire.remains<2|debuff.sunfire.refreshable&var.eclipse_down
-    - solar_eclipse,name="Solar Eclipse (Opener)",if=var.eclipse_down
-    - lunar_eclipse,name="Lunar Eclipse (Opener)",if=var.eclipse_down
-    - wild_mushroom,name="Sunseeker Mushroom (Opener)"
-    - force_of_nature,name="Force of Nature (Opener)",if=!var.cd_active
-    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!var.cd_active&!cooldown.force_of_nature.ready
-    - starsurge,name="Starsurge (Ascendant Stars or Proc)",if=buff.ascendant_stars.up|buff.450360.react
-    - starsurge,name="Starsurge (Opener AP Dump)",if=astral_power>80
-    - wrath,name="Wrath (Opener Filler)"
-
-  opener_aoe:
-    - sunfire,name="Sunfire (Opener)",if=debuff.sunfire.refreshable
-    - moonfire,name="Moonfire (Opener)",if=debuff.moonfire.refreshable&(!talent.treants_of_the_moon|buff.428735.down)
-    - solar_eclipse,name="Solar Eclipse (Opener)",if=var.eclipse_down
-    - lunar_eclipse,name="Lunar Eclipse (Opener)",if=var.eclipse_down
-    - wild_mushroom,name="Sunseeker Mushroom (Opener)"
-    - force_of_nature,name="Force of Nature (Opener)",if=!var.cd_active
-    - celestial_alignment,name="Celestial Alignment (Opener)",global_delay=500,if=!var.cd_active&!cooldown.force_of_nature.ready
-    - starfall,name="Starfall (Opener)",if=astral_power>50|buff.ascendant_stars.up
-    - starsurge,name="Starsurge (Opener, Ascendant Stars)",if=buff.starfall.up&buff.ascendant_stars.up
-    - starfire,name="Starfire (Opener)",if=enemies.combat.40y>2
-    - wrath,name="Wrath (Opener)"
+  # Called before the moving and standing lists, so it works on the run and nothing gets stuck when you hold
+  # cooldowns. Neither spell waits for the other's window: holding Force of Nature and Convoke for Celestial
+  # Alignment cost about 8% (SimC, see rationale). DoTs first: Moonfire is not refreshed under Harmony of the Grove.
+  burst:
+    - force_of_nature,name="Force of Nature",if=var.dots_up
+    - celestial_alignment,name="Celestial Alignment",global_delay=500,if=var.dots_up&!var.cd_active&!cooldown.force_of_nature.ready
 
   main:
     - bear_form,name="Root Cleanse (to Bear)",if=config.root_cleanse&player.rooted&!player.casting&!player.channeling&!buff.bear_form.up
@@ -442,8 +415,7 @@ lists:
     # Mouseover DoT spreading sits above every damage list. Called only from `aoe` before, it was never
     # reached while moving (moving_aoe ends on unconditional DoT fillers) or during the opener.
     - call_action_list,name=mouseover_dots,if=enemies.combat.40y>1
-    - call_action_list,name=opener_aoe,if=var.opener&enemies.combat.40y>1
-    - call_action_list,name=opener_st,if=var.opener&enemies.combat.40y<=1
+    - call_action_list,name=burst
     - call_action_list,name=moving_aoe,if=player.moving&enemies.combat.40y>1
     - call_action_list,name=moving_st,if=player.moving&enemies.combat.40y<=1
     - call_action_list,name=st,if=enemies.combat.40y<=1

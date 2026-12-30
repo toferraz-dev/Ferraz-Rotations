@@ -2077,3 +2077,8 @@ rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 
 - Fluid Form return also fires on the move when Ascendant Fires (1263363) makes Starfire instant. The explicit
   Moonkin Form line stays for moving without that buff, where Starfire cannot be cast. Not tested in game.
+
+## 21.0.0 (2026-12-30) — off-GCD trinkets and potion, Mark of the Wild in combat
+
+- Trinkets and potion got off_gcd/ignore_queue like the Raid file.
+- Mark of the Wild in combat, same check as Guardian/Feral, outside cd_active and Bear Form.

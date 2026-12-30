@@ -1107,3 +1107,8 @@ The in-combat line counted `group.count(cycle.buff.mark_of_the_wild.down.any)`, 
 User: `cycle.is_player` is deprecated, use `cycle.self`. The catalog (lastUpdated 2026-10-24) still lists only
 `cycle.is_player`; renamed on the user's word. If `cycle.self` does not resolve, every self line (self Lifebloom,
 self Swiftmend, self dispels) reads false: check a /simia snapshot.
+
+## 33.0.0 (2026-12-30) — optional Ironbark before tank busters
+
+- Same line as M+, default off: encounter.next_tank does not say which tank is hit and no cycle.* aggro property is
+  catalogued, so it takes the lowest-health tank. Ironbark (102342) has no GCD: off_gcd added, as in M+.

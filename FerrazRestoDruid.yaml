@@ -1,4 +1,4 @@
-version: "41.2.0"
+version: "42.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -23,7 +23,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 41.2.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 42.0.0"
 
   hp_legend:
     section: "Info"
@@ -211,7 +211,14 @@ config:
     min: 25
     max: 99
     default: 70
-    description: "Use Ironbark when the target is below this health. HP% only - no incoming-damage form exists for a unit other than the player, so unlike Barkskin, Ironbark cannot react before the hit lands."
+    description: "Use Ironbark when the target is below this health. Reacts to health only. The Tank Buster option below is the one that goes out before the hit."
+
+  ironbark_buster:
+    label: "Ironbark - Tank Buster (Encounter Timeline)"
+    section: "Healing Cooldowns"
+    type: checkbox
+    default: true
+    description: "Ironbark the tank up to 2 s before a medium or high severity tank hit on the boss's Encounter Timeline, at any health and whatever Ironbark - Target says. Bosses only: trash has no timeline."
 
   ironbark_target:
     label: "Ironbark - Target"
@@ -464,6 +471,7 @@ lists:
   defensives:
     - barkskin,name="Barkskin",off_gcd=true,ignore_queue=true,if=(health.effective.pct-incoming.pct)<=config.barkskin_incoming_pct
     # !cycle.self: you are not a tank (logs showed the healer taking Ironbark with Tanks Only).
+    - ironbark,name="Ironbark (Tank Buster)",off_gcd=true,ignore_queue=true,cycle=tanks,cycle_order=health.pct,if=config.ironbark_buster&encounter.next_tank.up&encounter.next_tank.severity>=1&encounter.next_tank.remains<=2&!cycle.self&cycle.buff.ironbark.down&cycle.range<=40
     - ironbark,name="Ironbark (Tank)",off_gcd=true,ignore_queue=true,cycle=tanks,cycle_order=health.pct,if=config.ironbark_target=1&!cycle.self&cycle.health.pct<config.ironbark_threshold&cycle.buff.ironbark.down
     - ironbark,name="Ironbark (Members)",off_gcd=true,ignore_queue=true,cycle=members,cycle_order=health.pct,if=config.ironbark_target=2&cycle.health.pct<config.ironbark_threshold&cycle.buff.ironbark.down
     - bear_form,name="Panic Bear",if=health.pct<config.frenzied_regen_threshold&!buff.bear_form.up&cooldown.frenzied_regeneration.ready&!buff.incarnation_tree_of_life.up

@@ -1,5 +1,5 @@
 
-version: "20.1.0"
+version: "21.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -18,7 +18,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.1.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 21.0.0"
 
   hp_legend:
     section: "Info"
@@ -332,6 +332,10 @@ variables:
 
   burst_window: var.cd_active
 
+  # Mark of the Wild in combat (after a battle res, a late joiner): only for you or a living ally in range,
+  # since a dead or far member would recast it every 10s. Not in the burst window, not in Bear Form.
+  motw_combat: "!var.cd_active&buff.bear_form.down&(buff.mark_of_the_wild.down.any|group.count(cycle.buff.mark_of_the_wild.down.any&cycle.health.pct>0&cycle.range<=40)>0)"
+
   bear_defensive_active: health.pct<=config.frenzied_regen_hp&(cooldown.frenzied_regeneration.ready|buff.frenzied_regeneration.up)
 
 
@@ -353,9 +357,9 @@ lists:
     - solar_beam.focus,name="Solar Beam (Focus)",if=interrupt.focus.check
 
   trinkets:
-    - trinket_1,delay=150,name="Trinket 1",if=config.use_trinket_1&trinket_1.ready&player.combat&var.burst_window
-    - trinket_2,delay=150,name="Trinket 2",if=config.use_trinket_2&trinket_2.ready&player.combat&var.burst_window
-    - combat_potion,delay=150,name="Combat Potion",if=config.use_potion&combat_potion.ready&player.combat&var.burst_window
+    - trinket_1,off_gcd=true,ignore_queue=true,delay=150,name="Trinket 1",if=config.use_trinket_1&trinket_1.ready&player.combat&var.burst_window
+    - trinket_2,off_gcd=true,ignore_queue=true,delay=150,name="Trinket 2",if=config.use_trinket_2&trinket_2.ready&player.combat&var.burst_window
+    - combat_potion,off_gcd=true,ignore_queue=true,delay=150,name="Combat Potion",if=config.use_potion&combat_potion.ready&player.combat&var.burst_window
 
   engine:
     - queue_spell,if=!player.casting&!player.channeling
@@ -407,6 +411,7 @@ lists:
 
   heal_support:
     - mark_of_the_wild,name="OOC Mark of the Wild",range_check=none,if=!player.combat&(group.count(cycle.buff.mark_of_the_wild.down.any)>0|buff.mark_of_the_wild.down.any|action.mark_of_the_wild.overlayed)&lastcast.mark_of_the_wild>=10
+    - mark_of_the_wild,name="Mark of the Wild (Combat)",range_check=none,if=player.combat&var.motw_combat&lastcast.mark_of_the_wild>=10
     - thorn_bloom,name="Thorn Bloom",if=group.count(cycle.health.effective.pct<config.thorn_bloom_threshold)>=config.thorn_bloom_members&target.valid&target.enemy&!target.dead&target.range<=40
 
   mouseover_dots:

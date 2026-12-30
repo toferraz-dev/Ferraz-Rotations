@@ -4,6 +4,34 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-30
 
+### Balance · Raid · v19.0.0
+- Fixed: Force of Nature and Convoke the Spirits were saved for Celestial Alignment and lost casts. Force of Nature now goes out on cooldown and Convoke inside every Harmony of the Grove window. In SimulationCraft this is worth about 6 to 9% damage from 1 to 6 targets.
+- Fixed: holding your cooldowns, or moving while Celestial Alignment was ready, left the rotation stuck in its opener. The opener is gone; Force of Nature and Celestial Alignment now also go out on the move.
+- New: Mark of the Wild is reapplied in combat when you or a living ally in range is missing it, for example after a battle res. It waits outside the burst window.
+- Removed: Sunseeker Mushroom casts (it is passive) and Remove Corruption with its Devouring Rift option (this build does not have the spell).
+
+### Balance · Mythic+ · v21.0.0
+- Changed: trinkets and the combat potion no longer wait for the global cooldown.
+- New: Mark of the Wild is reapplied in combat when you or a living ally in range is missing it, for example after a battle res. It waits outside the burst window.
+
+### Guardian · Mythic+ · v16.0.0
+- Fixed: Barkskin and Survival Instincts no longer go out one right after the other at low health. They take turns to cover more time, and only stack at 30% health or less (new slider *Defensives - Stack Below HP*). A predicted big hit can still use both.
+- Fixed: Lunar Beam now waits for an enemy within 8 yards, so it is not dropped before the pack arrives.
+
+### Feral · Mythic+ · v18.0.0
+- Fixed: Barkskin and Survival Instincts no longer go out one right after the other at low health. They take turns to cover more time, and only stack at 30% health or less (new slider *Defensives - Stack Below HP*). A predicted big hit can still use both.
+
+### Feral · Raid · v13.0.0
+- Fixed: Berserk, Incarnation, Convoke the Spirits, trinkets and the combat potion are no longer used while you are out of melee range.
+- Fixed: Barkskin and Survival Instincts no longer go out one right after the other at low health. They take turns to cover more time, and only stack at 30% health or less (new slider *Defensives - Stack Below HP*). A predicted big hit can still use both.
+
+### Restoration · Mythic+ · v42.0.0
+- New: on bosses, Ironbark goes on the tank just before a tank buster shown on the Encounter Timeline, even at full health. Turn off *Ironbark - Tank Buster* to keep it for low health only.
+
+### Restoration · Raid · v33.0.0
+- New: optional Ironbark just before a tank buster (*Ironbark - Tank Buster*). Off by default, because with two tanks the timeline does not say which one gets hit.
+- Fixed: Ironbark no longer waits for the global cooldown.
+
 ### Guardian · Mythic+ · v15.0.0
 - Fixed: Barkskin was used the moment you entered combat, and again every time it came off cooldown, even at full health. It is now kept for a predicted big hit or low health, following the Barkskin settings in *Survival*.
 

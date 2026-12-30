@@ -1873,3 +1873,8 @@ The in-combat line counted `group.count(cycle.buff.mark_of_the_wild.down.any)`, 
 User: `cycle.is_player` is deprecated, use `cycle.self`. The catalog (lastUpdated 2026-10-24) still lists only
 `cycle.is_player`; renamed on the user's word. If `cycle.self` does not resolve, every self line (self Lifebloom,
 self Swiftmend, self dispels) reads false: check a /simia snapshot.
+
+## 42.0.0 (2026-12-30) — Ironbark before tank busters
+
+- encounter.next_tank (Encounter Timeline, bosses only), severity >=1, 2 s ahead. No per-unit incoming damage exists for
+  allies, but the timeline is not per unit and M+ has one tank. Not tested in game.

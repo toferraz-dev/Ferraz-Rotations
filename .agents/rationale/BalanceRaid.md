@@ -899,3 +899,17 @@ Reported on Guardian: Mark of the Wild was not being cast. Every MotW line read 
 Now also group.count(cycle.buff.mark_of_the_wild.down.any)>0, the check the official Simia
 rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 ```
+
+## 19.0.0 (2026-12-30) — opener lists removed, FoN and Convoke no longer tied to Celestial Alignment
+
+- 17.0.0 tied Force of Nature and Convoke to CA. SimC 518c670, gear of 2026-12-26 with bag swaps (Gebbo + Flask),
+  Patchwerk 300 s, target_error 0.25, this file translated to an APL: untied is +7.6/+8.1% at 1 target (two runs),
+  +8.9% at 2, +6.9/+7.4% at 3, +6.3% at 6. Per fight: Convoke 3.7 -> 5.7, FoN 3.1 -> 5.7, CA unchanged at 4.1.
+- Holding FoN or Convoke for a CA due in 10/20/30/40 s, requiring Eclipse for FoN, or pooling Astral Power before CA:
+  all inside noise or slightly worse. Kept the simplest form.
+- The opener lists ran while CA was ready, so with cooldowns held they never ended, and they came before the moving
+  lists while ending on Wrath. Replaced by `burst`, called before the moving lists.
+- wild_mushroom removed: Sunseeker Mushroom (468936) is passive and shares a choice node with Wild Mushroom.
+- Remove Corruption lines and engine_affix_devour removed: not talented. Bring them back with the talent.
+- Mark of the Wild in combat, same check as Guardian/Feral, outside cd_active and Bear Form.
+- sim/ab_test_balance_raid.py still models the old Elune's Chosen build. The translation above was a throwaway script.

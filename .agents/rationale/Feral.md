@@ -1171,3 +1171,9 @@ builds), so no SimC run.
 - The `berserk` line stays: Incarnation was cast through it in the 2026-12-19 snapshot.
 - `sim/rotation_sim.py` evaluates `<?` and `>?` swapped (documentation: `<?` is MAX). Patched in memory
   for the check above, not fixed in the file.
+
+## 18.0.0 (2026-12-30) — staggered defensives
+
+- Low-health lines stagger Barkskin and Survival Instincts above defensive_stack_hp (30, a judgement). SI used to be
+  listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
+  both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.

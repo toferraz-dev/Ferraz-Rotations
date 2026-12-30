@@ -1,5 +1,5 @@
 
-version: "15.0.0"
+version: "16.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -27,7 +27,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 15.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 16.0.0"
 
   hp_legend:
     section: "Info"
@@ -94,6 +94,15 @@ config:
     default: 40
     description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
+  defensive_stack_hp:
+    section: "Survival"
+    label: "Defensives - Stack Below HP % (real)"
+    type: slider
+    min: 0
+    max: 100
+    default: 30
+    description: "Above this real health Barkskin and Survival Instincts take turns: the low-health lines never use one while the other is active, so they cover more time. At or below it both go out together. A predicted hit can still use both when one is not enough."
+
   frenzied_regeneration_hp_pct:
     section: "Survival"
     label: "Frenzied Regeneration - HP % (effective)"
@@ -143,7 +152,7 @@ config:
     label: "Lunar Beam - Only When Standing"
     type: checkbox
     default: true
-    description: "Hold Lunar Beam once you have been moving for more than 1 s. It is a ground effect, so running out of it wastes it. Apart from this switch, it is never cast on a trash pull with less than 8 s left."
+    description: "Hold Lunar Beam once you have been moving for more than 1 s. It is a ground effect, so running out of it wastes it. Apart from this switch, it always needs an enemy within 8 yards and is never cast on a trash pull with less than 8 s left."
 
   trinket_sync_burst:
     section: "Burst & Trinkets"
@@ -398,17 +407,18 @@ lists:
   defensives:
     # Barkskin and Survival Instincts are off the GCD: off_gcd fires them during the global instead of after it.
     - barkskin,name="Barkskin (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.barkskin_dmg_pct
-    - survival_instincts,name="Survival Instincts (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.survival_instincts_dmg_pct
-    - survival_instincts,name="Survival Instincts (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.survival_instincts_hp_pct
+    - survival_instincts,name="Survival Instincts (Predicted Damage)",off_gcd=true,ignore_queue=true,range_check=none,if=(health.effective.pct-incoming.mitigated.pct)<=config.survival_instincts_dmg_pct&lastcast.barkskin>=1
+    # One at a time above defensive_stack_hp. The lastcast checks cover the moment before the new buff shows up.
+    - barkskin,name="Barkskin (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.barkskin_hp_pct&(buff.survival_instincts.down&lastcast.survival_instincts>=1|health.pct<=config.defensive_stack_hp)
+    - survival_instincts,name="Survival Instincts (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.survival_instincts_hp_pct&(buff.barkskin.down&lastcast.barkskin>=1|health.pct<=config.defensive_stack_hp)
     - frenzied_regeneration,name="Frenzied Regeneration",range_check=none,if=health.effective.pct<=config.frenzied_regeneration_hp_pct&buff.frenzied_regeneration.down
-    - barkskin,name="Barkskin (HP)",off_gcd=true,ignore_queue=true,range_check=none,if=health.pct<=config.barkskin_hp_pct
 
   cooldowns:
     - trinket_1,name="Trinket 1 (Burst Forced)",off_gcd=true,ignore_queue=true,if=trinket_1.ready&player.combat&var.burst_active
     - trinket_2,name="Trinket 2 (Burst Forced)",off_gcd=true,ignore_queue=true,if=trinket_2.ready&player.combat&var.burst_active
     - combat_potion,name="Combat Potion (Burst Forced)",off_gcd=true,ignore_queue=true,if=config.use_potion&combat_potion.ready&player.combat&var.burst_active
 
-    - lunar_beam,name="Lunar Beam",if=target.valid&var.lunar_beam_ttd_ok&(!config.lunar_beam_moving_check|player.moving.time<=1)
+    - lunar_beam,name="Lunar Beam",if=target.valid&var.melee_engaged&var.lunar_beam_ttd_ok&(!config.lunar_beam_moving_check|player.moving.time<=1)
 
     - berserk,name="Berserk",if=target.valid&var.melee_engaged&var.burst_ok
     - incarnation_guardian_of_ursoc,name="Incarnation",if=target.valid&var.melee_engaged&var.burst_ok
