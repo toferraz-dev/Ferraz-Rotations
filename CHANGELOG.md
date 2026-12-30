@@ -4,6 +4,11 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-30
 
+### Feral · Mythic+ · v19.0.0
+- New recommended build: Rip and Tear replaces Hunger for Battle, and Tiger Dash replaces Wild Charge. Still Incarnation. In SimulationCraft it is worth about 2.5% on one target, 4.8% on five and 1% over a dungeon route. Copy the new string from *Talents*.
+- Changed: on a single target Rip is only refreshed when it is about to run out, no longer early just because Tiger's Fury is up. That leaves about 3 more Ferocious Bites per 5 minute fight for the same damage.
+- New option, off by default: *Spread Rake* swaps your target on big pulls until 4 enemies carry your Rake. In SimulationCraft it is worth about 1 to 2% on 3 to 8 targets that live for the whole fight, and nothing over a normal dungeon route. It changes your priority target, so turn it on only for pulls where that does not matter.
+
 ### Balance · Raid · v19.0.0
 - Fixed: Force of Nature and Convoke the Spirits were saved for Celestial Alignment and lost casts. Force of Nature now goes out on cooldown and Convoke inside every Harmony of the Grove window. In SimulationCraft this is worth about 6 to 9% damage from 1 to 6 targets.
 - Fixed: holding your cooldowns, or moving while Celestial Alignment was ready, left the rotation stuck in its opener. The opener is gone; Force of Nature and Celestial Alignment now also go out on the move.

@@ -1,5 +1,5 @@
 
-version: "18.0.0"
+version: "19.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 18.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 19.0.0"
 
   hp_legend:
     section: "Info"
@@ -27,7 +27,7 @@ config:
     section: "Talents"
     type: copy_text
     label: "Recommended Talent String"
-    text: "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZYmZmZMmNjtZWmxMjZGAAAAWCmNDPgZG1MmFzMzMLjZYAAAAAAMwAAAAoZWmlZmZABWgZmBYhBDAAgZ2wA"
+    text: "CcGADBD3hSPCL9Y9gz68WcKvMAAAAAAgZmZ2YmZmxY2M2mZZGzMmZAAAAYLY2M8AmZUzYWMzMzsMmhBAAAAAwADAAAgmZZWmZmBEYBmZGgFGMAAAmZDD"
 
   # ---- Burst & Trinkets -------------------------------------------
   auto_burst:
@@ -125,6 +125,14 @@ config:
     type: checkbox
     default: true
     description: "Night Elf only. Inside Incarnation, spend Shadowmeld on a stealthed Rake when your Rake can be refreshed or upgraded, the way the top Ferals play it. Only while standing still in melee, since moving breaks it. Turn off to keep Shadowmeld for mechanics or for dropping aggro."
+
+  # ---- Damage -----------------------------------------------------
+  spread_rake:
+    label: "Spread Rake (swaps your target)"
+    section: "Damage"
+    type: checkbox
+    default: false
+    description: "For big pulls that will last. With 3+ enemies in melee, outside Incarnation, it swaps to the nearest enemy until 4 of them carry your Rake. It stops when the pull has under 15 s left, never swaps off a boss or off a target that is casting, and waits while any enemy outside the pull is within 20 yards. Simia cannot choose who it swaps to, so your priority target changes and Ferocious Bite follows it. Leave off for normal pulls or when one enemy has to die first."
 
   # ---- Survival ---------------------------------------------------
   tuning_note:
@@ -314,7 +322,6 @@ variables:
   # both to 0: Tiger's Fury never lined up with the burst and the trinkets and potion lost their sync.
   bs_inc_cd_remains: cooldown.berserk.remains<?cooldown.106951.remains<?cooldown.incarnation_avatar_of_ashamane.remains<?cooldown.102543.remains
   rake_tf: debuff.rake.visual_id=491160
-  rip_tf: debuff.rip.visual_id=491158
 
   berserk_ttd_ok: (target.boss|target.time_to_die>=config.ttd_berserk|fight_remains>=config.ttd_berserk)
   trinkets_ttd_ok: (target.boss|target.time_to_die>=config.ttd_trinkets|fight_remains>=config.ttd_trinkets)
@@ -362,7 +369,11 @@ variables:
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
 
-  rip_preempt: "enemies.combat.8y=1&combo_points>=5&dot.rip.up&(dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)|buff.tigers_fury.up&!var.rip_tf|buff.tigers_fury.up&buff.tigers_fury.remains<2)"
+  # target_enemy is Tab with no filter: enemies.20y (no combat filter) against enemies.combat.8y keeps it
+  # from picking a mob nobody pulled, or one out of melee.
+  spread_rake: config.spread_rake&!var.bs_inc&enemies.combat.8y>=3&enemies.20y<=enemies.combat.8y&active_dot.rake<4&active_dot.rake<enemies.combat.8y&!dot.rake.refreshable&!target.boss&!target.casting&fight_remains>=15
+
+  rip_preempt: "enemies.combat.8y=1&combo_points>=5&dot.rip.up&dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)"
 
 # Procs read by id: each name also matches a talent passive or another class's spell.
 #   69369 Predatory Swiftness, 391882 Apex Predator's Craving, 135700 Clearcasting (Feral),
@@ -426,7 +437,8 @@ lists:
     - frantic_frenzy,name="Frantic Frenzy",if=buff.tigers_fury.up|combo_points<=2+(2*var.bs_inc)
 
   finisher:
-    - rip,name="Rip",if=combo_points>=5&(dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)|buff.tigers_fury.up&!var.rip_tf&dot.rip.up|buff.tigers_fury.up&buff.tigers_fury.remains<2&dot.rip.up)
+    # Only when it is due: rewriting Rip early for Tiger's Fury costs 3 Bites a fight for no damage here (it pays in the Raid build).
+    - rip,name="Rip",if=combo_points>=5&dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)
     # Pool for the most energy Bite can spend: 25 + 25, or 18.75 + 18.75 with Incarnation's -25% cost.
     - return,if=combo_points>=5&energy<50-12.5*var.incarn_up
     - ferocious_bite,name="Ferocious Bite (Fallback)",if=combo_points>=5
@@ -451,6 +463,8 @@ lists:
     - prowl,name="Prowl (Incarnation Rake AoE)",range_check=none,if=var.incarn_prowl
     - shadowmeld,name="Shadowmeld (Stealth Rake AoE)",off_gcd=true,range_check=none,if=var.shadowmeld_rake&buff.prowl.down&dot.rake.refreshable
     - rake,name="Rake (Doubleclawed)",if=dot.rake.refreshable
+    # Only after this target has its Rake: the line above then Rakes the new one. The delay keeps it from spinning.
+    - target_enemy,name="Spread Rake (Swap Target)",delay=500,off_gcd=true,if=var.spread_rake
     - 106785,name="Swipe (Proc)",if=var.bs_inc|buff.135700.react&enemies.combat.8y>2
     - 106785,name="Swipe (Sudden Ambush)",if=buff.1244483.up&enemies.combat.8y>=5
     - rake,name="Rake (Tigers Fury)",if=buff.tigers_fury.up&!var.rake_tf&enemies.combat.8y=2

@@ -1177,3 +1177,22 @@ builds), so no SimC run.
 - Low-health lines stagger Barkskin and Survival Instincts above defensive_stack_hp (30, a judgement). SI used to be
   listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
   both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
+
+## 19.0.0 (2026-12-30) — Rip and Tear build, no early Rip
+
+- Build from Ferraz: +Rip and Tear, +Tiger Dash, -Hunger for Battle, -Wild Charge. SimC 518c670 default APL, gear of
+  2026-12-26 with Snarling + Amani rings: +2.50% at 1 target, +4.80% at 5, +1.09% on the dungeon route (which does
+  include enemies dying, what Hunger for Battle feeds on).
+- Ferraz asked for more Bites. The two early Rip clauses (Rip without Tiger's Fury, Tiger's Fury about to end) are gone
+  from the Rip line and rip_preempt. On this build that is neutral (1 target 0.02%, inside noise) with 3 more Bites; on
+  the Hunger for Battle build it was +0.7%, because Rip and Tear pays for part of each early Rip.
+- FeralRaid (Wildstalker) keeps the clauses: +0.78% there.
+- Primal Wrath keeps `remains<6.5` outside Incarnation. Refreshable only costs 0.65% at 2 targets and 0.84% at 5 on
+  this build (it was neutral without Rip and Tear). Re-test if Rip and Tear leaves the build.
+- Rejected, measured on the old build: Bite without pooling energy (-1.16% at 1 target), Primal Wrath only after Rip
+  drops (-2.1% / -2.4%).
+- `spread_rake` (asked for by Ferraz), default off. Same SimC setup, new build, against Rake on the current target only:
+  the option as written +2.32% / +1.78% / +1.12% at 3 / 5 / 8 targets, +0.12% on the dungeon route (noise, +-0.33).
+  Unlimited SimC spread: +2.25% / +3.63% / +4.33%, route +0.14%, 2 targets zero. Allowing it inside Incarnation adds
+  about 0.5 to 0.8% at 5 and 8 but moves the burst off the priority target, so it is left out. SimC swaps for free and to the right
+  enemy; Simia's target_enemy is Tab with no filter, so expect less in game. That is also why it is off by default.
