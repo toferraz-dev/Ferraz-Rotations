@@ -1178,6 +1178,34 @@ builds), so no SimC run.
   listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
   both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
 
+## 20.0.0 (2026-12-30) — Spread Rake never swapped on dummies
+
+- Ferraz: option on, no swap on training dummies. Likely cause, from reading the conditions (no in-game log): the
+  `enemies.20y<=enemies.combat.8y` guard, false with any idle dummy or neighbouring pack around; `target.boss` may also
+  block on boss-level dummies. The guard was redundant: target.valid is false for an enemy out of combat (training
+  dummies bypass that) and main returns on it.
+- Replaced by the Recover line in engine, which must sit before that return or the rotation would stall there.
+- Still no swap after that. Snapshot 2026-12-30 19:21 (v20 loaded, 5 dummies in melee, option on): the one full pull
+  after the reload lasted 45 s and the swap never fired. The rest is inference, since cast history does not trace the
+  swap's own conditions: Incarnation covered the start, `fight_remains>=15` the end. Both gates changed: the Incarnation
+  one is gone and fight_remains is 8. SimC, against Rake on the current target only (+-0.35):
+
+  | gates | 3t | 5t | 8t | 5t, 30 s pull | route |
+  |---|---|---|---|---|---|
+  | no Incarnation, 15 s (old) | +1.94% | +1.63% | +1.08% | -0.32% | +0.32% |
+  | 15 s only | +2.48% | +2.47% | +1.73% | +1.70% | +0.16% |
+  | 8 s only (now) | +2.52% | +2.93% | +1.65% | +2.13% | +0.13% |
+- Tigerccat again (`Tigerccat_f2_log_jKRPQrWBfVz9J2xp.json`, Altar of Fangs +24, specID 103): now Incarnation + Ashamane's
+  Guidance like us, but Panther's Guile, Tireless Energy, Maim, Innervate, Wild Charge instead of Double-Clawed Rake,
+  Infected Wounds, Lycara's Inspiration, Nurturing Instinct, Tiger Dash. On our gear, his build against ours (+-0.28):
+  1t +2.20%, 2t -3.58%, 3t -6.63%, 5t -6.23%, 8t -6.13%, 5t 30 s pull -7.01%, route +0.78%. Not adopted.
+- What his play confirms: Incarnation 17 times, about every 90 s, always with the trinket and Tiger's Fury; one Prowl
+  inside most of them; Rip at 16-19 s of age on 1-2 targets with or without Tiger's Fury (our late Rip); Rake at 10-12 s.
+- He pools Bite to full extra energy in packs too. SimC: tie at 2/3/5/8 targets, route and 30 s pull (all within
+  +-0.15%), so the AoE Bite stays unpooled.
+- `potion_min_targets` 3 -> 5: his 4 potions went on 18, 21 and 6 targets and the last boss. The log carries no health
+  values, so none of the HP sliders can be read from it.
+
 ## 19.0.0 (2026-12-30) — Rip and Tear build, no early Rip
 
 - Build from Ferraz: +Rip and Tear, +Tiger Dash, -Hunger for Battle, -Wild Charge. SimC 518c670 default APL, gear of

@@ -1,5 +1,5 @@
 
-version: "19.1.0"
+version: "20.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 19.1.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.0.0"
 
   hp_legend:
     section: "Info"
@@ -107,7 +107,7 @@ config:
     type: slider
     min: 1
     max: 8
-    default: 3
+    default: 5
     description: "The combat potion is on a 5-minute cooldown and a burst window comes every 1.5 minutes, so only some windows can carry one. This keeps it for a window that is worth it. A boss ignores it, and so does any pull that will live 25s or more, so the potion can never sit unused on a real fight. Set to 1 to spend it on the first window available."
 
   ttd_potion:
@@ -132,7 +132,7 @@ config:
     section: "Damage"
     type: checkbox
     default: false
-    description: "For big pulls that will last. With 3+ enemies in melee, outside Incarnation, it swaps to the nearest enemy until 4 of them carry your Rake. It stops when the pull has under 15 s left, never swaps off a boss or off a target that is casting, and waits while any enemy outside the pull is within 20 yards. Simia cannot choose who it swaps to, so your priority target changes and Ferocious Bite follows it. Leave off for normal pulls or when one enemy has to die first."
+    description: "For big pulls. With 3+ enemies in melee it swaps to the nearest enemy until 4 of them carry your Rake. It stops when the pull has under 8 s left, never swaps off a boss or off a target that is casting, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it. Needs the AoE toggle on. Simia cannot choose who it swaps to, so your priority target changes, also during Incarnation, and Ferocious Bite follows it. Leave off for normal pulls or when one enemy has to die first."
 
   # ---- Survival ---------------------------------------------------
   tuning_note:
@@ -376,9 +376,11 @@ variables:
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
 
-  # target_enemy is Tab with no filter: enemies.20y (no combat filter) against enemies.combat.8y keeps it
-  # from picking a mob nobody pulled, or one out of melee.
-  spread_rake: config.spread_rake&!var.bs_inc&enemies.combat.8y>=3&enemies.20y<=enemies.combat.8y&active_dot.rake<4&active_dot.rake<enemies.combat.8y&!dot.rake.refreshable&!target.boss&!target.casting&fight_remains>=15
+  # target_enemy is Tab with no filter, so a swap can land on a mob nobody pulled or out of melee. The
+  # !target.valid return in main keeps us from attacking the first; Spread Rake (Recover) swaps again for both.
+  # boss_fight (boss frame) next to target.boss: a boss-level training dummy must not block it.
+  spread_rake_on: config.spread_rake&player.combat&!var.stealthed&enemies.combat.8y>=3&active_dot.rake<4&active_dot.rake<enemies.combat.8y&!(target.boss&boss_fight)&fight_remains>=8
+  spread_rake: var.spread_rake_on&!dot.rake.refreshable&!target.casting
 
   rip_preempt: "enemies.combat.8y=1&combo_points>=5&dot.rip.up&dot.rip.refreshable&(buff.tigers_fury.up|dot.rip.remains<cooldown.tigers_fury.remains)"
 
@@ -419,6 +421,8 @@ lists:
     - target_enemy,delay=200,off_gcd=true,if=config.engine_auto_target.has(0)&!target.exists&enemies.combat.8y>=1
     - target_enemy,delay=200,off_gcd=true,if=config.engine_auto_target.has(1)&target.dead&enemies.combat.8y>=1
     - target_enemy,delay=200,off_gcd=true,if=config.engine_auto_target.has(2)&target.range>=25&enemies.combat.8y>=1
+
+    - target_enemy,name="Spread Rake (Recover)",delay=500,off_gcd=true,if=var.spread_rake_on&target.exists&!target.dead&(!target.valid|!target.in_melee)
 
     - target_enemy,name="Swap Off Storm Blessed",delay=500,off_gcd=true,if=target.buff.1289229.up&enemies.combat.40y>=2
 
