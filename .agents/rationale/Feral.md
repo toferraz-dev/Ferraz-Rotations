@@ -1178,6 +1178,12 @@ builds), so no SimC run.
   listed first, so at or below its threshold both went out back to back. lastcast.X>=1 covers the buff delay, since
   both are off the GCD. Predicted lines still layer: incoming.mitigated already counts the active one.
 
+## 21.0.0 (2026-12-30) — Thorn Bloom only at low health
+
+- Ferraz: use it only at 40% health or less. It sat ungated in aoe_finisher; the 19:21 snapshot shows it cast at 100%
+  health. It is a heal around the target (Balance.md: 0.13% dps), so it moved to main, before the damage lists, where it also works
+  on one target. FeralRaid still has the ungated line.
+
 ## 20.1.0 (2026-12-30) — Spread Rake on by default
 
 - Ferraz's choice. SimC (v20 gates): about +1.7 to 2.9% on 3-8 targets, tie on the route. The swap itself is still

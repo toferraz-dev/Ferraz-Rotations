@@ -1,5 +1,5 @@
 
-version: "20.1.0"
+version: "21.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.1.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 21.0.0"
 
   hp_legend:
     section: "Info"
@@ -230,6 +230,15 @@ config:
     max: 100
     default: 80
     description: "Spend a Predatory Swiftness proc on an instant Regrowth on yourself below this real health while solo."
+
+  thorn_bloom_hp_pct:
+    section: "Survival"
+    label: "Thorn Bloom (Racial) - HP % (real)"
+    type: slider
+    min: 0
+    max: 100
+    default: 40
+    description: "Haranir racial, 3 minute cooldown. It heals you and allies near your target, so it is kept for when your real health is at or below this. Set to 0 to never use it."
 
   regrowth_ooc_hp_pct:
     section: "Survival"
@@ -462,7 +471,6 @@ lists:
     - ferocious_bite,name="Ferocious Bite (AoE)",if=combo_points>=5
     - 441591,name="Ravage (AoE)",if=combo_points>=5
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5
-    - thorn_bloom,name="Thorn Bloom"
 
   builder:
     - prowl,name="Prowl (Incarnation Rake)",range_check=none,if=var.incarn_prowl
@@ -534,6 +542,9 @@ lists:
 
     - rake,name="Rake (from Stealth)",range_check=none,if=var.stealthed&target.in_melee
     - return,if=var.stealthed
+
+    # A heal around the target: its damage is not worth the global, so never on cooldown.
+    - thorn_bloom,name="Thorn Bloom",if=health.pct<=config.thorn_bloom_hp_pct
 
     # No hold for Frantic Frenzy here: SimC drops that hold in dungeon fight styles (-0.6% with it).
     - tigers_fury,name="Tigers Fury (Refresh)",off_gcd=true,ignore_queue=true,if=var.bs_inc_cd_remains<=1&!var.burst_wait|var.bs_inc_cd_remains>10

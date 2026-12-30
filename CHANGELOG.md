@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-30
 
+### Feral · Mythic+ · v21.0.0
+- Changed: Thorn Bloom (racial) is now kept as a heal. It is only used when your health is at or below 40%, on any number of targets, instead of on cooldown in packs. Set the new *Thorn Bloom (Racial) - HP %* slider to change it.
+
 ### Feral · Mythic+ · v20.1.0
 - Changed: *Spread Rake* is now on by default. On pulls of 3 or more enemies your target will change by itself. Turn it off in *Damage* when one enemy has to die first.
 
