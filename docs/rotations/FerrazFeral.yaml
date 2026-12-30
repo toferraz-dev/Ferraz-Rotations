@@ -1,5 +1,5 @@
 
-version: "19.0.0"
+version: "19.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 19.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 19.1.0"
 
   hp_legend:
     section: "Info"
@@ -263,6 +263,13 @@ config:
     description: "Remove Corruption on Devouring Rift (440313), you first."
 
   # ---- Utility ----------------------------------------------------
+  use_incap_roar:
+    label: "Incapacitating Roar - Auto Use"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Casts Incapacitating Roar by itself to stop enemy casts around you. Turn off to keep it for yourself, for example for a stop agreed with your group."
+
   root_cleanse:
     label: "Break Roots by Shapeshifting"
     section: "Utility"
@@ -496,7 +503,7 @@ lists:
     - skull_bash,name="Skull Bash",off_gcd=true,ignore_queue=true,if=interrupt.target.check
     - skull_bash.mouseover,name="Skull Bash (Mouseover)",off_gcd=true,ignore_queue=true,if=interrupt.mouseover.check
     - skull_bash.focus,name="Skull Bash (Focus)",off_gcd=true,ignore_queue=true,if=interrupt.focus.check
-    - incapacitating_roar,name="Incapacitating Roar",if=interrupt.stun.aoe.check
+    - incapacitating_roar,name="Incapacitating Roar",if=config.use_incap_roar&interrupt.stun.aoe.check
 
   predatory_swiftness:
     - regrowth,name="Regrowth (Solo)",delay=500,range_check=none,if=buff.69369.up&player.solo&health.pct<=config.predatory_swiftness_heal_solo_hp_pct&lastcast.regrowth>=2

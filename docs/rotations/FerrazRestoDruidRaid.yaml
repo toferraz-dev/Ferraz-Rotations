@@ -1,5 +1,5 @@
 
-version: "33.0.0"
+version: "33.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 105
@@ -24,7 +24,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 33.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 33.1.0"
 
   hp_legend:
     section: "Info"
@@ -371,6 +371,13 @@ config:
     description: "Soothe whatever you are hovering, checked just before the current-target Soothe below. Simia cannot pick an enraged enemy by criteria — target_enemy is 'nearest enemy' with no filter and there is no .any(EXPR) for enemies — so hovering is the only way to Soothe a mob you are not targeting. Guarded on mouseover.combat, so hovering an unpulled mob never pulls it."
 
   # ---- Utility ----------------------------------------------------
+  use_incap_roar:
+    label: "Incapacitating Roar - Auto Use"
+    section: "Utility"
+    type: checkbox
+    default: true
+    description: "Casts Incapacitating Roar by itself to stop enemy casts around you. Turn off to keep it for yourself, for example for a stop agreed with your group."
+
   raid_use_mark_of_the_wild:
     label: "Mark of the Wild - Auto Use"
     section: "Utility"
@@ -498,7 +505,7 @@ lists:
     - target_enemy,name="Swap Off Storm Blessed",delay=500,off_gcd=true,if=target.buff.1289229.up&enemies.combat.40y>=2
 
   interrupts:
-    - incapacitating_roar,name="Roar (AoE CC)",if=talent.incapacitating_roar&interrupt.stun.aoe.check
+    - incapacitating_roar,name="Roar (AoE CC)",if=config.use_incap_roar&talent.incapacitating_roar&interrupt.stun.aoe.check
     - soothe.mouseover,name="Soothe Enrage (Mouseover)",range_check=mouseover,if=config.soothe_mouseover&mouseover.exists&mouseover.enemy&mouseover.attackable&!mouseover.dead&mouseover.combat&mouseover.purgeable.enrage
     - soothe,name="Soothe Enrage",if=target.purgeable.enrage
 

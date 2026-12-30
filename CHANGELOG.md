@@ -4,6 +4,18 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-30
 
+### Feral · Mythic+ · v19.1.0
+- New option: *Incapacitating Roar - Auto Use*, on by default. Turn it off to cast Incapacitating Roar yourself.
+
+### Guardian · Mythic+ · v16.1.0
+- New option: *Incapacitating Roar - Auto Use*, on by default. Turn it off to cast Incapacitating Roar yourself.
+
+### Restoration · Mythic+ · v42.1.0
+- New option: *Incapacitating Roar - Auto Use*, on by default. Turn it off to cast Incapacitating Roar yourself.
+
+### Restoration · Raid · v33.1.0
+- New option: *Incapacitating Roar - Auto Use*, on by default. Turn it off to cast Incapacitating Roar yourself.
+
 ### Feral · Mythic+ · v19.0.0
 - New recommended build: Rip and Tear replaces Hunger for Battle, and Tiger Dash replaces Wild Charge. Still Incarnation. In SimulationCraft it is worth about 2.5% on one target, 4.8% on five and 1% over a dungeon route. Copy the new string from *Talents*.
 - Changed: on a single target Rip is only refreshed when it is about to run out, no longer early just because Tiger's Fury is up. That leaves about 3 more Ferocious Bites per 5 minute fight for the same damage.
