@@ -1,5 +1,5 @@
 
-version: "14.0.0"
+version: "15.0.0"
 patch: "12.1"
 spec: 104
 name: Guardian Druid Ferraz M+
@@ -27,7 +27,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 14.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 15.0.0"
 
   hp_legend:
     section: "Info"
@@ -408,7 +408,6 @@ lists:
     - trinket_2,name="Trinket 2 (Burst Forced)",off_gcd=true,ignore_queue=true,if=trinket_2.ready&player.combat&var.burst_active
     - combat_potion,name="Combat Potion (Burst Forced)",off_gcd=true,ignore_queue=true,if=config.use_potion&combat_potion.ready&player.combat&var.burst_active
 
-    - barkskin,name="Barkskin (on CD)",off_gcd=true,ignore_queue=true,range_check=none,if=buff.bear_form.up
     - lunar_beam,name="Lunar Beam",if=target.valid&var.lunar_beam_ttd_ok&(!config.lunar_beam_moving_check|player.moving.time<=1)
 
     - berserk,name="Berserk",if=target.valid&var.melee_engaged&var.burst_ok

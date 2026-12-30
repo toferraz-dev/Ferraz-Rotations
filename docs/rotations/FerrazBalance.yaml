@@ -1,5 +1,5 @@
 
-version: "20.0.0"
+version: "20.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 102
@@ -18,7 +18,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-26 | Patch: 12.1 | Version: 20.0.0"
+    text: "Last update: 2026-12-30 | Patch: 12.1 | Version: 20.1.0"
 
   hp_legend:
     section: "Info"
@@ -502,8 +502,8 @@ lists:
 
     - return,if=!target.valid|target.dead|!target.attackable
 
-    - starfire,name="Back to Moonkin (Fluid Form)",if=talent.fluid_form&buff.moonkin_form.down&!var.bear_defensive_active&!player.moving
-    - moonkin_form,name="Back to Moonkin",if=buff.moonkin_form.down&!var.bear_defensive_active&(!talent.fluid_form|player.moving)
+    - starfire,name="Back to Moonkin (Fluid Form)",if=talent.fluid_form&buff.moonkin_form.down&!var.bear_defensive_active&(!player.moving|buff.ascendant_fires.up)
+    - moonkin_form,name="Back to Moonkin",if=buff.moonkin_form.down&!var.bear_defensive_active&(!talent.fluid_form|player.moving&buff.ascendant_fires.down)
 
     - call_action_list,name=trinkets
 

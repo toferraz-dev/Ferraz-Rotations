@@ -2,6 +2,14 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-30
+
+### Guardian · Mythic+ · v15.0.0
+- Fixed: Barkskin was used the moment you entered combat, and again every time it came off cooldown, even at full health. It is now kept for a predicted big hit or low health, following the Barkskin settings in *Survival*.
+
+### Balance · Mythic+ · v20.1.0
+- Changed: when you leave Bear Form on the move with an instant Starfire ready, that Starfire now takes you back to Moonkin Form through Fluid Form, so the global deals damage instead of going to the form.
+
 ## 2026-12-26
 
 ### Balance · Raid · v18.0.0

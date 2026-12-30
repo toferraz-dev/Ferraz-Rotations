@@ -46,7 +46,7 @@ LISTS
   main            plumbing, form, survival, utility, delegates damage.
   set_tank_var    reads the Encounter Timeline into 2 variables.
   defensives      Barkskin / Survival Instincts / Frenzied Regen.
-  cooldowns       Barkskin, Lunar Beam, Berserk/Incarnation, racials.
+  cooldowns       Lunar Beam, Berserk/Incarnation, racials.
   bear            form + rage spending, shared, runs before st/aoe.
   st / aoe        damage priority, <2 / 2+ enemies (var.aoe_mode).
 
@@ -1352,3 +1352,9 @@ SIMIA_DOCUMENTATION section 3 had listed `use_off_gcd=1` as "not confirmed to be
 - Same session, not adopted: rage into Maul instead of Ironfur (-0.3 to -5.6%), Moonfire over Swipe at 3T
   (about -1%). Wild Guardian on Lunar Beam and Mangle without the rage gate: noise.
 - Talents: Raider.io top 400 Guardians, 366 readable with every key 22+; this exact build is the most common (76).
+
+## 15.0.0 (2026-12-30) — "Barkskin (on CD)" removed
+
+- The line only asked for Bear Form, so it spent Barkskin on the pull and on every cooldown, which made the
+  HP and predicted-damage sliders mostly irrelevant. Reported in game by Ferraz. 14.0.0 made it worse by
+  adding off_gcd and range_check=none to it. Do not bring it back: Barkskin is reactive here.

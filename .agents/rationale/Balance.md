@@ -2072,3 +2072,8 @@ Reported on Guardian: Mark of the Wild was not being cast. Every MotW line read 
 Now also group.count(cycle.buff.mark_of_the_wild.down.any)>0, the check the official Simia
 rotations (rotation_102..105) use. Same lastcast>=10 throttle.
 ```
+
+## 20.1.0 (2026-12-30) — instant Starfire back to Moonkin while moving
+
+- Fluid Form return also fires on the move when Ascendant Fires (1263363) makes Starfire instant. The explicit
+  Moonkin Form line stays for moving without that buff, where Starfire cannot be cast. Not tested in game.
