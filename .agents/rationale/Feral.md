@@ -1289,3 +1289,13 @@ builds), so no SimC run.
   -0.34 / -0.44 / -0.60%, no gain, not added.
 - Shred instead of Swipe at 2-4 targets (Tigerccat, Kings' Rest): -0.2 to -0.6% 2t, -1.1 to -3.0% 3t, -1.6 to -4.4% 4t. Not
   copied: no Panther's Guile in this build.
+
+## 27.0.0 (2026-12-31) — Tiger's Fury never alone with Incarnation ready
+
+- Kings' Rest +20 log on 26.0.0: Tiger's Fury at 20.3 and 22.6 s before Incarnation (cooldown 90 s), just outside the hold; and six
+  times with Incarnation ready or within 1 s, followed by Incarnation 9.5 to 31 s later. The old gate let it out when the pull was too
+  short for Incarnation and never checked `target.in_melee`. The 1 s lead is now 0.5: it left time to move and lose the standing gate.
+- One more went out 3.6 s before Incarnation was back, inside the hold (Incarnation 61 s later). Not explained.
+- Hold at 25 s against 20 s, SimC 518c670: -0.06% 1t, +0.16% 5t, -0.14% route (0.17). 28 s: -1.91% 5t. The Incarnation-ready gates
+  are not simulated. `lastcast` reads 9999 for a spell never cast (snapshots), so the cap cannot lock the first pull.
+- Hold on a short pull is capped with `lastcast.102543`: that log had Incarnation unused for 57 s of fighting, two Tiger's Furies.

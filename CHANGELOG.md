@@ -4,6 +4,10 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v27.0.0
+- Fixed: Tiger's Fury could go out alone when Incarnation was ready but could not be used yet, for example on a pull about to end or while out of melee range. Incarnation then had to wait for the next one. The two now go out together.
+- Changed: Tiger's Fury is now saved when Incarnation comes back within 25 seconds (was 20). On a pull too short for Incarnation it is kept for the next pull, for up to about 30 seconds.
+
 ### Feral · Mythic+ · v26.0.0
 - Changed: Tiger's Fury is now saved when Incarnation comes back within 20 seconds (was 10), so it is ready to open the next burst.
 

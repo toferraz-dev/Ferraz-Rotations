@@ -1,5 +1,5 @@
 
-version: "26.0.0"
+version: "27.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 26.0.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 27.0.0"
 
   hp_legend:
     section: "Info"
@@ -53,7 +53,7 @@ config:
     min: 0
     max: 5
     default: 1
-    description: "Auto Burst only. Hold the whole burst (Tiger's Fury, the trinkets, the combat potion and Incarnation) until you have stood still this long. Keep moving to save it, stop to let it go. Once Incarnation is up nothing waits for this. Tiger's Fury is also saved during the last 20 s of Incarnation's cooldown. Set to 0 to burst as soon as you are in melee range, moving or not."
+    description: "Auto Burst only. Hold the whole burst (Tiger's Fury, the trinkets, the combat potion and Incarnation) until you have stood still this long. Keep moving to save it, stop to let it go. Once Incarnation is up nothing waits for this. Tiger's Fury is also saved during the last 25 s of Incarnation's cooldown, and for up to 30 s on a pull too short for Incarnation. Set to 0 to burst as soon as you are in melee range, moving or not."
 
   inc_trinket_wait:
     label: "Incarnation - Wait For Trinket (s)"
@@ -364,13 +364,13 @@ variables:
   # Auto Burst holds Incarnation (and Tiger's Fury) for an on-use trinket that returns within
   # the slider. cd>0 guards a trinket disabled in _trinkets.yaml: ready stays 0 with cd 0 and would hold forever.
   trinket_wait: "!var.manual_burst&((config.use_trinket_1&trinket_1.has_onuse&!trinket_1.ready&trinket_1.cd>0&trinket_1.cd<=config.inc_trinket_wait)|(config.use_trinket_2&trinket_2.has_onuse&!trinket_2.ready&trinket_2.cd>0&trinket_2.cd<=config.inc_trinket_wait))"
-  # Tiger's Fury waits with the burst: for the trinket, or for the player to stand still. The second only
-  # when Incarnation would really go out (TTD ok), so a short pull still gets its Tiger's Fury.
-  burst_wait: var.trinket_wait|!var.manual_burst&var.berserk_ttd_ok&!var.inc_stand_ok
-
-  # Tiger's Fury opens Incarnation, so it is saved from 20s before the next one. Inside the window it is
-  # used normally: keeping it out costs 0.4-0.6% in SimC. Ready but not allowed (short pull) does not hold it.
-  tf_ok: var.bs_inc_cd_remains<=1&!var.burst_wait|var.bs_inc_cd_remains>20
+  # Tiger's Fury opens Incarnation, so the two go out together. Saved from 25s before Incarnation is back (its
+  # own cooldown is 30s). With Incarnation ready it needs every gate of the Incarnation line, or it goes out
+  # alone and Incarnation waits up to 30s for the next one. On a pull too short for Incarnation it is kept for
+  # the next pull until 120s after the last Incarnation (102543, 90s cooldown), then used normally.
+  tf_opens_inc: var.cd_ready&var.berserk_ttd_ok
+  tf_ready_ok: var.manual_burst|var.tf_opens_inc|!var.berserk_ttd_ok&lastcast.102543>=120
+  tf_ok: var.bs_inc_cd_remains>25|var.bs_inc_cd_remains<=0.5&!var.trinket_wait&var.tf_ready_ok
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
   trinket_sync_ok: "!config.trinkets_burst_only|var.bs_inc"
