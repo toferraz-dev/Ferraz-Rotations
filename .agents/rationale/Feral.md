@@ -1279,3 +1279,13 @@ builds), so no SimC run.
   Player preference, not measured. The +18 log on the older, higher sliders still had dips to 2% and 4%.
 - Trinkets and potion need `var.bs_inc`, asked for by Ferraz. `burst_now` and the pre-burst window are gone, and so are the
   `fight_remains<25` / `<32` ways out without the buff: in the +18 log they spent trinkets and a potion far from Incarnation.
+
+## 26.0.0 (2026-12-31) — Tiger's Fury held from 20 s before Incarnation
+
+- Ferraz asked for the 20 s hold and for no Tiger's Fury inside Incarnation; after the numbers he kept only the hold.
+- SimC 518c670, his gear, margin 0.17: both rules -0.36% 1t, -0.44% 5t, -0.57% route against 25.0.0.
+  The 20 s hold alone is free (+0.05 / +0.12 / -0.03%, with the bleed change below); the cost is not pressing it inside Incarnation.
+- Rip / Rake lines wait on the Tiger's Fury cooldown, which reads 0 while it is held. Letting them refresh during the hold:
+  -0.34 / -0.44 / -0.60%, no gain, not added.
+- Shred instead of Swipe at 2-4 targets (Tigerccat, Kings' Rest): -0.2 to -0.6% 2t, -1.1 to -3.0% 3t, -1.6 to -4.4% 4t. Not
+  copied: no Panther's Guile in this build.

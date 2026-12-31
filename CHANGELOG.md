@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v26.0.0
+- Changed: Tiger's Fury is now saved when Incarnation comes back within 20 seconds (was 10), so it is ready to open the next burst.
+
 ### Feral · Mythic+ · v25.0.0
 - Changed: on-use trinkets and the combat potion are now only used while Incarnation is up. Before, they could go out a few seconds ahead of it, or at the end of a pull without it. *Trinkets - Only In Burst* off still spends trinkets on cooldown.
 - Changed: the default survival settings now react later, so fewer attacks are given up: Barkskin at 50% health (was 60) and 40% predicted (was 50), Survival Instincts at 35% (was 45) and 30% predicted (was 40), panic Bear Form at 20% (was 30) and Thorn Bloom at 15% (was 40). Raise them in *Survival* if you die with a defensive ready. Sliders you moved yourself keep your value.
