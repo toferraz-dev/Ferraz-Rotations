@@ -194,7 +194,7 @@
           <li><b>8</b>rotations</li>
           <li><b>5</b>specs</li>
           <li><b>12.1</b>patch</li>
-          <li><b>12/30</b>last update</li>
+          <li><b>12/31</b>last update</li>
         </ul>
       </div>
     </div>
@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the current Mythic+ meta build: Druid of the Claw with Incarnation: Avatar of Ashamane</span>
-            <span class="spec-meta">DPS · v21.0.0</span>
+            <span class="spec-meta">DPS · v22.0.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -867,17 +867,17 @@
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>21.0.0</dd></div>
-              <div><dt>Updated</dt><dd>2026-12-30</dd></div>
+              <div><dt>Version</dt><dd>22.0.0</dd></div>
+              <div><dt>Updated</dt><dd>2026-12-31</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
             </dl>
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v22.0.0 · 2026-12-31</span><ul><li>Fixed: in packs, Primal Wrath often replaced a Ravage that was already queued. Ravage stayed unused and the combo points went into a Primal Wrath on enemies that already had a fresh Rip. In a +20 log this was close to half of all Primal Wraths. Ravage now goes out as soon as it is chosen.</li><li>Changed: with a fresh Rip on the pack, Primal Wrath is only used as a spare finisher when your target is out of melee range.</li></ul></li>
             <li><span class="rc-ver">v21.0.0 · 2026-12-30</span><ul><li>Changed: Thorn Bloom (racial) is now kept as a heal. It is only used when your health is at or below 40%, on any number of targets, instead of on cooldown in packs. Set the new <em>Thorn Bloom (Racial) - HP %</em> slider to change it.</li></ul></li>
             <li><span class="rc-ver">v20.1.0 · 2026-12-30</span><ul><li>Changed: <em>Spread Rake</em> is now on by default. On pulls of 3 or more enemies your target will change by itself. Turn it off in <em>Damage</em> when one enemy has to die first.</li></ul></li>
-            <li><span class="rc-ver">v20.0.0 · 2026-12-30</span><ul><li>Fixed: <em>Spread Rake</em> almost never found a moment to swap. It was off during Incarnation and in the last 15 seconds of a pull, which together cover most of a normal one. It now also works during Incarnation and until the pull has 8 seconds left. In SimulationCraft this is worth about 2% on a 30 second pull of 5 enemies, where the old rules gave nothing.</li><li>Fixed: <em>Spread Rake</em> also did not swap when any enemy outside the pull stood within 20 yards, or on boss-level training dummies. It now swaps in both cases, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it.</li><li>Changed: <em>Combat Potion - Min Targets</em> now defaults to 5 (was 3), so the potion waits for a bigger pack. Bosses and long-lived targets still get it at any count. If you moved that slider yourself, your value stays.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
@@ -1115,6 +1115,15 @@
           <p>Every player-facing change, newest first, with the version that shipped it.</p>
         </div>
         <div class="timeline">
+    <div class="day">
+      <div class="day-date"><span>2026-12-31</span></div>
+      <div class="day-entries">
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v22.0.0</span></h4>
+          <ul><li>Fixed: in packs, Primal Wrath often replaced a Ravage that was already queued. Ravage stayed unused and the combo points went into a Primal Wrath on enemies that already had a fresh Rip. In a +20 log this was close to half of all Primal Wraths. Ravage now goes out as soon as it is chosen.</li><li>Changed: with a fresh Rip on the pack, Primal Wrath is only used as a spare finisher when your target is out of melee range.</li></ul>
+        </div>
+      </div>
+    </div>
     <div class="day">
       <div class="day-date"><span>2026-12-30</span></div>
       <div class="day-entries">

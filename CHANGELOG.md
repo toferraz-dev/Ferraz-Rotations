@@ -2,6 +2,12 @@
 
 Player-facing changes to the Ferraz rotations, newest first. Each entry names the rotation and the version that shipped it.
 
+## 2026-12-31
+
+### Feral · Mythic+ · v22.0.0
+- Fixed: in packs, Primal Wrath often replaced a Ravage that was already queued. Ravage stayed unused and the combo points went into a Primal Wrath on enemies that already had a fresh Rip. In a +20 log this was close to half of all Primal Wraths. Ravage now goes out as soon as it is chosen.
+- Changed: with a fresh Rip on the pack, Primal Wrath is only used as a spare finisher when your target is out of melee range.
+
 ## 2026-12-30
 
 ### Feral · Mythic+ · v21.0.0

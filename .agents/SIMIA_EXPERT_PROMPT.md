@@ -147,7 +147,7 @@ the entry. Do not go looking for an entry expression — there is none.
 
 | Modifier | What it does |
 |---|---|
-| `ignore_queue=true` | skips only the `isCurrentSpell` guard. Does **not** bypass CD, cost or range. Pairs with `off_gcd=true` on reactive defensives and kicks. |
+| `ignore_queue=true` | skips only the `isCurrentSpell` guard. Does **not** bypass CD, cost or range. Pairs with `off_gcd=true` on reactive defensives and kicks. Without it, a queued spell stops passing and the next line that passes is pressed over it (Ravage lost to Primal Wrath, Feral 22.0.0). |
 | `ignore_usable` | skips CD **and** resources |
 | `ignore_cooldown` | CD only; resources still required |
 | `range_check=` | `none` \| `mob` \| `mouseover` \| `focus` \| `target` |

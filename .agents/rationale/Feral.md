@@ -1235,3 +1235,15 @@ builds), so no SimC run.
   Unlimited SimC spread: +2.25% / +3.63% / +4.33%, route +0.14%, 2 targets zero. Allowing it inside Incarnation adds
   about 0.5 to 0.8% at 5 and 8 but moves the burst off the priority target, so it is left out. SimC swaps for free and to the right
   enemy; Simia's target_enemy is Tab with no filter, so expect less in game. That is also why it is off by default.
+
+## 22.0.0 (2026-12-31) — Primal Wrath replaced queued Ravages
+
+- Player report: low damage next to other Ferals. Log of the Den of Nalorakk +20: 40 of 95 Primal Wraths came under 5 s after
+  the previous one with a Ravage or Apex proc up (5 without a proc). (Bite+Ravage)/(Primal Wrath+Rip) 1.34 against 2.67 for Tigerccat.
+- Snapshot 2026-12-30 history: "Ravage (AoE)" then "Primal Wrath (Fallback)" 0.15-0.17 s later, again and again; plain Bite is
+  not followed by it. Reading: once Ravage is queued the `isCurrentSpell` guard skips its line and the next one is pressed over
+  it. The guard itself is inferred from the timing, the overwrite is not. Dates from 16.0.0, when Ravage moved to the id.
+- Fix: `ignore_queue=true` on the three 441591 lines, and the fallback only with `!target.in_melee`.
+- Cost in SimC with Primal Wrath taking 40% / 60% of the Ravage time: -1.15 / -2.51% at 3 targets, -1.15 / -2.00% at 5,
+  -0.44 / -1.16% at 8, -1.19 / -2.56% on a 30 s pull, -0.03 / -0.31% on the route (+-0.28). It does not explain a 10% gap.
+- Not confirmed in game yet. FeralRaid has the same lines without the flag; its build has no Ravage, so they are inert.
