@@ -1,5 +1,5 @@
 
-version: "28.0.0"
+version: "29.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 28.0.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 29.0.0"
 
   hp_legend:
     section: "Info"
@@ -35,7 +35,7 @@ config:
     section: "Burst & Trinkets"
     type: checkbox
     default: true
-    description: "Fires Incarnation by itself when the pull will last (Min Fight Time sliders). Turn OFF to press Incarnation yourself through Simia's own queue, on the pull that deserves it: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy and the Prowl Rake, with no fight-time checks. While Incarnation is ready, Tiger's Fury is kept for it for up to about 30 seconds."
+    description: "Fires Incarnation by itself when the pull will last (Min Fight Time sliders). Turn OFF to press Incarnation yourself through Simia's own queue, on the pull that deserves it: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy and the Prowl Rake, with no fight-time checks. While Incarnation is ready, Tiger's Fury is kept until you press it."
 
   ttd_berserk:
     label: "Incarnation - Min Fight Time (s)"
@@ -367,11 +367,13 @@ variables:
   # Tiger's Fury opens Incarnation, so the two go out together. Saved from 25s before Incarnation is back (its
   # own cooldown is 30s). With Incarnation ready it needs every gate of the Incarnation line, or it goes out
   # alone and Incarnation waits up to 30s for the next one. On a pull too short for Incarnation it is kept for
-  # the next pull until 120s after the last Incarnation (102543, 90s cooldown), then used normally.
+  # the next pull until 120s after the last Incarnation (102543, 90s cooldown) and 30s into the fight.
+  # Manual burst: only the player knows when Incarnation comes, so a ready one holds Tiger's Fury with no limit
+  # until the buff (its cooldown then reads 90 and the first half of tf_ok lets it out). Without Berserk or
+  # Incarnation talented the cooldown always reads 0: never hold there.
   tf_opens_inc: var.cd_ready&var.berserk_ttd_ok
-  # Manual burst: only the player knows when Incarnation comes, so Tiger's Fury waits for the buff (its cooldown
-  # then reads 90 and the first half of tf_ok lets it out), with the same 120s limit.
-  tf_ready_ok: "!var.manual_burst&var.tf_opens_inc|(var.manual_burst|!var.berserk_ttd_ok)&lastcast.102543>=120"
+  tf_short_pull: "!var.berserk_ttd_ok&lastcast.102543>=120&combat.time>=30"
+  tf_ready_ok: "!var.manual_burst&(var.tf_opens_inc|var.tf_short_pull)|!talent.106951&!talent.102543"
   tf_ok: var.bs_inc_cd_remains>25|var.bs_inc_cd_remains<=0.5&!var.trinket_wait&var.tf_ready_ok
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25

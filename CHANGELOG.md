@@ -4,6 +4,10 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v29.0.0
+- Changed: with *Auto Burst* off, Tiger's Fury now always waits for you to press Incarnation while it is ready, with no time limit. Before, entering combat with an Incarnation left unused for a while still spent Tiger's Fury alone.
+- Fixed: with *Auto Burst* on, Tiger's Fury could also go out alone at the very start of a pull.
+
 ### Feral · Mythic+ · v28.0.0
 - Changed: with *Auto Burst* off, Tiger's Fury now waits for you to press Incarnation once it is ready, and goes out right after it. If you keep Incarnation for more than about 30 seconds, Tiger's Fury goes back to being used normally. Before, it was spent alone while Incarnation was ready.
 

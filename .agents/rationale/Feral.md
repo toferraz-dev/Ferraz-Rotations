@@ -1307,3 +1307,10 @@ builds), so no SimC run.
   the `var.manual_burst` way out, Ferraz pressing Incarnation 2 to 6 s (once 28 s) later. 27.0.0 only fixed Auto Burst on.
 - Manual now holds a ready Tiger's Fury until the buff, limit 120 s after the last Incarnation. Not simulated.
 - Read `auto_burst` in the snapshot config before diagnosing burst timing.
+
+## 29.0.0 (2026-12-31) — manual hold without a limit
+
+- Ferraz: entering combat with Incarnation unused still pressed Tiger's Fury. The 120 s limit runs out between pulls, and `lastcast`
+  reads 9999 before the first Incarnation. Manual now has no limit, as asked (cost: a kept Incarnation also keeps Tiger's Fury).
+- Auto Burst had the same hole at a pull start when the fight time reads short: the limit now also needs 30 s of combat.
+- `cooldown.X.remains` is 0 for an untalented spell, so without Berserk and Incarnation the hold is off.
