@@ -1,5 +1,5 @@
 
-version: "24.1.0"
+version: "25.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 24.1.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 25.0.0"
 
   hp_legend:
     section: "Info"
@@ -83,7 +83,7 @@ config:
     section: "Burst & Trinkets"
     type: checkbox
     default: true
-    description: "Hold on-use trinkets for the Incarnation window: they go out while it is up, in the last seconds before it opens (once Tiger's Fury will be ready for it), and at the end of a fight. Turn it off to spend them on cooldown."
+    description: "Use on-use trinkets only while Incarnation (or Berserk) is up, never before it or at the end of a fight without it. Turn it off to spend them on cooldown."
 
   ttd_trinkets:
     label: "Trinkets - Min Fight Time (s)"
@@ -99,7 +99,7 @@ config:
     section: "Burst & Trinkets"
     type: checkbox
     default: true
-    description: "Use the combat potion in the burst window, or in the last 32 s of the fight."
+    description: "Use the combat potion, only while Incarnation (or Berserk) is up."
 
   potion_min_targets:
     label: "Combat Potion - Min Targets"
@@ -117,7 +117,7 @@ config:
     min: 5
     max: 30
     default: 20
-    description: "Minimum fight time remaining to use the combat potion. The end-of-fight clause on the potion line ignores this, so a potion that would be wasted anyway still goes out."
+    description: "Minimum fight time remaining to use the combat potion. Ignored when Incarnation is up in the last 32 s of a fight."
 
   use_shadowmeld:
     label: "Shadowmeld - Stealth Rake (Night Elf)"
@@ -147,7 +147,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 60
+    default: 50
     description: "Barkskin below this real health."
 
   barkskin_dmg_pct:
@@ -156,7 +156,7 @@ config:
     type: slider
     min: 10
     max: 100
-    default: 50
+    default: 40
     description: "Use Barkskin when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
   survival_instincts_hp_pct:
@@ -165,7 +165,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 45
+    default: 35
     description: "Survival Instincts below this real health."
 
   survival_instincts_dmg_pct:
@@ -174,7 +174,7 @@ config:
     type: slider
     min: 10
     max: 100
-    default: 40
+    default: 30
     description: "Use Survival Instincts when your effective health minus the biggest predicted incoming hit, after active defensives, would put you at or below this HP %."
 
   defensive_stack_hp:
@@ -192,8 +192,8 @@ config:
     type: slider
     min: 1
     max: 99
-    default: 30
-    description: "Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation."
+    default: 20
+    description: "Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Kept low on purpose: Bear costs the Cat rotation."
 
   engine_healthstone:
     label: "Healthstone - HP % (real)"
@@ -229,7 +229,7 @@ config:
     type: slider
     min: 0
     max: 100
-    default: 40
+    default: 15
     description: "Haranir racial, 3 minute cooldown. It heals you and allies near your target, so it is kept for when your real health is at or below this. Set to 0 to never use it."
 
   regrowth_ooc_hp_pct:
@@ -367,15 +367,9 @@ variables:
   # Tiger's Fury waits with the burst: for the trinket, or for the player to stand still. The second only
   # when Incarnation would really go out (TTD ok), so a short pull still gets its Tiger's Fury.
   burst_wait: var.trinket_wait|!var.manual_burst&var.berserk_ttd_ok&!var.inc_stand_ok
-  # 5 s early, or 1 s when the burst waits for standing still: otherwise the trinket could go out and the
-  # player move before Incarnation comes back.
-  pre_window: 5-4*(config.inc_standing_time>0)
-  # Pre-burst window (trinkets, potion a little early) only when Tiger's Fury will be there too, so they
-  # are not spent while Incarnation waits on it.
-  burst_now: var.bs_inc|var.bs_inc_cd_remains<=var.pre_window&!var.manual_burst&!var.trinket_wait&(buff.tigers_fury.up|cooldown.tigers_fury.remains<=var.bs_inc_cd_remains+1)
 
   potion_worth_it: target.boss|enemies.combat.8y>=config.potion_min_targets|target.time_to_die>=25
-  trinket_sync_ok: "!config.trinkets_burst_only|var.burst_now|fight_remains<25"
+  trinket_sync_ok: "!config.trinkets_burst_only|var.bs_inc"
 
   # target_enemy is Tab with no filter, so a swap can land on a mob nobody pulled or out of melee. The
   # !target.valid return in main keeps us from attacking the first; Spread Rake (Recover) swaps again for both.
@@ -441,7 +435,7 @@ lists:
     - blood_fury,name="Blood Fury",if=var.bs_inc
     - fireblood,name="Fireblood",if=var.bs_inc
     - ancestral_call,name="Ancestral Call",if=var.bs_inc
-    - combat_potion,name="Combat Potion",if=var.cd_ready&config.use_potion&combat_potion.ready&(var.burst_now&var.potion_ttd_ok&var.potion_worth_it|var.manual_go|fight_remains<32)
+    - combat_potion,name="Combat Potion",if=var.cd_ready&config.use_potion&combat_potion.ready&var.bs_inc&(var.potion_ttd_ok&var.potion_worth_it|var.manual_go|fight_remains<32)
     # Incarnation replaces Berserk on the same button, and Simia casts it through the base spell: in the
     # 2026-12-19 snapshot every Incarnation went out on this line. Keep both.
     - berserk,name="Berserk",if=!var.manual_burst&var.cd_ready&buff.tigers_fury.up&!var.trinket_wait&var.berserk_ttd_ok

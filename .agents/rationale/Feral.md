@@ -1272,3 +1272,10 @@ builds), so no SimC run.
 
 - Asked for by Ferraz after the +18 log: 45 Regrowths in combat against 13 for Tigerccat, about 46 s without attacking.
 - One slider, `predatory_swiftness_heal_hp_pct`, same key as the Raid file. The key changed so saved values do not win.
+
+## 25.0.0 (2026-12-31) — trinkets and potion inside Incarnation; panel values as defaults
+
+- Copied from settings.yaml at his request: Barkskin 50 / 40, Survival Instincts 35 / 30, panic bear 20, Thorn Bloom 15.
+  Player preference, not measured. The +18 log on the older, higher sliders still had dips to 2% and 4%.
+- Trinkets and potion need `var.bs_inc`, asked for by Ferraz. `burst_now` and the pre-burst window are gone, and so are the
+  `fight_remains<25` / `<32` ways out without the buff: in the +18 log they spent trinkets and a potion far from Incarnation.
