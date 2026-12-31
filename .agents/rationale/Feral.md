@@ -1256,3 +1256,14 @@ builds), so no SimC run.
   let a lower line through. `ignore_queue` removed again.
 - Fix: `off_gcd=false`, the per-step override documented in `_spells.yaml`. The 22.0.0 gate on Primal Wrath (Fallback) stays.
 - To verify: no decision may read `+ off-gcd "Ravage`.
+
+## 24.0.0 (2026-12-31) — off_gcd=false does nothing; second Ravage line
+
+- Key on 23.0.0 (Den of Nalorakk +18, snapshot 12:20:09): decisions 1 and 3 `Swipe (Proc) + off-gcd Ravage (Apex Predator)`, decision 8
+  `Primal Wrath (Fallback) + off-gcd Ravage (AoE)`. The dummy run looked clean because the Primal Wrath gate held there.
+- Decision 8 also passed the gate: `target.in_melee` was 0 while Ravage was in spell range (moving target).
+- Decision 4 has both Ravage lines passing: `"Ravage (AoE)" + off-gcd "Ravage (Apex Predator)"`, nothing over it. The off-GCD slot
+  holds one pick, the next Ravage takes the main slot. Hence each line twice. 1 target needs no pair at 5 combo points.
+- Log, me against Tigerccat: casts/min 45.2 / 49.7, (Bite+Ravage)/(Primal Wrath+Rip) 1.68 / 2.67 (1.34 on 21.0.0), Ravage wait
+  3.6 / 1.7 s. Regrowth 45 / 13, Bear Form 14 / 5 in combat. Thorn Bloom at full health is the player's own Simia queue key.
+- To verify: `+ off-gcd "Ravage` may only appear with a Ravage line in front.

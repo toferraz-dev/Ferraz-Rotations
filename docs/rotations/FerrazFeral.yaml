@@ -1,5 +1,5 @@
 
-version: "23.0.0"
+version: "24.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 23.0.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 24.0.0"
 
   hp_legend:
     section: "Info"
@@ -469,9 +469,10 @@ lists:
   aoe_finisher:
     - primal_wrath,name="Primal Wrath (Refresh)",if=combo_points>=5&enemies.combat.8y>1&(dot.rip.remains<6.5&!var.bs_inc|dot.rip.refreshable)
     - ferocious_bite,name="Ferocious Bite (AoE)",if=combo_points>=5
-    # off_gcd=false on every Ravage line: Simia files it as off-GCD, so it kept picking a GCD spell as well
-    # and pressed that over Ravage (Primal Wrath Fallback in packs, Swipe after a free Bite).
+    # Ravage twice on purpose. Simia files it as off-GCD (off_gcd=false does not change that), so after one
+    # line it goes on and presses a GCD spell over it. The second line takes the main slot and ends the pass.
     - 441591,name="Ravage (AoE)",off_gcd=false,if=combo_points>=5
+    - 441591,name="Ravage (AoE, Main Slot)",off_gcd=false,if=combo_points>=5
     # Only when Bite and Ravage cannot reach the target.
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5&!target.in_melee
 
@@ -556,6 +557,8 @@ lists:
 
     - ferocious_bite,name="Ferocious Bite (Apex Predator)",if=buff.391882.up&!var.rip_preempt
     - 441591,name="Ravage (Apex Predator)",off_gcd=false,if=buff.391882.up&!var.rip_preempt
+    # Second line on purpose, see aoe_finisher.
+    - 441591,name="Ravage (Apex Predator, Main Slot)",off_gcd=false,if=buff.391882.up&!var.rip_preempt
 
     - call_action_list,name=finisher,if=enemies.combat.8y=1
     - call_action_list,name=aoe_finisher,if=enemies.combat.8y>=2

@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v24.0.0
+- Fixed: Ravage was still being lost to Swipe or Primal Wrath in real keys. The change in version 23 was not enough, and a new approach now keeps any other ability from being pressed over it.
+
 ### Feral · Mythic+ · v23.0.0
 - Fixed: Ravage could still be lost to the next ability, most often Swipe, when Apex Predator's Craving made it free below 5 combo points. Ravage is now treated as a normal ability, so nothing else is pressed in the same moment. Version 22 only fixed the Primal Wrath half of this.
 

@@ -148,7 +148,7 @@ the entry. Do not go looking for an entry expression — there is none.
 | Modifier | What it does |
 |---|---|
 | `ignore_queue=true` | skips only the `isCurrentSpell` guard. Does **not** bypass CD, cost or range. Pairs with `off_gcd=true` on reactive defensives and kicks. |
-| `off_gcd=false` | overrides the shared `off_gcd_spells` list in `_spells.yaml`. A GCD spell on that list by name (Ravage 441591) is picked **alongside** the next GCD line, which is then pressed over it. A decision log reading `"X" + off-gcd "Y"` with Y a GCD spell is this bug (Feral 23.0.0). |
+| `off_gcd=false` | documented as the override for `off_gcd_spells` in `_spells.yaml`, but had no effect on Ravage 441591 (key snapshot 2026-12-31). A GCD spell Simia files as off-GCD is picked **alongside** the next GCD line, which is pressed over it; the decision log reads `"X" + off-gcd "Y"`. Write the line twice: the second takes the main slot and ends the pass (Feral 24.0.0). |
 | `ignore_usable` | skips CD **and** resources |
 | `ignore_cooldown` | CD only; resources still required |
 | `range_check=` | `none` \| `mob` \| `mouseover` \| `focus` \| `target` |
