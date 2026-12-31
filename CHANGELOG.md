@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v23.0.0
+- Fixed: Ravage could still be lost to the next ability, most often Swipe, when Apex Predator's Craving made it free below 5 combo points. Ravage is now treated as a normal ability, so nothing else is pressed in the same moment. Version 22 only fixed the Primal Wrath half of this.
+
 ### Feral · Mythic+ · v22.0.0
 - Fixed: in packs, Primal Wrath often replaced a Ravage that was already queued. Ravage stayed unused and the combo points went into a Primal Wrath on enemies that already had a fresh Rip. In a +20 log this was close to half of all Primal Wraths. Ravage now goes out as soon as it is chosen.
 - Changed: with a fresh Rip on the pack, Primal Wrath is only used as a spare finisher when your target is out of melee range.

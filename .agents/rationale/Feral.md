@@ -1247,3 +1247,12 @@ builds), so no SimC run.
 - Cost in SimC with Primal Wrath taking 40% / 60% of the Ravage time: -1.15 / -2.51% at 3 targets, -1.15 / -2.00% at 5,
   -0.44 / -1.16% at 8, -1.19 / -2.56% on a 30 s pull, -0.03 / -0.31% on the route (+-0.28). It does not explain a 10% gap.
 - Not confirmed in game yet. FeralRaid has the same lines without the flag; its build has no Ravage, so they are inert.
+
+## 23.0.0 (2026-12-31) — Ravage is a GCD spell
+
+- 22.0.0 had the wrong mechanism. Dummy snapshot 2026-12-31 11:08, decision 7: `"Swipe (Filler)" + off-gcd "Ravage (Apex Predator)"`;
+  two Swipes landed and no Ravage. Simia picks 441591 in the off-GCD slot next to a normal spell, and the second press wins.
+- "Already queued (IsCurrentSpell)" only blocks the press, the pick stays on the line (decision 8, Bite), so it never
+  let a lower line through. `ignore_queue` removed again.
+- Fix: `off_gcd=false`, the per-step override documented in `_spells.yaml`. The 22.0.0 gate on Primal Wrath (Fallback) stays.
+- To verify: no decision may read `+ off-gcd "Ravage`.

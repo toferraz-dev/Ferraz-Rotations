@@ -1,5 +1,5 @@
 
-version: "22.0.0"
+version: "23.0.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 22.0.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 23.0.0"
 
   hp_legend:
     section: "Info"
@@ -464,14 +464,14 @@ lists:
     - ferocious_bite,name="Ferocious Bite (Fallback)",if=combo_points>=5
     # Ravage by id (441591): the name resolves to no spell data in Simia, so the line ran as ID 0
     # OFF-GCD and pressed during the GCD while Shred took the global.
-    - 441591,name="Ravage (Fallback)",ignore_queue=true,if=combo_points>=5
+    - 441591,name="Ravage (Fallback)",off_gcd=false,if=combo_points>=5
 
   aoe_finisher:
     - primal_wrath,name="Primal Wrath (Refresh)",if=combo_points>=5&enemies.combat.8y>1&(dot.rip.remains<6.5&!var.bs_inc|dot.rip.refreshable)
     - ferocious_bite,name="Ferocious Bite (AoE)",if=combo_points>=5
-    # ignore_queue on every Ravage line: once queued, the line stops passing and the next one is pressed
-    # 0.16 s later, over it. That was Primal Wrath (Fallback), about 40 of 95 in the 2026-12-31 +20 log.
-    - 441591,name="Ravage (AoE)",ignore_queue=true,if=combo_points>=5
+    # off_gcd=false on every Ravage line: Simia files it as off-GCD, so it kept picking a GCD spell as well
+    # and pressed that over Ravage (Primal Wrath Fallback in packs, Swipe after a free Bite).
+    - 441591,name="Ravage (AoE)",off_gcd=false,if=combo_points>=5
     # Only when Bite and Ravage cannot reach the target.
     - primal_wrath,name="Primal Wrath (Fallback)",if=combo_points>=5&!target.in_melee
 
@@ -555,7 +555,7 @@ lists:
     - call_action_list,name=cooldown
 
     - ferocious_bite,name="Ferocious Bite (Apex Predator)",if=buff.391882.up&!var.rip_preempt
-    - 441591,name="Ravage (Apex Predator)",ignore_queue=true,if=buff.391882.up&!var.rip_preempt
+    - 441591,name="Ravage (Apex Predator)",off_gcd=false,if=buff.391882.up&!var.rip_preempt
 
     - call_action_list,name=finisher,if=enemies.combat.8y=1
     - call_action_list,name=aoe_finisher,if=enemies.combat.8y>=2
