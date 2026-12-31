@@ -253,7 +253,7 @@
           <span class="spec-body">
             <span class="spec-top"><span class="spec-name">Feral</span><span class="badge">Mythic+</span></span>
             <span class="spec-build">the current Mythic+ meta build: Druid of the Claw with Incarnation: Avatar of Ashamane</span>
-            <span class="spec-meta">DPS · v24.0.0</span>
+            <span class="spec-meta">DPS · v24.1.0</span>
           </span>
         </a>
         <a class="spec-card ember" href="#feral-raid">
@@ -861,13 +861,13 @@
 <h4>Rotation</h4>
 <ul><li><strong>Rake</strong> refreshed with a Tiger's Fury snapshot. On a single target <strong>Rip</strong> is only refreshed when it is about to run out, which leaves more combo points for Ferocious Bite.</li><li><strong>Spread Rake</strong> (on by default): on pulls of 3+ enemies with at least 8 seconds left it swaps your target until 4 enemies carry your Rake. It never swaps off a boss or a target that is casting, and if it lands on an enemy out of melee or outside the pull it swaps again without attacking it. Your priority target changes with it, so turn it off when one enemy has to die first.</li><li><strong>Ferocious Bite</strong> and <strong>Ravage</strong> as finishers, <strong>Primal Wrath</strong> in AoE, <strong>Swipe</strong> as the AoE builder. Ferocious Bite waits for the most energy it can spend, which is less during Incarnation.</li><li><strong>Apex Predator's Craving</strong> procs spent right away, <strong>Frantic Frenzy</strong> inside Tiger's Fury or at low combo points.</li><li>Opens from <strong>Prowl</strong> with Rake. The one Prowl Incarnation allows in combat is spent on another stealth Rake.</li><li><strong>Night Elves</strong> spend <strong>Shadowmeld</strong> on a stealth Rake inside Incarnation, standing still in melee (<em>Shadowmeld - Stealth Rake</em>).</li></ul>
 <h4>Survival</h4>
-<ul><li><strong>Barkskin</strong> and <strong>Survival Instincts</strong> before a predicted hit and at low health. At low health they take turns, so they cover more time; below <em>Defensives - Stack Below HP</em> both go out together.</li><li><strong>Panic Bear</strong>: at very low health it shifts to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then returns to Cat.</li><li><strong>Thorn Bloom</strong> (racial) as a heal when your health is low (default 40%).</li><li><strong>Predatory Swiftness</strong> procs become an instant Regrowth on you below the solo or group threshold.</li><li><strong>Healthstone</strong>, <strong>health potion</strong>, and a hardcast <strong>Regrowth</strong> out of combat.</li></ul>
+<ul><li><strong>Barkskin</strong> and <strong>Survival Instincts</strong> before a predicted hit and at low health. At low health they take turns, so they cover more time; below <em>Defensives - Stack Below HP</em> both go out together.</li><li><strong>Panic Bear</strong>: at very low health it shifts to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then returns to Cat.</li><li><strong>Thorn Bloom</strong> (racial) as a heal when your health is low (default 40%).</li><li><strong>Predatory Swiftness</strong> procs become an instant Regrowth on you, only as an emergency at or below 20% health.</li><li><strong>Healthstone</strong>, <strong>health potion</strong>, and a hardcast <strong>Regrowth</strong> out of combat.</li></ul>
 <h4>Utility</h4>
 <ul><li><strong>Skull Bash</strong> on target, mouseover and focus, <strong>Incapacitating Roar</strong> for AoE stops (<em>Incapacitating Roar - Auto Use</em> turns it off).</li><li><strong>Remove Corruption</strong> on yourself, <strong>Soothe</strong>, <strong>Rebirth</strong> and <strong>Revive</strong> on mouseover.</li><li><strong>Mark of the Wild</strong> out of combat, and in combat for you or a living ally in range missing it (not during the burst window).</li><li><strong>Roots</strong> broken by shapeshifting.</li></ul>
           </div>
           <aside class="glance">
             <dl>
-              <div><dt>Version</dt><dd>24.0.0</dd></div>
+              <div><dt>Version</dt><dd>24.1.0</dd></div>
               <div><dt>Updated</dt><dd>2026-12-31</dd></div>
               <div><dt>Patch</dt><dd>12.1</dd></div>
               <div><dt>File</dt><dd><a href="rotations/FerrazFeral.yaml" download>FerrazFeral.yaml</a></dd></div>
@@ -875,16 +875,16 @@
           <div class="recent">
             <h5>Recent changes</h5>
             <ul class="rc-list">
+            <li><span class="rc-ver">v24.1.0 · 2026-12-31</span><ul><li>Changed: the instant Regrowth from Predatory Swiftness is now an emergency heal on yourself, at or below 20% health, solo or in a group. It was 80% solo and 50% in a group, and each one costs an attack. The two old sliders are replaced by one, <em>Regrowth (Predatory Swiftness) - HP %</em>, so values you had saved in them no longer apply.</li></ul></li>
             <li><span class="rc-ver">v24.0.0 · 2026-12-31</span><ul><li>Fixed: Ravage was still being lost to Swipe or Primal Wrath in real keys. The change in version 23 was not enough, and a new approach now keeps any other ability from being pressed over it.</li></ul></li>
             <li><span class="rc-ver">v23.0.0 · 2026-12-31</span><ul><li>Fixed: Ravage could still be lost to the next ability, most often Swipe, when Apex Predator's Craving made it free below 5 combo points. Ravage is now treated as a normal ability, so nothing else is pressed in the same moment. Version 22 only fixed the Primal Wrath half of this.</li></ul></li>
-            <li><span class="rc-ver">v22.0.0 · 2026-12-31</span><ul><li>Fixed: in packs, Primal Wrath often replaced a Ravage that was already queued. Ravage stayed unused and the combo points went into a Primal Wrath on enemies that already had a fresh Rip. In a +20 log this was close to half of all Primal Wraths. Ravage now goes out as soon as it is chosen.</li><li>Changed: with a fresh Rip on the pack, Primal Wrath is only used as a spare finisher when your target is out of melee range.</li></ul></li>
             </ul>
             <a class="rc-all" href="#changelog">Full changelog</a>
           </div>
           </aside>
         </div>
         <details class="settings">
-          <summary>All 35 settings, with defaults</summary>
+          <summary>All 34 settings, with defaults</summary>
           <div class="set-group">
             <h5>Burst &amp; Trinkets</h5>
             <div class="set-row"><span class="set-label">Auto Burst</span><span class="set-default">On</span><span class="set-desc">Fires Incarnation by itself when the pull will last (Min Fight Time sliders). Turn OFF to press Incarnation yourself through Simia's own queue, on the pull that deserves it: as soon as the buff is up the rotation fires Tiger's Fury (if ready), both trinkets, the combat potion, Frantic Frenzy and the Prowl Rake, with no fight-time checks.</span></div>
@@ -914,8 +914,7 @@
             <div class="set-row"><span class="set-label">Panic Bear Form - HP % (real)</span><span class="set-default">30</span><span class="set-desc">Below this real health, shift to Bear Form for Heart of the Wild (max health) and Frenzied Regeneration, then back to Cat. Only shifts when one of the two is ready. Deliberately the lowest threshold on this panel: Bear costs the Cat rotation.</span></div>
             <div class="set-row"><span class="set-label">Healthstone - HP % (real)</span><span class="set-default">50</span><span class="set-desc">Healthstone below this real health.</span></div>
             <div class="set-row"><span class="set-label">Health Potion - HP % (real)</span><span class="set-default">35</span><span class="set-desc">Health potion below this real health.</span></div>
-            <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - Group HP % (real)</span><span class="set-default">50</span><span class="set-desc">Same, in a group. Lower than solo because a healer is covering you.</span></div>
-            <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - Solo HP % (real)</span><span class="set-default">80</span><span class="set-desc">Spend a Predatory Swiftness proc on an instant Regrowth on yourself below this real health while solo.</span></div>
+            <div class="set-row"><span class="set-label">Regrowth (Predatory Swiftness) - HP % (real)</span><span class="set-default">20</span><span class="set-desc">Spend a Predatory Swiftness proc on an instant Regrowth on yourself at or below this real health, solo or in a group. Each one costs an attack, so it is kept for emergencies. Set to 0 to never use it.</span></div>
             <div class="set-row"><span class="set-label">Thorn Bloom (Racial) - HP % (real)</span><span class="set-default">40</span><span class="set-desc">Haranir racial, 3 minute cooldown. It heals you and allies near your target, so it is kept for when your real health is at or below this. Set to 0 to never use it.</span></div>
             <div class="set-row"><span class="set-label">Regrowth - Out of Combat HP % (real)</span><span class="set-default">60</span><span class="set-desc">Hardcast Regrowth on yourself out of combat below this real health.</span></div>
           </div>
@@ -1118,6 +1117,10 @@
     <div class="day">
       <div class="day-date"><span>2026-12-31</span></div>
       <div class="day-entries">
+        <div class="entry ember">
+          <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v24.1.0</span></h4>
+          <ul><li>Changed: the instant Regrowth from Predatory Swiftness is now an emergency heal on yourself, at or below 20% health, solo or in a group. It was 80% solo and 50% in a group, and each one costs an attack. The two old sliders are replaced by one, <em>Regrowth (Predatory Swiftness) - HP %</em>, so values you had saved in them no longer apply.</li></ul>
+        </div>
         <div class="entry ember">
           <h4><span class="entry-title">Feral · Mythic+</span> <span class="entry-ver">v24.0.0</span></h4>
           <ul><li>Fixed: Ravage was still being lost to Swipe or Primal Wrath in real keys. The change in version 23 was not enough, and a new approach now keeps any other ability from being pressed over it.</li></ul>

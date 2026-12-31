@@ -1267,3 +1267,8 @@ builds), so no SimC run.
 - Log, me against Tigerccat: casts/min 45.2 / 49.7, (Bite+Ravage)/(Primal Wrath+Rip) 1.68 / 2.67 (1.34 on 21.0.0), Ravage wait
   3.6 / 1.7 s. Regrowth 45 / 13, Bear Form 14 / 5 in combat. Thorn Bloom at full health is the player's own Simia queue key.
 - To verify: `+ off-gcd "Ravage` may only appear with a Ravage line in front.
+
+## 24.1.0 (2026-12-31) — Regrowth only at 20%
+
+- Asked for by Ferraz after the +18 log: 45 Regrowths in combat against 13 for Tigerccat, about 46 s without attacking.
+- One slider, `predatory_swiftness_heal_hp_pct`, same key as the Raid file. The key changed so saved values do not win.

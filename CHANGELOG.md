@@ -4,6 +4,9 @@ Player-facing changes to the Ferraz rotations, newest first. Each entry names th
 
 ## 2026-12-31
 
+### Feral · Mythic+ · v24.1.0
+- Changed: the instant Regrowth from Predatory Swiftness is now an emergency heal on yourself, at or below 20% health, solo or in a group. It was 80% solo and 50% in a group, and each one costs an attack. The two old sliders are replaced by one, *Regrowth (Predatory Swiftness) - HP %*, so values you had saved in them no longer apply.
+
 ### Feral · Mythic+ · v24.0.0
 - Fixed: Ravage was still being lost to Swipe or Primal Wrath in real keys. The change in version 23 was not enough, and a new approach now keeps any other ability from being pressed over it.
 

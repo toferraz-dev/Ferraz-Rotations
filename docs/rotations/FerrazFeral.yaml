@@ -1,5 +1,5 @@
 
-version: "24.0.0"
+version: "24.1.0"
 author: Ferraz
 patch: "12.1"
 spec: 103
@@ -14,7 +14,7 @@ config:
     section: "Info"
     type: note
     label: "Rotation Info"
-    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 24.0.0"
+    text: "Last update: 2026-12-31 | Patch: 12.1 | Version: 24.1.0"
 
   hp_legend:
     section: "Info"
@@ -213,23 +213,15 @@ config:
     default: 35
     description: "Health potion below this real health."
 
-  predatory_swiftness_heal_group_hp_pct:
+  # New key on purpose: the old solo and group sliders had saved values of 75 and 50 that would win over this default.
+  predatory_swiftness_heal_hp_pct:
     section: "Survival"
-    label: "Regrowth (Predatory Swiftness) - Group HP % (real)"
+    label: "Regrowth (Predatory Swiftness) - HP % (real)"
     type: slider
     min: 0
     max: 100
-    default: 50
-    description: "Same, in a group. Lower than solo because a healer is covering you."
-
-  predatory_swiftness_heal_solo_hp_pct:
-    section: "Survival"
-    label: "Regrowth (Predatory Swiftness) - Solo HP % (real)"
-    type: slider
-    min: 0
-    max: 100
-    default: 80
-    description: "Spend a Predatory Swiftness proc on an instant Regrowth on yourself below this real health while solo."
+    default: 20
+    description: "Spend a Predatory Swiftness proc on an instant Regrowth on yourself at or below this real health, solo or in a group. Each one costs an attack, so it is kept for emergencies. Set to 0 to never use it."
 
   thorn_bloom_hp_pct:
     section: "Survival"
@@ -522,8 +514,7 @@ lists:
     - incapacitating_roar,name="Incapacitating Roar",if=config.use_incap_roar&interrupt.stun.aoe.check
 
   predatory_swiftness:
-    - regrowth,name="Regrowth (Solo)",delay=500,range_check=none,if=buff.69369.up&player.solo&health.pct<=config.predatory_swiftness_heal_solo_hp_pct&lastcast.regrowth>=2
-    - regrowth,name="Regrowth (Group)",delay=500,range_check=none,if=buff.69369.up&player.group&health.pct<=config.predatory_swiftness_heal_group_hp_pct&lastcast.regrowth>=2
+    - regrowth,name="Regrowth (Predatory Swiftness)",delay=500,range_check=none,if=buff.69369.up&health.pct<=config.predatory_swiftness_heal_hp_pct&lastcast.regrowth>=2
 
   main:
     - bear_form,name="Root Cleanse (to Bear)",if=config.root_cleanse&player.rooted&!player.casting&!player.channeling&!buff.bear_form.up
