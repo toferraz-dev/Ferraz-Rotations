@@ -1299,3 +1299,11 @@ builds), so no SimC run.
 - Hold at 25 s against 20 s, SimC 518c670: -0.06% 1t, +0.16% 5t, -0.14% route (0.17). 28 s: -1.91% 5t. The Incarnation-ready gates
   are not simulated. `lastcast` reads 9999 for a spell never cast (snapshots), so the cap cannot lock the first pull.
 - Hold on a short pull is capped with `lastcast.102543`: that log had Incarnation unused for 57 s of fighting, two Tiger's Furies.
+
+## 28.0.0 (2026-12-31) — the hold also with Auto Burst off
+
+- Altar of Fangs +19 snapshot 19:43:48 on 27.0.0: `auto_burst = false`, off in every snapshot since 13:43, so most likely in the
+  Kings' Rest +20 log too. The 27.0.0 entry blamed short pulls and melee range for the lone Tiger's Furies; with manual burst it was
+  the `var.manual_burst` way out, Ferraz pressing Incarnation 2 to 6 s (once 28 s) later. 27.0.0 only fixed Auto Burst on.
+- Manual now holds a ready Tiger's Fury until the buff, limit 120 s after the last Incarnation. Not simulated.
+- Read `auto_burst` in the snapshot config before diagnosing burst timing.
